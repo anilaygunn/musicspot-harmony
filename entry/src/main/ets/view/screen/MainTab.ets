@@ -162,7 +162,10 @@ export struct MainTabShell {
   }
 
   build() {
-    Stack({ alignContent: Alignment.Bottom }) {
+    // A Column, not a Stack: on iOS the bar was a bottom safeAreaInset, which
+    // reserves its height so content lays out above it. Overlaying it left the
+    // map's check-in pill and the last row of every list behind the bar.
+    Column() {
       Tabs({ index: this.selected }) {
         TabContent() {
           MapScreen({
@@ -225,7 +228,7 @@ export struct MainTabShell {
       .scrollable(false)
       .animationDuration(180)
       .width('100%')
-      .height('100%')
+      .layoutWeight(1)
 
       if (!(this.selected === TAB_MESSAGES && this.messagesInChat)
         && !(this.selected === TAB_PEOPLE && this.peopleInChat)
