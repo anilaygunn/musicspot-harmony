@@ -1,0 +1,9 @@
+{
+  "name": "entry",
+  "version": "1.0.0",
+  "description": "BopSpot entry module",
+  "main": "",
+  "author": "BopSpot",
+  "license": "Apache-2.0",
+  "dependencies": {}
+}

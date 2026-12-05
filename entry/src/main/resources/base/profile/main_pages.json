@@ -1,0 +1,6 @@
+{
+  "src": [
+    "view/pages/Index",
+    "view/pages/DevBench"
+  ]
+}

@@ -1,0 +1,11 @@
+{
+  "modelVersion": "5.0.0",
+  "name": "bopspot",
+  "version": "1.0.0",
+  "description": "BopSpot — location-based music sharing for HarmonyOS (ArkTS port of the iOS app)",
+  "main": "",
+  "author": "BopSpot",
+  "license": "Apache-2.0",
+  "dependencies": {},
+  "devDependencies": {}
+}

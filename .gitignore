@@ -1,0 +1,30 @@
+# Build output
+/build/
+/entry/build/
+*.hap
+*.app
+*.har
+
+# Previewer output
+/entry/.preview/
+
+# hvigor and package caches
+/.hvigor/
+/node_modules/
+/oh_modules/
+/entry/oh_modules/
+oh-package-lock.json5
+
+# Machine-local IDE and SDK settings
+/.idea/
+/local.properties
+
+# Signing material — certificates and profiles never belong in the repo
+*.p12
+*.cer
+*.p7b
+*.csr
+*.keystore
+
+# macOS
+.DS_Store

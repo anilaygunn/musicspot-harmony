@@ -1,0 +1,530 @@
+{
+ "en": {
+  "category": "Legal",
+  "title": "Privacy Policy",
+  "lastUpdated": "May 2026",
+  "intro": "This Privacy Policy describes how BopSpot collects, uses, stores, and protects your personal information when you use our iOS application.",
+  "sections": [
+   {
+    "number": "01",
+    "title": "WHO WE ARE",
+    "content": [
+     {
+      "type": "paragraph",
+      "text": "BopSpot is a location-based music sharing platform available on iOS. \"BopSpot\", \"we\", \"our\", or \"us\" refers to the BopSpot application and its operators."
+     }
+    ]
+   },
+   {
+    "number": "02",
+    "title": "INFORMATION WE COLLECT",
+    "content": [
+     {
+      "type": "subheading",
+      "text": "Information You Provide:"
+     },
+     {
+      "type": "bullets",
+      "items": [
+       "Email address — used for OTP-based authentication. No passwords stored.",
+       "Profile information — display name, username, bio, profile photo.",
+       "Onboarding preferences — favorite artists and tracks.",
+       "Content — song drops (including the track, GPS coordinates, an optional note, and an optional photo), comments, and direct messages."
+      ]
+     },
+     {
+      "type": "subheading",
+      "text": "Collected Automatically:"
+     },
+     {
+      "type": "bullets",
+      "items": [
+       "Location for drops — when you create a song drop, your precise GPS coordinates at that moment are stored on our servers as part of the drop.",
+       "Check-in presence — when you manually check in, your live location is streamed to our servers and shared with other BopSpot users on the map for the duration of your check-in session. Location sharing stops immediately when you check out.",
+       "Push notification token — a device token registered with Apple APNs, used solely to deliver push notifications to your device.",
+       "Server-side logs — request logs and error records generated on our servers when you use the app."
+      ]
+     }
+    ]
+   },
+   {
+    "number": "03",
+    "title": "HOW WE USE YOUR INFORMATION",
+    "content": [
+     {
+      "type": "bullets",
+      "items": [
+       "Authenticate your identity via one-time passcode (OTP).",
+       "Display your drops, real-time map presence, profile, and activity on the map and feed.",
+       "Share your live location with nearby BopSpot users only when you have manually checked in.",
+       "Enable social features: friends, messaging, comments, and likes.",
+       "Personalize your experience based on your music preferences.",
+       "Deliver push notifications you have opted into.",
+       "Store and deliver your direct messages and conversation history.",
+       "Diagnose technical issues and improve app performance.",
+       "Comply with applicable legal obligations."
+      ]
+     }
+    ]
+   },
+   {
+    "number": "04",
+    "title": "LEGAL BASIS FOR PROCESSING (GDPR)",
+    "content": [
+     {
+      "type": "paragraph",
+      "text": "If you are in the EEA, UK, or Switzerland, we process your data on the following legal bases:"
+     },
+     {
+      "type": "bullets",
+      "items": [
+       "(a) Contract — necessary to provide the BopSpot service.",
+       "(b) Legitimate Interests — for analytics, security, and fraud prevention.",
+       "(c) Consent — for push notifications and precise location access."
+      ]
+     },
+     {
+      "type": "paragraph",
+      "text": "You may withdraw consent at any time without affecting prior processing."
+     }
+    ]
+   },
+   {
+    "number": "05",
+    "title": "SPOTIFY INTEGRATION",
+    "content": [
+     {
+      "type": "paragraph",
+      "text": "BopSpot uses the Spotify Web API for music search. When you search for songs, queries are forwarded to Spotify's servers. BopSpot does not access your Spotify account, listening history, or credentials. BopSpot is not affiliated with or endorsed by Spotify AB."
+     }
+    ]
+   },
+   {
+    "number": "06",
+    "title": "LOCATION DATA",
+    "content": [
+     {
+      "type": "paragraph",
+      "text": "Location is accessed only while the app is in the foreground (\"While Using\"). BopSpot reads your GPS coordinates only when needed and does not stream your location automatically."
+     },
+     {
+      "type": "paragraph",
+      "text": "When you create a drop, the precise GPS coordinates at that moment are stored on our servers and remain visible to other users on the map as part of the drop."
+     },
+     {
+      "type": "paragraph",
+      "text": "Live location sharing only occurs when you manually tap the Check In button. While checked in, your location is streamed to our servers and displayed to other BopSpot users on the map. Your location is no longer shared the moment you check out. You must check in again each time you open the app — prior check-in state is never restored automatically."
+     },
+     {
+      "type": "paragraph",
+      "text": "We do not collect background location. You can revoke location access at any time in iOS Settings › Privacy & Security › Location Services › BopSpot."
+     }
+    ]
+   },
+   {
+    "number": "07",
+    "title": "PHOTOS",
+    "content": [
+     {
+      "type": "paragraph",
+      "text": "Photos uploaded to drops or your profile are stored on BopSpot's servers and displayed to other users. We do not scan or analyze photos for any purpose other than display. Revoke access in iOS Settings › Privacy & Security › Photos › BopSpot."
+     }
+    ]
+   },
+   {
+    "number": "08",
+    "title": "MESSAGES",
+    "content": [
+     {
+      "type": "paragraph",
+      "text": "Direct messages are stored on our servers for delivery and conversation history. Messages are not end-to-end encrypted. We do not use message content for advertising or sell it to third parties."
+     }
+    ]
+   },
+   {
+    "number": "09",
+    "title": "DATA SHARING",
+    "content": [
+     {
+      "type": "paragraph",
+      "text": "We do not sell, rent, or trade your personal information. We may share data only:"
+     },
+     {
+      "type": "bullets",
+      "items": [
+       "With other BopSpot users — your live location on the map (only while you are manually checked in), public profile, drops, comments, and likes are visible to other users. Direct messages are visible only to conversation participants.",
+       "With service providers — hosting, push notification delivery (Apple APNs), and server-side error monitoring. Bound to process data only on our behalf.",
+       "With Spotify — music search queries are forwarded to Spotify's API to return results.",
+       "For legal compliance — when required by law, court order, or to protect the rights and safety of users or the public.",
+       "In a business transfer — with prior notice if ownership or control of the service changes."
+      ]
+     }
+    ]
+   },
+   {
+    "number": "10",
+    "title": "DATA RETENTION",
+    "content": [
+     {
+      "type": "paragraph",
+      "text": "We retain data while your account is active. Personal data is permanently deleted within 30 days of account deletion (except where law requires retention). To delete your account: open the app, go to Profile → ⋯ → Delete Account. For data requests, contact privacy@bopspot.app."
+     }
+    ]
+   },
+   {
+    "number": "11",
+    "title": "YOUR RIGHTS",
+    "content": [
+     {
+      "type": "paragraph",
+      "text": "Depending on your jurisdiction:"
+     },
+     {
+      "type": "bullets",
+      "items": [
+       "Access — request a copy of your data.",
+       "Correction — request inaccurate data be corrected.",
+       "Deletion — request we delete your data (\"right to be forgotten\").",
+       "Portability — receive your data in a machine-readable format.",
+       "Restriction — request limits on how we process your data.",
+       "Objection — object to processing based on legitimate interests.",
+       "Withdraw consent — via device settings at any time."
+      ]
+     },
+     {
+      "type": "paragraph",
+      "text": "Contact: privacy@bopspot.app. Response within 30 days."
+     }
+    ]
+   },
+   {
+    "number": "12",
+    "title": "CALIFORNIA PRIVACY RIGHTS (CCPA)",
+    "content": [
+     {
+      "type": "paragraph",
+      "text": "California residents may: know what data we collect and how it is used; request deletion; opt out of sale (we do not sell data); and receive non-discriminatory service. Contact: privacy@bopspot.app with subject \"California Privacy Request\"."
+     }
+    ]
+   },
+   {
+    "number": "13",
+    "title": "CHILDREN'S PRIVACY",
+    "content": [
+     {
+      "type": "paragraph",
+      "text": "BopSpot is not directed at children under 13 and does not knowingly collect data from them. Contact privacy@bopspot.app if you believe a child under 13 has an account."
+     }
+    ]
+   },
+   {
+    "number": "14",
+    "title": "SECURITY",
+    "content": [
+     {
+      "type": "paragraph",
+      "text": "All communications are encrypted via HTTPS/TLS. Auth tokens are stored in the iOS Keychain. We review security practices regularly. If you suspect compromise: support@bopspot.app."
+     }
+    ]
+   },
+   {
+    "number": "15",
+    "title": "INTERNATIONAL DATA TRANSFERS",
+    "content": [
+     {
+      "type": "paragraph",
+      "text": "Data may be processed in the United States or other countries. We apply appropriate safeguards including standard contractual clauses where required."
+     }
+    ]
+   },
+   {
+    "number": "16",
+    "title": "CHANGES TO THIS POLICY",
+    "content": [
+     {
+      "type": "paragraph",
+      "text": "We will notify you of material changes via in-app notice or email at least 14 days before they take effect. Continued use constitutes acceptance."
+     }
+    ]
+   },
+   {
+    "number": "17",
+    "title": "CONTACT US",
+    "content": [
+     {
+      "type": "paragraph",
+      "text": "privacy@bopspot.app"
+     },
+     {
+      "type": "paragraph",
+      "text": "Response within 30 days."
+     }
+    ]
+   }
+  ]
+ },
+ "tr": {
+  "category": "Yasal",
+  "title": "Gizlilik Politikası",
+  "lastUpdated": "May 2026",
+  "intro": "Bu Gizlilik Politikası, BopSpot'un iOS uygulamasını kullandığınızda kişisel bilgilerinizi nasıl topladığını, kullandığını, sakladığını ve koruduğunu açıklamaktadır.",
+  "sections": [
+   {
+    "number": "01",
+    "title": "BİZ KİMİZ",
+    "content": [
+     {
+      "type": "paragraph",
+      "text": "BopSpot, iOS'ta kullanılabilen konum tabanlı bir müzik paylaşım platformudur. \"BopSpot\", \"biz\", \"bizim\" veya \"bize\" ifadeleri BopSpot uygulamasını ve operatörlerini ifade eder."
+     }
+    ]
+   },
+   {
+    "number": "02",
+    "title": "TOPLADĞIMIZ BİLGİLER",
+    "content": [
+     {
+      "type": "subheading",
+      "text": "Siz Tarafından Sağlanan Bilgiler:"
+     },
+     {
+      "type": "bullets",
+      "items": [
+       "E-posta adresi — tek kullanımlık kod (OTP) tabanlı kimlik doğrulaması için kullanılır. Şifre saklanmaz.",
+       "Profil bilgileri — görünen ad, kullanıcı adı, biyografi, profil fotoğrafı.",
+       "İlk kurulum tercihleri — favori sanatçılar ve parçalar.",
+       "İçerik — şarkı bırakmaları (parça, GPS koordinatları, isteğe bağlı not ve fotoğraf dahil), yorumlar ve doğrudan mesajlar."
+      ]
+     },
+     {
+      "type": "subheading",
+      "text": "Otomatik Olarak Toplanan Bilgiler:"
+     },
+     {
+      "type": "bullets",
+      "items": [
+       "Drop konumu — bir şarkı bıraktığınızda o andaki GPS koordinatlarınız sunucularımıza bırakmanın bir parçası olarak kaydedilir.",
+       "Check-in varlığı — manuel olarak check-in yaptığınızda anlık konumunuz check-in oturumunuz boyunca sunucularımıza iletilir ve haritada diğer BopSpot kullanıcılarıyla paylaşılır. Check-out yaptığınız anda konum paylaşımı durur.",
+       "Bildirim jetonu — cihazınıza bildirim göndermek için yalnızca Apple APNs ile kayıtlı bir cihaz jetonu kullanılır.",
+       "Sunucu tarafı günlükleri — uygulamayı kullandığınızda sunucularımızda oluşturulan istek günlükleri ve hata kayıtları."
+      ]
+     }
+    ]
+   },
+   {
+    "number": "03",
+    "title": "BİLGİLERİNİZİ NASIL KULLANIYORUZ",
+    "content": [
+     {
+      "type": "bullets",
+      "items": [
+       "Tek kullanımlık şifre (OTP) ile kimliğinizi doğrulama.",
+       "Bırakmalarınızı, gerçek zamanlı harita varlığınızı, profilinizi ve aktivitelerinizi harita ve akışta görüntüleme.",
+       "Canlı konumunuzu yalnızca manuel olarak check-in yaptığınızda yakınlarınızdaki BopSpot kullanıcılarıyla paylaşma.",
+       "Sosyal özellikleri etkinleştirme: arkadaşlar, mesajlaşma, yorumlar ve beğeniler.",
+       "Müzik tercihlerinize göre deneyiminizi kişiselleştirme.",
+       "Kabul ettiğiniz anlık bildirimleri iletme.",
+       "Doğrudan mesajlarınızı ve konuşma geçmişinizi saklama ve iletme.",
+       "Teknik sorunları teşhis etme ve uygulama performansını geliştirme.",
+       "Geçerli yasal yükümlülüklere uymak."
+      ]
+     }
+    ]
+   },
+   {
+    "number": "04",
+    "title": "İŞLEMENİN HUKUKİ DAYANAĞI (GDPR)",
+    "content": [
+     {
+      "type": "paragraph",
+      "text": "Avrupa Ekonomik Alanı, Birleşik Krallık veya İsviçre'deyseniz verilerinizi aşağıdaki hukuki dayanaklar çerçevesinde işliyoruz:"
+     },
+     {
+      "type": "bullets",
+      "items": [
+       "(a) Sözleşme — BopSpot hizmetinin sunulması için gereklidir.",
+       "(b) Meşru Menfaatler — analitik, güvenlik ve sahtekarlığın önlenmesi için.",
+       "(c) Onay — anlık bildirimler ve hassas konum erişimi için."
+      ]
+     },
+     {
+      "type": "paragraph",
+      "text": "Onayınızı önceki işlemleri etkilemeksizin istediğiniz zaman geri çekebilirsiniz."
+     }
+    ]
+   },
+   {
+    "number": "05",
+    "title": "SPOTIFY ENTEGRASYONU",
+    "content": [
+     {
+      "type": "paragraph",
+      "text": "BopSpot, müzik araması için Spotify Web API'sini kullanır. Şarkı aradığınızda sorgular Spotify sunucularına iletilir. BopSpot, Spotify hesabınıza, dinleme geçmişinize veya kimlik bilgilerinize erişmez. BopSpot, Spotify AB ile bağlantılı veya onun tarafından onaylanmış değildir."
+     }
+    ]
+   },
+   {
+    "number": "06",
+    "title": "KONUM VERİLERİ",
+    "content": [
+     {
+      "type": "paragraph",
+      "text": "Konuma yalnızca uygulama ön planda açıkken (\"Kullanırken\") erişilir. BopSpot GPS koordinatlarınızı yalnızca gerektiğinde okur ve konumunuzu otomatik olarak iletmez."
+     },
+     {
+      "type": "paragraph",
+      "text": "Bir drop oluşturduğunuzda o andaki GPS koordinatlarınız sunucularımıza kaydedilir ve dropun bir parçası olarak haritada diğer kullanıcılara görünür kalır."
+     },
+     {
+      "type": "paragraph",
+      "text": "Canlı konum paylaşımı yalnızca Check In düğmesine manuel olarak dokunduğunuzda gerçekleşir. Check-in yapıldığında konumunuz sunucularımıza iletilir ve haritada diğer BopSpot kullanıcılarına gösterilir. Check-out yaptığınız anda konumunuz artık paylaşılmaz. Uygulamayı her açtığınızda tekrar check-in yapmanız gerekir — önceki check-in durumu hiçbir zaman otomatik olarak geri yüklenmez."
+     },
+     {
+      "type": "paragraph",
+      "text": "Arka plan konumu toplamıyoruz. Konum erişimini istediğiniz zaman iOS Ayarları › Gizlilik ve Güvenlik › Konum Servisleri › BopSpot yolundan iptal edebilirsiniz."
+     }
+    ]
+   },
+   {
+    "number": "07",
+    "title": "FOTOĞRAFLAR",
+    "content": [
+     {
+      "type": "paragraph",
+      "text": "Bırakmalara veya profilinize yüklenen fotoğraflar BopSpot sunucularında saklanır ve diğer kullanıcılara gösterilir. Fotoğrafları gösterim dışında herhangi bir amaçla taramıyor veya analiz etmiyoruz. Erişimi iOS Ayarları › Gizlilik ve Güvenlik › Fotoğraflar › BopSpot yolundan iptal edebilirsiniz."
+     }
+    ]
+   },
+   {
+    "number": "08",
+    "title": "MESAJLAR",
+    "content": [
+     {
+      "type": "paragraph",
+      "text": "Doğrudan mesajlar iletim ve konuşma geçmişi için sunucularımızda saklanır. Mesajlar uçtan uca şifreli değildir. Mesaj içeriğini reklam amacıyla kullanmıyor veya üçüncü taraflara satmıyoruz."
+     }
+    ]
+   },
+   {
+    "number": "09",
+    "title": "VERİ PAYLAŞIMI",
+    "content": [
+     {
+      "type": "paragraph",
+      "text": "Kişisel bilgilerinizi satmıyor, kiralamıyor veya takas etmiyoruz. Verileri yalnızca şu durumlarda paylaşabiliriz:"
+     },
+     {
+      "type": "bullets",
+      "items": [
+       "Diğer BopSpot kullanıcılarıyla — haritadaki canlı konumunuz (yalnızca manuel olarak check-in yaptığınızda), genel profil, droplar, yorumlar ve beğeniler diğer kullanıcılara görünür. Doğrudan mesajlar yalnızca konuşma katılımcılarına görünür.",
+       "Hizmet sağlayıcılarıyla — barındırma, anlık bildirim iletimi (Apple APNs) ve sunucu tarafı hata izleme. Verileri yalnızca bizim adımıza işlemekle yükümlüdürler.",
+       "Spotify ile — müzik arama sorguları sonuç döndürmek için Spotify API'sine iletilir.",
+       "Yasal uyum için — yasa, mahkeme kararı gerektirdiğinde veya kullanıcıların ya da kamuoyunun haklarını ve güvenliğini korumak amacıyla.",
+       "İşletme devri durumunda — hizmetin sahipliği veya kontrolü değişirse önceden bildirim yapılarak."
+      ]
+     }
+    ]
+   },
+   {
+    "number": "10",
+    "title": "VERİ SAKLAMA",
+    "content": [
+     {
+      "type": "paragraph",
+      "text": "We retain data while your account is active. Personal data is permanently deleted within 30 days of account deletion (except where law requires retention). To delete your account: open the app, go to Profile → ⋯ → Delete Account. For data requests, contact privacy@bopspot.app."
+     }
+    ]
+   },
+   {
+    "number": "11",
+    "title": "HAKLARINIZ",
+    "content": [
+     {
+      "type": "paragraph",
+      "text": "Bulunduğunuz yargı bölgesine bağlı olarak:"
+     },
+     {
+      "type": "bullets",
+      "items": [
+       "Erişim — verilerinizin bir kopyasını talep etme.",
+       "Düzeltme — hatalı verilerin düzeltilmesini talep etme.",
+       "Silme — verilerinizin silinmesini talep etme (\"unutulma hakkı\").",
+       "Taşınabilirlik — verilerinizi makine tarafından okunabilir formatta alma.",
+       "Kısıtlama — verilerinizin işlenme biçimine sınır getirilmesini talep etme.",
+       "İtiraz — meşru menfaatlere dayalı işlemeye itiraz etme.",
+       "Onayı geri çekme — cihaz ayarları aracılığıyla istediğiniz zaman."
+      ]
+     },
+     {
+      "type": "paragraph",
+      "text": "İletişim: privacy@bopspot.app. 30 gün içinde yanıt verilir."
+     }
+    ]
+   },
+   {
+    "number": "12",
+    "title": "KALİFORNİYA GİZLİLİK HAKLARI (CCPA)",
+    "content": [
+     {
+      "type": "paragraph",
+      "text": "Kaliforniya sakinleri: topladığımız verileri ve nasıl kullanıldığını öğrenebilir; silme talep edebilir; satışı reddedebilir (veri satmıyoruz); ve ayrımcı olmayan hizmet alabilir. İletişim: privacy@bopspot.app, konu: \"California Privacy Request\"."
+     }
+    ]
+   },
+   {
+    "number": "13",
+    "title": "ÇOCUKLARIN GİZLİLİĞİ",
+    "content": [
+     {
+      "type": "paragraph",
+      "text": "BopSpot, 13 yaş altındaki çocuklara yönelik değildir ve onlardan bilerek veri toplamaz. 13 yaş altında bir çocuğun hesabı olduğunu düşünüyorsanız privacy@bopspot.app ile iletişime geçin."
+     }
+    ]
+   },
+   {
+    "number": "14",
+    "title": "GÜVENLİK",
+    "content": [
+     {
+      "type": "paragraph",
+      "text": "Tüm iletişimler HTTPS/TLS ile şifrelenir. Kimlik doğrulama jetonları iOS Anahtarlık'ta saklanır. Güvenlik uygulamalarını düzenli olarak gözden geçiriyoruz. Güvenlik ihlali şüpheleniyorsanız: support@bopspot.app."
+     }
+    ]
+   },
+   {
+    "number": "15",
+    "title": "ULUSLARARASI VERİ TRANSFERLERI",
+    "content": [
+     {
+      "type": "paragraph",
+      "text": "Veriler Amerika Birleşik Devletleri'nde veya diğer ülkelerde işlenebilir. Gerektiğinde standart sözleşme maddeleri dahil uygun güvenceler uyguluyoruz."
+     }
+    ]
+   },
+   {
+    "number": "16",
+    "title": "POLİTİKADAKİ DEĞİŞİKLİKLER",
+    "content": [
+     {
+      "type": "paragraph",
+      "text": "Önemli değişiklikleri yürürlüğe girmeden en az 14 gün önce uygulama içi bildirim veya e-posta ile size bildireceğiz. Kullanmaya devam etmeniz kabul anlamına gelir."
+     }
+    ]
+   },
+   {
+    "number": "17",
+    "title": "BİZİMLETİŞİME GEÇİN",
+    "content": [
+     {
+      "type": "paragraph",
+      "text": "privacy@bopspot.app"
+     },
+     {
+      "type": "paragraph",
+      "text": "30 gün içinde yanıt verilir."
+     }
+    ]
+   }
+  ]
+ }
+}

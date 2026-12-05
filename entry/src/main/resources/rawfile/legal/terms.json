@@ -1,0 +1,492 @@
+{
+ "en": {
+  "category": "Legal",
+  "title": "Terms of Service",
+  "lastUpdated": "May 2026",
+  "intro": "Please read these Terms carefully before using BopSpot. By creating an account or using the app, you agree to be bound by these terms.",
+  "sections": [
+   {
+    "number": "01",
+    "title": "ACCEPTANCE OF TERMS",
+    "content": [
+     {
+      "type": "paragraph",
+      "text": "By downloading, installing, or using BopSpot, you agree to these Terms and our Privacy Policy. If you do not agree, you must not use BopSpot."
+     }
+    ]
+   },
+   {
+    "number": "02",
+    "title": "ELIGIBILITY",
+    "content": [
+     {
+      "type": "paragraph",
+      "text": "You must be at least 13 years of age. If under 18, your parent or legal guardian must review and agree to these Terms on your behalf."
+     }
+    ]
+   },
+   {
+    "number": "03",
+    "title": "YOUR ACCOUNT",
+    "content": [
+     {
+      "type": "paragraph",
+      "text": "You are responsible for all activity under your account. Provide accurate information. Do not create accounts for others without consent, or sell/transfer your account."
+     },
+     {
+      "type": "paragraph",
+      "text": "Notify us immediately of unauthorized access: support@bopspot.app."
+     }
+    ]
+   },
+   {
+    "number": "04",
+    "title": "USER CONTENT",
+    "content": [
+     {
+      "type": "paragraph",
+      "text": "You retain ownership of content you post (drops, notes, photos, comments, messages). By posting, you grant BopSpot a non-exclusive, worldwide, royalty-free license to store, display, and distribute your content solely to operate and improve the service. This license ends when you delete your content or account."
+     },
+     {
+      "type": "subheading",
+      "text": "Your content must not:"
+     },
+     {
+      "type": "bullets",
+      "items": [
+       "Infringe third-party intellectual property, privacy, or publicity rights.",
+       "Violate applicable laws.",
+       "Be defamatory, obscene, hateful, threatening, or harassing.",
+       "Contain spam, malware, or deceptive content.",
+       "Impersonate any person or entity.",
+       "Include others' personal information without their consent."
+      ]
+     }
+    ]
+   },
+   {
+    "number": "05",
+    "title": "COMMUNITY GUIDELINES",
+    "content": [
+     {
+      "type": "subheading",
+      "text": "You must not use BopSpot to:"
+     },
+     {
+      "type": "bullets",
+      "items": [
+       "Harass, bully, intimidate, or threaten other users.",
+       "Post content promoting violence, hatred, or illegal activity.",
+       "Share explicit or disturbing content.",
+       "Use location features to stalk or surveil others.",
+       "Spread misinformation or operate fake accounts."
+      ]
+     }
+    ]
+   },
+   {
+    "number": "06",
+    "title": "LOCATION SERVICES",
+    "content": [
+     {
+      "type": "paragraph",
+      "text": "Granting location permission allows BopSpot to read your GPS coordinates while the app is in the foreground. Your location is not automatically shared with other users. Live location sharing on the map only occurs when you manually tap the Check In button. You must check in each session — the app never restores a prior check-in state automatically. Check out at any time to stop sharing. Exercise appropriate judgment about when and where you drop songs."
+     }
+    ]
+   },
+   {
+    "number": "07",
+    "title": "SPOTIFY INTEGRATION",
+    "content": [
+     {
+      "type": "paragraph",
+      "text": "Music search is powered by the Spotify Web API. Use of music content is subject to Spotify's Terms of Service. BopSpot is not affiliated with or endorsed by Spotify AB."
+     }
+    ]
+   },
+   {
+    "number": "08",
+    "title": "COPYRIGHT & DMCA",
+    "content": [
+     {
+      "type": "paragraph",
+      "text": "To report copyright infringement, send a DMCA notice to legal@bopspot.app including: identification of the work and infringing content, your contact info, a good-faith statement, and a statement under penalty of perjury that you are authorized to act on behalf of the copyright owner."
+     }
+    ]
+   },
+   {
+    "number": "09",
+    "title": "PROHIBITED CONDUCT",
+    "content": [
+     {
+      "type": "subheading",
+      "text": "You agree not to:"
+     },
+     {
+      "type": "bullets",
+      "items": [
+       "Use BopSpot for any illegal purpose.",
+       "Reverse engineer or attempt to extract BopSpot's source code.",
+       "Use bots, scrapers, or automated tools to access BopSpot.",
+       "Circumvent or disable security features.",
+       "Harvest personal data of other users.",
+       "Transmit spam or unsolicited messages.",
+       "Create multiple accounts to evade restrictions.",
+       "Disrupt BopSpot's servers or infrastructure.",
+       "Exploit bugs or vulnerabilities (report them to support@bopspot.app)."
+      ]
+     }
+    ]
+   },
+   {
+    "number": "10",
+    "title": "INTELLECTUAL PROPERTY",
+    "content": [
+     {
+      "type": "paragraph",
+      "text": "The BopSpot app, logo, name, and original content are owned by BopSpot and its licensors. \"BopSpot\" is a trademark of BopSpot. Nothing in these Terms grants you rights to use our trademarks without prior written consent."
+     }
+    ]
+   },
+   {
+    "number": "11",
+    "title": "APPLE APP STORE",
+    "content": [
+     {
+      "type": "paragraph",
+      "text": "BopSpot is distributed via the Apple App Store. Apple is not a party to these Terms but is a third-party beneficiary and may enforce them against you. Your use is also subject to Apple's App Store Terms of Service."
+     }
+    ]
+   },
+   {
+    "number": "12",
+    "title": "THIRD-PARTY SERVICES",
+    "content": [
+     {
+      "type": "paragraph",
+      "text": "BopSpot may reference third-party services (e.g., Spotify). We are not responsible for their content, policies, or practices."
+     }
+    ]
+   },
+   {
+    "number": "13",
+    "title": "TERMINATION",
+    "content": [
+     {
+      "type": "paragraph",
+      "text": "We may suspend or terminate your access at any time for violations of these Terms. You may delete your account at any time via Profile → ⋯ → Delete Account. All your data is permanently removed within 30 days."
+     }
+    ]
+   },
+   {
+    "number": "14",
+    "title": "DISCLAIMERS",
+    "content": [
+     {
+      "type": "paragraph",
+      "text": "BopSpot is provided \"as is\" and \"as available\" without warranties of any kind. We do not warrant uninterrupted, error-free operation. Your use is at your sole risk."
+     }
+    ]
+   },
+   {
+    "number": "15",
+    "title": "LIMITATION OF LIABILITY",
+    "content": [
+     {
+      "type": "paragraph",
+      "text": "To the maximum extent permitted by law, BopSpot is not liable for any indirect, incidental, special, consequential, or punitive damages. Our total liability shall not exceed the greater of the amount you have paid us in the preceding 12 months or USD $50."
+     }
+    ]
+   },
+   {
+    "number": "16",
+    "title": "INDEMNIFICATION",
+    "content": [
+     {
+      "type": "paragraph",
+      "text": "You agree to indemnify and hold harmless BopSpot and its operators from any claims, damages, or expenses (including legal fees) arising from your use of BopSpot, your content, or your violation of these Terms."
+     }
+    ]
+   },
+   {
+    "number": "17",
+    "title": "GOVERNING LAW & DISPUTE RESOLUTION",
+    "content": [
+     {
+      "type": "paragraph",
+      "text": "Disputes shall first be attempted through good-faith informal negotiation (legal@bopspot.app). If unresolved within 30 days, they may be resolved through binding individual arbitration. Class actions are waived."
+     }
+    ]
+   },
+   {
+    "number": "18",
+    "title": "CHANGES TO THESE TERMS",
+    "content": [
+     {
+      "type": "paragraph",
+      "text": "We will notify you of material changes via in-app notice or email at least 14 days before they take effect. Continued use constitutes acceptance."
+     }
+    ]
+   },
+   {
+    "number": "19",
+    "title": "CONTACT US",
+    "content": [
+     {
+      "type": "paragraph",
+      "text": "legal@bopspot.app"
+     },
+     {
+      "type": "paragraph",
+      "text": "Response within 30 days."
+     }
+    ]
+   }
+  ]
+ },
+ "tr": {
+  "category": "Yasal",
+  "title": "Kullanım Şartları",
+  "lastUpdated": "May 2026",
+  "intro": "BopSpot'u kullanmadan önce lütfen bu Şartları dikkatlice okuyun. Hesap oluşturarak veya uygulamayı kullanarak bu şartlarla bağlı olmayı kabul etmiş olursunuz.",
+  "sections": [
+   {
+    "number": "01",
+    "title": "ŞARTLARIN KABULÜ",
+    "content": [
+     {
+      "type": "paragraph",
+      "text": "BopSpot'u indirerek, yükleyerek veya kullanarak bu Şartları ve Gizlilik Politikamızı kabul etmiş olursunuz. Kabul etmiyorsanız BopSpot'u kullanmamalısınız."
+     }
+    ]
+   },
+   {
+    "number": "02",
+    "title": "UYGUNLUK",
+    "content": [
+     {
+      "type": "paragraph",
+      "text": "En az 13 yaşında olmanız gerekmektedir. 18 yaşın altındaysanız ebeveyn veya yasal vasinizin bu Şartları sizin adınıza inceleyip kabul etmesi gerekir."
+     }
+    ]
+   },
+   {
+    "number": "03",
+    "title": "HESABINIZ",
+    "content": [
+     {
+      "type": "paragraph",
+      "text": "Hesabınız altındaki tüm faaliyetlerden siz sorumlusunuz. Doğru bilgi verin. Onay almadan başkaları adına hesap oluşturmayın veya hesabınızı satmayın/devretmeyin."
+     },
+     {
+      "type": "paragraph",
+      "text": "Yetkisiz erişimi derhal bize bildirin: support@bopspot.app."
+     }
+    ]
+   },
+   {
+    "number": "04",
+    "title": "KULLANICI İÇERİĞİ",
+    "content": [
+     {
+      "type": "paragraph",
+      "text": "Paylaştığınız içeriğin (bırakmalar, notlar, fotoğraflar, yorumlar, mesajlar) mülkiyeti size aittir. Paylaşım yaparak BopSpot'a yalnızca hizmeti işletmek ve geliştirmek amacıyla içeriğinizi saklama, görüntüleme ve dağıtma konusunda münhasır olmayan, dünya çapında, telif ücretsiz bir lisans vermiş olursunuz. Bu lisans, içeriğinizi veya hesabınızı sildiğinizde sona erer."
+     },
+     {
+      "type": "subheading",
+      "text": "İçeriğiniz:"
+     },
+     {
+      "type": "bullets",
+      "items": [
+       "Üçüncü tarafların fikri mülkiyet, gizlilik veya yayın haklarını ihlal etmemelidir.",
+       "Geçerli yasaları ihlal etmemelidir.",
+       "İftira niteliği taşımamalı, müstehcen, nefret içerikli, tehdit edici veya taciz edici olmamalıdır.",
+       "Spam, kötü amaçlı yazılım veya yanıltıcı içerik barındırmamalıdır.",
+       "Herhangi bir kişi veya kuruluşu taklit etmemelidir.",
+       "Başkalarının kişisel bilgilerini izinsiz içermemelidir."
+      ]
+     }
+    ]
+   },
+   {
+    "number": "05",
+    "title": "TOPLULUK KURALLARI",
+    "content": [
+     {
+      "type": "subheading",
+      "text": "BopSpot'u şu amaçlarla kullanamazsınız:"
+     },
+     {
+      "type": "bullets",
+      "items": [
+       "Diğer kullanıcıları taciz etmek, zorbalık yapmak, yıldırmak veya tehdit etmek.",
+       "Şiddet, nefret veya yasadışı faaliyeti teşvik eden içerik paylaşmak.",
+       "Müstehcen veya rahatsız edici içerik paylaşmak.",
+       "Başkalarını takip etmek veya gözetlemek için konum özelliklerini kullanmak.",
+       "Yanlış bilgi yaymak veya sahte hesaplar işletmek."
+      ]
+     }
+    ]
+   },
+   {
+    "number": "06",
+    "title": "KONUM SERVİSLERİ",
+    "content": [
+     {
+      "type": "paragraph",
+      "text": "Konum iznini vermek, BopSpot'un uygulama ön plandayken GPS koordinatlarınızı okumasına olanak tanır. Konumunuz diğer kullanıcılarla otomatik olarak paylaşılmaz. Haritada canlı konum paylaşımı yalnızca Check In düğmesine manuel dokunduğunuzda gerçekleşir. Her oturumda tekrar check-in yapmanız gerekir — uygulama önceki check-in durumunu hiçbir zaman otomatik olarak geri yüklemez. Paylaşımı durdurmak için istediğiniz zaman check-out yapabilirsiniz. Nerede ve ne zaman şarkı bıraktığınız konusunda uygun kararlar verin."
+     }
+    ]
+   },
+   {
+    "number": "07",
+    "title": "SPOTIFY ENTEGRASYONU",
+    "content": [
+     {
+      "type": "paragraph",
+      "text": "Müzik araması Spotify Web API'si tarafından desteklenmektedir. Müzik içeriğinin kullanımı Spotify'ın Hizmet Şartlarına tabidir. BopSpot, Spotify AB ile bağlantılı veya onun tarafından onaylanmış değildir."
+     }
+    ]
+   },
+   {
+    "number": "08",
+    "title": "TELİF HAKKI VE DMCA",
+    "content": [
+     {
+      "type": "paragraph",
+      "text": "Telif hakkı ihlalini bildirmek için legal@bopspot.app adresine şunları içeren bir DMCA bildirimi gönderin: eserin ve ihlal eden içeriğin tanımlanması, iletişim bilgileriniz, iyi niyetli bir beyan ve yeminli ifade cezası altında telif hakkı sahibi adına hareket etmeye yetkili olduğunuza dair beyan."
+     }
+    ]
+   },
+   {
+    "number": "09",
+    "title": "YASAK DAVRANIŞLAR",
+    "content": [
+     {
+      "type": "subheading",
+      "text": "Aşağıdakileri yapmamayı kabul ediyorsunuz:"
+     },
+     {
+      "type": "bullets",
+      "items": [
+       "BopSpot'u herhangi bir yasadışı amaçla kullanmak.",
+       "BopSpot'un kaynak kodunu tersine mühendislik yoluyla çıkarmaya çalışmak.",
+       "BopSpot'a erişmek için bot, veri kazıyıcı veya otomatik araçlar kullanmak.",
+       "Güvenlik özelliklerini devre dışı bırakmak veya atlatmak.",
+       "Diğer kullanıcıların kişisel verilerini toplamak.",
+       "Spam veya istenmeyen mesajlar göndermek.",
+       "Kısıtlamalardan kaçınmak amacıyla birden fazla hesap oluşturmak.",
+       "BopSpot'un sunucularını veya altyapısını aksatmak.",
+       "Hataları veya güvenlik açıklarını istismar etmek (bunları support@bopspot.app adresine bildirin)."
+      ]
+     }
+    ]
+   },
+   {
+    "number": "10",
+    "title": "FİKRİ MÜLKİYET",
+    "content": [
+     {
+      "type": "paragraph",
+      "text": "BopSpot uygulaması, logosu, adı ve orijinal içeriği BopSpot ve lisans verenlerine aittir. \"BopSpot\", BopSpot'un ticari markasıdır. Bu Şartlardaki hiçbir şey, önceden yazılı izin almaksızın ticari markalarımızı kullanma hakkı vermez."
+     }
+    ]
+   },
+   {
+    "number": "11",
+    "title": "APPLE APP STORE",
+    "content": [
+     {
+      "type": "paragraph",
+      "text": "BopSpot, Apple App Store aracılığıyla dağıtılmaktadır. Apple bu Şartların tarafı değildir; ancak üçüncü taraf lehdarıdır ve bu Şartları size karşı uygulayabilir. Kullanımınız ayrıca Apple'ın App Store Hizmet Şartlarına tabidir."
+     }
+    ]
+   },
+   {
+    "number": "12",
+    "title": "ÜÇÜNCÜ TARAF HİZMETLERİ",
+    "content": [
+     {
+      "type": "paragraph",
+      "text": "BopSpot, üçüncü taraf hizmetlere (örn. Spotify) atıfta bulunabilir. Bu hizmetlerin içeriği, politikaları veya uygulamalarından sorumlu değiliz."
+     }
+    ]
+   },
+   {
+    "number": "13",
+    "title": "FESİH",
+    "content": [
+     {
+      "type": "paragraph",
+      "text": "We may suspend or terminate your access at any time for violations of these Terms. You may delete your account at any time via Profile → ⋯ → Delete Account. All your data is permanently removed within 30 days."
+     }
+    ]
+   },
+   {
+    "number": "14",
+    "title": "SORUMLULUK REDDİ",
+    "content": [
+     {
+      "type": "paragraph",
+      "text": "BopSpot, hiçbir garanti verilmeksizin \"olduğu gibi\" ve \"mevcut olduğu ölçüde\" sunulmaktadır. Kesintisiz ve hatasız çalışmayı garanti etmiyoruz. Kullanım tamamen sizin sorumluluğunuzdadır."
+     }
+    ]
+   },
+   {
+    "number": "15",
+    "title": "SORUMLULUĞUN SINIRLANDIRILMASI",
+    "content": [
+     {
+      "type": "paragraph",
+      "text": "Yasanın izin verdiği azami ölçüde BopSpot; dolaylı, arızi, özel, sonuçsal veya cezai zararlardan sorumlu değildir. Toplam sorumluluğumuz, son 12 ayda bize ödediğiniz tutarı veya 50 ABD Dolarını aşamaz."
+     }
+    ]
+   },
+   {
+    "number": "16",
+    "title": "TAZMİNAT",
+    "content": [
+     {
+      "type": "paragraph",
+      "text": "BopSpot'u kullanımınızdan, içeriğinizden veya bu Şartları ihlal etmenizden kaynaklanan tüm talep, zarar veya masraflar (avukatlık ücretleri dahil) için BopSpot'u ve operatörlerini tazmin etmeyi ve zarar görmemelerini sağlamayı kabul ediyorsunuz."
+     }
+    ]
+   },
+   {
+    "number": "17",
+    "title": "GEÇERLİ HUKUK VE UYUŞMAZLIK ÇÖZÜMÜ",
+    "content": [
+     {
+      "type": "paragraph",
+      "text": "Anlaşmazlıklar önce iyi niyetle gayri resmi müzakere yoluyla çözülmeye çalışılır (legal@bopspot.app). 30 gün içinde çözüme kavuşturulamazsa bağlayıcı bireysel tahkim yoluna başvurulabilir. Toplu dava hakkından feragat edilmektedir."
+     }
+    ]
+   },
+   {
+    "number": "18",
+    "title": "BU ŞARTLARDAKI DEĞİŞİKLİKLER",
+    "content": [
+     {
+      "type": "paragraph",
+      "text": "Önemli değişiklikleri yürürlüğe girmeden en az 14 gün önce uygulama içi bildirim veya e-posta ile size bildireceğiz. Kullanmaya devam etmeniz kabul anlamına gelir."
+     }
+    ]
+   },
+   {
+    "number": "19",
+    "title": "BİZİMLETİŞİME GEÇİN",
+    "content": [
+     {
+      "type": "paragraph",
+      "text": "legal@bopspot.app"
+     },
+     {
+      "type": "paragraph",
+      "text": "30 gün içinde yanıt verilir."
+     }
+    ]
+   }
+  ]
+ }
+}
