@@ -87,6 +87,8 @@
     { "name": "map_note_placeholder", "value": "What's this song about for you?" },
     { "name": "map_change_song", "value": "Change Song" },
     { "name": "map_drop_it", "value": "Drop It!" },
+    { "name": "map_unavailable", "value": "Map unavailable" },
+    { "name": "map_unavailable_body", "value": "The map needs Map Kit enabled for this app, and a real device — it does not render in the previewer." },
     { "name": "map_drop_a_song", "value": "Drop a Song" },
 
     { "name": "feed_title", "value": "Feed" },

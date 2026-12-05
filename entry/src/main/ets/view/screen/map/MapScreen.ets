@@ -21,6 +21,8 @@ const CHAT_ROUTE: string = 'chat';
 const PROFILE_ROUTE: string = 'profile';
 /** Gives a pin's network image time to load before the snapshot is taken. */
 const PIN_SNAPSHOT_DELAY_MS: number = 500;
+/** How long to wait for the map before saying it is not coming. */
+const MAP_READY_TIMEOUT_MS: number = 2500;
 
 /** What a pin needs to draw itself, so the snapshot builder stays dumb. */
 interface PinSpec {
@@ -54,6 +56,9 @@ export struct MapScreen {
   @Local showUserSheet: boolean = false;
   @Local showDropSheet: boolean = false;
   @Local showDropSongSheet: boolean = false;
+  /** The map canvas is the one thing here that needs Map Kit and a device. */
+  @Local mapReady: boolean = false;
+  @Local mapLate: boolean = false;
 
   private stack: NavPathStack = new NavPathStack();
   private controller: map.MapComponentController | null = null;
@@ -79,6 +84,11 @@ export struct MapScreen {
 
   aboutToAppear(): void {
     this.vm.onAppear();
+    // Only complain once the map has had its chance, so a device that is
+    // simply slow never flashes the notice.
+    setTimeout(() => {
+      this.mapLate = true;
+    }, MAP_READY_TIMEOUT_MS);
   }
 
   aboutToDisappear(): void {
@@ -453,6 +463,34 @@ export struct MapScreen {
   build() {
     Navigation(this.stack) {
       Stack({ alignContent: Alignment.BottomEnd }) {
+        // Sits behind the canvas: without it a map that does not render leaves
+        // the controls floating on nothing, which reads as a broken screen.
+        Column()
+          .width('100%')
+          .height('100%')
+          .backgroundColor(BSColor.bgSecondary)
+
+        if (!this.mapReady && this.mapLate) {
+          Column({ space: 8 }) {
+            SymbolGlyph($r('sys.symbol.map'))
+              .fontSize(40)
+              .fontColor([BSColor.textTertiary])
+            Text($r('app.string.map_unavailable'))
+              .fontSize(15)
+              .fontWeight(FontWeight.Medium)
+              .fontColor(BSColor.textSecondary)
+            Text($r('app.string.map_unavailable_body'))
+              .fontSize(BSText.caption.size)
+              .fontWeight(BSText.caption.weight)
+              .fontColor(BSColor.textTertiary)
+              .textAlign(TextAlign.Center)
+              .padding({ left: 48, right: 48 })
+          }
+          .width('100%')
+          .height('100%')
+          .justifyContent(FlexAlign.Center)
+        }
+
         MapComponent({
           mapOptions: this.mapOptions,
           mapCallback: (err: BusinessError, controller: map.MapComponentController) => {
@@ -461,6 +499,7 @@ export struct MapScreen {
               return;
             }
             this.controller = controller;
+            this.mapReady = true;
             controller.setMyLocationEnabled(true);
             controller.setMyLocationControlsEnabled(false);
             controller.on('markerClick', (marker: map.Marker) => {

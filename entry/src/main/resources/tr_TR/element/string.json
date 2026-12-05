@@ -81,6 +81,8 @@
     { "name": "map_note_placeholder", "value": "Bu şarkı senin için ne ifade ediyor?" },
     { "name": "map_change_song", "value": "Şarkıyı Değiştir" },
     { "name": "map_drop_it", "value": "Bırak!" },
+    { "name": "map_unavailable", "value": "Harita kullanılamıyor" },
+    { "name": "map_unavailable_body", "value": "Harita bu uygulama için Map Kit'in açık olmasını ve gerçek bir cihaz gerektiriyor — previewer'da çizilmiyor." },
     { "name": "map_drop_a_song", "value": "Şarkı Bırak" },
 
     { "name": "feed_title", "value": "Akış" },
