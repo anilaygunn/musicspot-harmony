@@ -9,7 +9,7 @@ Connect by you — I cannot sign in to your account or register the app for you.
 | | |
 |---|---|
 | Target API | `6.1.1(24)` in `build-profile.json5`, `minAPIVersion`/`targetAPIVersion` 24 in `AppScope/app.json5` |
-| Bundle name | `app.musicspot.harmony` (must match AGC exactly) |
+| Bundle name | `com.musicspot.app` (must match AGC exactly) |
 | `client_id` | **No longer needed** and removed — see the note below |
 | Permissions | INTERNET, GET_NETWORK_INFO, LOCATION, APPROXIMATELY_LOCATION, CAMERA, VIBRATE in `entry/src/main/module.json5` |
 | Deep links | `bopspot://drop/{id}` and `https://bopspot.app/drop/{id}` declared as skills |
@@ -45,7 +45,7 @@ ViewModel still runs for real. The map canvas still needs Map Kit enabled
 ## 1. AppGallery Connect
 
 1. Sign in at AppGallery Connect and create a project, then an app inside it.
-2. Give the app the package name **`app.musicspot.harmony`**. If you want a
+2. Give the app the package name **`com.musicspot.app`**. If you want a
    different one, change `bundleName` in `AppScope/app.json5` to match — the two
    must be identical or the kits will not resolve.
 3. Open **Manage open capabilities** for that app and enable:
