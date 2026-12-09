@@ -1,4 +1,5 @@
 import { Di } from '../../di/Container';
+import { StoreKeys } from '../../core/storage/KeyValueStore';
 import { NotificationRoute, NotificationRouteKind } from '../../core/platform/NotificationService';
 import { Logger } from '../../core/util/Logger';
 import { Drop } from '../../model/Drop';
@@ -34,8 +35,8 @@ const BAR_HEIGHT: number = 64;
 export struct MainTabShell {
   @Require @Param appState: AppState;
 
-  @Local selected: number = TAB_MAP;
-  @Local loaded: Set<number> = new Set<number>([TAB_MAP]);
+  @Local selected: number = MainTabShell.restoredTab();
+  @Local loaded: Set<number> = new Set<number>([TAB_MAP, this.selected]);
   /** The bar steps aside for a chat, which has its own header. */
   @Local messagesInChat: boolean = false;
   @Local peopleInChat: boolean = false;
@@ -140,8 +141,15 @@ export struct MainTabShell {
     }
   }
 
+  /** Where the user was last. A tab is cheap to lose, so no forced flush. */
+  private static restoredTab(): number {
+    const tab: number = Di.get().prefs.getNumber(StoreKeys.SELECTED_TAB, TAB_MAP);
+    return tab >= TAB_MAP && tab <= TAB_PROFILE ? tab : TAB_MAP;
+  }
+
   private select(tab: number): void {
     this.loaded.add(tab);
+    Di.get().prefs.put(StoreKeys.SELECTED_TAB, tab);
     if (tab === this.selected) {
       // ponytail: same-tab tap pops that tab to its root once Messages,
       // People and Profile have navigation stacks of their own.
@@ -242,7 +250,8 @@ export struct MainTabShell {
     .backgroundColor(BSColor.bgPrimary)
     .bindSheet($$this.showDeepLinkDrop, this.deepLinkSheet(), {
       height: SheetSize.LARGE,
-      dragBar: true
+      dragBar: true,
+      showClose: false
     })
   }
 

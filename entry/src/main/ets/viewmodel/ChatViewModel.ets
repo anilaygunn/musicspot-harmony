@@ -2,6 +2,8 @@ import { util } from '@kit.ArkTS';
 import { ApiError } from '../core/net/ApiError';
 import { IWebSocketService } from '../core/net/WebSocketService';
 import { IHaptics } from '../core/platform/Haptics';
+import { IKeyValueStore, StoreKeys } from '../core/storage/KeyValueStore';
+import { Debouncer } from '../core/util/Debouncer';
 import { Drop } from '../model/Drop';
 import { Message, MessagesPage } from '../model/Message';
 import { ConversationRepository } from '../repository/ConversationRepository';
@@ -10,6 +12,8 @@ import { ConversationRepository } from '../repository/ConversationRepository';
  * One conversation. History comes over REST, everything live goes through the
  * chat socket — sending is socket-only, as on iOS.
  */
+const DRAFT_DEBOUNCE_MS: number = 500;
+
 @ObservedV2
 export class ChatViewModel {
   @Trace messages: Message[] = [];
@@ -26,15 +30,36 @@ export class ChatViewModel {
   private conversations: ConversationRepository;
   private sockets: IWebSocketService;
   private haptics: IHaptics;
+  private prefs: IKeyValueStore;
 
   private oldestMessageId: string | null = null;
   private currentUserId: string = '';
+  private draftSave: Debouncer = new Debouncer();
 
   constructor(conversations: ConversationRepository, sockets: IWebSocketService,
-              haptics: IHaptics) {
+              haptics: IHaptics, prefs: IKeyValueStore) {
     this.conversations = conversations;
     this.sockets = sockets;
     this.haptics = haptics;
+    this.prefs = prefs;
+  }
+
+  /**
+   * An unsent message is the one thing in a chat worth keeping: it is the only
+   * text here that the user wrote and nobody else has a copy of. Stored per
+   * conversation, so switching threads keeps both drafts.
+   */
+  setDraft(text: string): void {
+    this.messageText = text;
+    const key: string = StoreKeys.chatDraft(this.conversationId);
+    this.draftSave.run(DRAFT_DEBOUNCE_MS, () => {
+      this.prefs.putAndFlush(key, text);
+    });
+  }
+
+  private clearDraft(): void {
+    this.draftSave.cancel();
+    this.prefs.remove(StoreKeys.chatDraft(this.conversationId));
   }
 
   // MARK: - Connect
@@ -42,6 +67,7 @@ export class ChatViewModel {
   connect(conversationId: string, currentUserId: string): void {
     this.conversationId = conversationId;
     this.currentUserId = currentUserId;
+    this.messageText = this.prefs.getString(StoreKeys.chatDraft(conversationId), '');
     this.sockets.connectToChat(conversationId);
 
     this.sockets.onNewChatMessage = (message: Message) => {
@@ -66,7 +92,8 @@ export class ChatViewModel {
         if (this.messages[i].isLocalEcho) {
           const removed: Message = this.messages[i];
           this.messages.splice(i, 1);
-          this.messageText = removed.text ?? '';
+          // Rejected by the content filter: give the text back, draft included.
+          this.setDraft(removed.text ?? '');
           break;
         }
       }
@@ -129,6 +156,7 @@ export class ChatViewModel {
       return;
     }
     this.messageText = '';
+    this.clearDraft();
 
     // Shown straight away as a confirmed local message — no pending state.
     // The local_ prefix is what Message.isLocalEcho reads, and the server's

@@ -2,7 +2,7 @@ import { font } from '@kit.ArkUI';
 import { http } from '@kit.NetworkKit';
 import { AppEvent, EventBus, EventPayload } from '../../core/events/EventBus';
 import { ApiError, ApiErrorKind } from '../../core/net/ApiError';
-import { IKeyValueStore, StoreKeys } from '../../core/storage/KeyValueStore';
+import { IKeyValueStore, StoreEntry, StoreKeys } from '../../core/storage/KeyValueStore';
 import { ISecureStore, SecureKeys } from '../../core/storage/SecureStore';
 import { FormPart, IHttpClient } from '../../core/net/HttpClient';
 import { IHaptics } from '../../core/platform/Haptics';
@@ -23,7 +23,7 @@ import { User, UsernameRule } from '../../model/User';
 const BENCH_RUNS: string = 'bench.runs';
 
 /**
- * Test bench for the core layer — not part of the BopSpot UI.
+ * Test bench for the core layer — not part of the MusicSpot UI.
  *
  * No longer the entry page: view/pages/Index routes the real screens now. To
  * open this instead, point EntryAbility's loadContent at 'view/pages/DevBench'.
@@ -431,6 +431,16 @@ class MemoryStore implements IKeyValueStore {
 
   put(key: string, value: string | boolean | number): void {
     this.values.set(key, value);
+  }
+
+  async putAndFlush(key: string, value: string | boolean | number): Promise<void> {
+    this.values.set(key, value);
+  }
+
+  async putAll(entries: StoreEntry[]): Promise<void> {
+    for (const entry of entries) {
+      this.values.set(entry.key, entry.value);
+    }
   }
 
   putStringArray(key: string, value: string[]): void {

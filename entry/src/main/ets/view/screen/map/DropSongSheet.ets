@@ -222,7 +222,7 @@ export struct DropSongSheet {
             SongRow({
               song: song,
               onTap: () => {
-                this.vm.dropSelectedSong = song;
+                this.vm.selectSong(song);
               }
             })
             Divider()
@@ -340,7 +340,7 @@ export struct DropSongSheet {
             text: this.vm.dropNote,
             maxLength: NOTE_MAX,
             onTextChange: (value: string) => {
-              this.vm.dropNote = value;
+              this.vm.setDropNote(value);
             }
           })
         }

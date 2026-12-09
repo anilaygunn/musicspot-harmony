@@ -134,7 +134,7 @@ export class Container {
   }
 
   newChatViewModel(): ChatViewModel {
-    return new ChatViewModel(this.conversations, this.sockets, this.haptics);
+    return new ChatViewModel(this.conversations, this.sockets, this.haptics, this.prefs);
   }
 
   newProfileViewModel(): ProfileViewModel {

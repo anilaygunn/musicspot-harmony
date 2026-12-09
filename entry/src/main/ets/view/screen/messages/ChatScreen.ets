@@ -168,7 +168,7 @@ export struct ChatScreen {
           .constraintSize({ minHeight: 44, maxHeight: 120 })
           .layoutWeight(1)
           .onChange((value: string) => {
-            this.vm.messageText = value;
+            this.vm.setDraft(value);
           })
 
         SymbolGlyph($r('sys.symbol.paperplane_fill'))

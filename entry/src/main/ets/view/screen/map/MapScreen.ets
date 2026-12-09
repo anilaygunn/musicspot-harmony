@@ -575,7 +575,9 @@ export struct MapScreen {
           .borderRadius(32)
           .shadow({ radius: 24, color: BSColor.overlay, offsetY: 8 })
           .onClick(() => {
-            this.vm.resetDropFlow();
+            // No reset here any more: a drop left half-composed is restored on
+            // launch, and wiping it on open would throw that away. The flow is
+            // cleared once the drop actually goes out.
             this.vm.showDropSongSheet = true;
           })
         }

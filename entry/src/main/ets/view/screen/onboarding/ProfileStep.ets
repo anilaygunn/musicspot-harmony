@@ -79,7 +79,7 @@ export struct ProfileStep {
               text: this.vm.displayName,
               verticalPadding: 16,
               onTextChange: (value: string) => {
-                this.vm.displayName = value;
+                this.vm.setDisplayName(value);
               }
             })
 
@@ -113,7 +113,7 @@ export struct ProfileStep {
               minHeight: 72,
               counterInline: true,
               onTextChange: (value: string) => {
-                this.vm.bio = value;
+                this.vm.setBio(value);
               }
             })
           }

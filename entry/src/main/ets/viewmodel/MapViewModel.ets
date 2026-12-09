@@ -5,11 +5,13 @@ import { IWebSocketService } from '../core/net/WebSocketService';
 import { IHaptics } from '../core/platform/Haptics';
 import { IImageProcessor, ProcessedImage } from '../core/platform/ImageProcessor';
 import { GeoPoint, ILocationService } from '../core/platform/LocationService';
+import { ImageDraft } from '../core/storage/ImageDraft';
 import { IKeyValueStore, StoreKeys } from '../core/storage/KeyValueStore';
 import { Debouncer, delay } from '../core/util/Debouncer';
 import { Logger } from '../core/util/Logger';
 import { Strings } from '../core/util/Strings';
 import { Drop, MapUser } from '../model/Drop';
+import { SongDto } from '../model/Dto';
 import { Song } from '../model/Song';
 import { User } from '../model/User';
 import { DropRepository } from '../repository/DropRepository';
@@ -19,6 +21,8 @@ import { MusicRepository } from '../repository/MusicRepository';
 import { UserRepository } from '../repository/UserRepository';
 
 const SEARCH_DEBOUNCE_MS: number = 400;
+/** How long after the last keystroke the note is written to disk. */
+const DRAFT_DEBOUNCE_MS: number = 500;
 const NEARBY_RADIUS_KM: number = 5;
 const LOCATION_WAIT_MS: number = 2000;
 const TRENDING_COUNT: number = 10;
@@ -73,6 +77,9 @@ export class MapViewModel {
   private prefs: IKeyValueStore;
 
   private dropSearch: Debouncer = new Debouncer();
+  /** Keeps the note off the disk on every keystroke. */
+  private draftSave: Debouncer = new Debouncer();
+  private photoDraft: ImageDraft = new ImageDraft('drop_draft.jpg');
   private subscriptions: EventSubscriptions = new EventSubscriptions();
   private hasStarted: boolean = false;
 
@@ -90,6 +97,7 @@ export class MapViewModel {
     this.haptics = haptics;
     this.images = images;
     this.prefs = prefs;
+    this.restoreDropDraft();
   }
 
   // MARK: - Lifecycle
@@ -332,9 +340,62 @@ export class MapViewModel {
       const processed: ProcessedImage = await this.images.dropPhoto(picked);
       this.dropImageJpeg = processed.jpeg;
       this.dropImagePreview = processed.preview;
+      this.photoDraft.write(processed.jpeg);
     } catch (err) {
       Logger.warn(`drop photo processing failed: ${err}`);
     }
+  }
+
+  /** Picking a song is worth persisting at once; a note can wait 500 ms. */
+  selectSong(song: Song | null): void {
+    this.dropSelectedSong = song;
+    this.saveDropDraft();
+  }
+
+  setDropNote(note: string): void {
+    this.dropNote = note;
+    this.draftSave.run(DRAFT_DEBOUNCE_MS, () => {
+      this.saveDropDraft();
+    });
+  }
+
+  private async saveDropDraft(): Promise<void> {
+    const song: Song | null = this.dropSelectedSong;
+    await this.prefs.putAll([
+      {
+        key: StoreKeys.DROP_DRAFT_SONG,
+        value: song === null ? '' : JSON.stringify(song.toDto())
+      },
+      { key: StoreKeys.DROP_DRAFT_NOTE, value: this.dropNote }
+    ]);
+  }
+
+  /**
+   * Brings back a drop that was being composed when the app went away. Opening
+   * the sheet no longer wipes it — that is the point of keeping it.
+   */
+  private async restoreDropDraft(): Promise<void> {
+    const raw: string = this.prefs.getString(StoreKeys.DROP_DRAFT_SONG, '');
+    if (raw.length > 0) {
+      try {
+        this.dropSelectedSong = Song.fromDto(JSON.parse(raw) as SongDto);
+      } catch (err) {
+        Logger.warn(`drop draft song unreadable: ${err}`);
+      }
+    }
+    this.dropNote = this.prefs.getString(StoreKeys.DROP_DRAFT_NOTE, '');
+    const bytes: ArrayBuffer | null = this.photoDraft.readBytes();
+    if (bytes !== null) {
+      this.dropImageJpeg = bytes;
+      this.dropImagePreview = await this.photoDraft.readPreview(bytes);
+    }
+  }
+
+  private clearDropDraft(): void {
+    this.draftSave.cancel();
+    this.prefs.remove(StoreKeys.DROP_DRAFT_SONG);
+    this.prefs.remove(StoreKeys.DROP_DRAFT_NOTE);
+    this.photoDraft.clear();
   }
 
   searchForDrop(): void {
@@ -400,8 +461,10 @@ export class MapViewModel {
   clearDropImage(): void {
     this.dropImageJpeg = null;
     this.dropImagePreview = null;
+    this.photoDraft.clear();
   }
 
+  /** Called once the drop has been made; also forgets the saved draft. */
   resetDropFlow(): void {
     this.clearDropSearch();
     this.dropSelectedSong = null;
@@ -409,12 +472,14 @@ export class MapViewModel {
     this.dropImageJpeg = null;
     this.dropImagePreview = null;
     this.errorMessage = null;
+    this.clearDropDraft();
   }
 
   /** Back from the confirm screen — only the selection and the error go. */
   deselectSong(): void {
     this.dropSelectedSong = null;
     this.errorMessage = null;
+    this.saveDropDraft();
   }
 
   // MARK: - Check-in

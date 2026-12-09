@@ -1,9 +1,8 @@
-import { fileIo } from '@kit.CoreFileKit';
 import { image } from '@kit.ImageKit';
 import { ApiError } from '../core/net/ApiError';
 import { IImageProcessor, ProcessedImage } from '../core/platform/ImageProcessor';
+import { ImageDraft } from '../core/storage/ImageDraft';
 import { IKeyValueStore, StoreKeys } from '../core/storage/KeyValueStore';
-import { AppEnv } from '../core/util/AppEnv';
 import { Debouncer } from '../core/util/Debouncer';
 import { Logger } from '../core/util/Logger';
 import { Strings } from '../core/util/Strings';
@@ -17,7 +16,7 @@ import { AppRoute, AppState } from './AppState';
 const MAX_FAVORITES: number = 3;
 const SEARCH_DEBOUNCE_MS: number = 400;
 const USERNAME_DEBOUNCE_MS: number = 600;
-const AVATAR_CACHE_FILE: string = 'onboarding_avatar.jpg';
+const DRAFT_DEBOUNCE_MS: number = 500;
 
 /** Four-step profile creation, with progress that survives a restart. */
 @ObservedV2
@@ -58,6 +57,8 @@ export class OnboardingViewModel {
   private artistSearch: Debouncer = new Debouncer();
   private musicSearch: Debouncer = new Debouncer();
   private usernameCheck: Debouncer = new Debouncer();
+  private draftSave: Debouncer = new Debouncer();
+  private avatarDraft: ImageDraft = new ImageDraft('onboarding_avatar.jpg');
 
   constructor(users: UserRepository, music: MusicRepository, prefs: IKeyValueStore,
               images: IImageProcessor) {
@@ -76,7 +77,7 @@ export class OnboardingViewModel {
       const processed: ProcessedImage = await this.images.avatar(picked);
       this.avatarJpeg = processed.jpeg;
       this.avatarPreview = processed.preview;
-      OnboardingViewModel.writeAvatarCache(processed.jpeg);
+      this.avatarDraft.write(processed.jpeg);
     } catch (err) {
       Logger.warn(`avatar processing failed: ${err}`);
     }
@@ -95,6 +96,16 @@ export class OnboardingViewModel {
       && trimmed !== this.rejectedUsername;
   }
 
+  setDisplayName(value: string): void {
+    this.displayName = value;
+    this.saveProgressSoon();
+  }
+
+  setBio(value: string): void {
+    this.bio = value;
+    this.saveProgressSoon();
+  }
+
   /** Keeps the field lowercase and inside the allowed charset as the user types. */
   sanitizeUsername(): void {
     const cleaned: string = UsernameRule.sanitized(this.username);
@@ -106,6 +117,7 @@ export class OnboardingViewModel {
       this.errorMessage = null;
     }
     this.checkUsernameAvailability();
+    this.saveProgressSoon();
   }
 
   /**
@@ -264,15 +276,32 @@ export class OnboardingViewModel {
 
   // MARK: - Progress persistence
 
-  saveProgress(): void {
-    this.prefs.put(StoreKeys.OB_STEP, this.currentStep);
-    this.prefs.put(StoreKeys.OB_NAME, this.displayName);
-    this.prefs.put(StoreKeys.OB_USERNAME, this.username);
-    this.prefs.put(StoreKeys.OB_BIO, this.bio);
-    this.prefs.put(StoreKeys.OB_ARTISTS,
-      JSON.stringify(this.selectedArtists.map((a: Artist) => a.toDto())));
-    this.prefs.put(StoreKeys.OB_SONGS,
-      JSON.stringify(this.selectedSongs.map((s: Song) => s.toDto())));
+  /**
+   * Saving only on step changes loses everything typed on the step the user was
+   * still on, which is the step a crash is most likely to interrupt. Coalesced,
+   * because it runs on every keystroke.
+   */
+  private saveProgressSoon(): void {
+    this.draftSave.run(DRAFT_DEBOUNCE_MS, () => {
+      this.saveProgress();
+    });
+  }
+
+  async saveProgress(): Promise<void> {
+    await this.prefs.putAll([
+      { key: StoreKeys.OB_STEP, value: this.currentStep },
+      { key: StoreKeys.OB_NAME, value: this.displayName },
+      { key: StoreKeys.OB_USERNAME, value: this.username },
+      { key: StoreKeys.OB_BIO, value: this.bio },
+      {
+        key: StoreKeys.OB_ARTISTS,
+        value: JSON.stringify(this.selectedArtists.map((a: Artist) => a.toDto()))
+      },
+      {
+        key: StoreKeys.OB_SONGS,
+        value: JSON.stringify(this.selectedSongs.map((s: Song) => s.toDto()))
+      }
+    ]);
   }
 
   private restoreProgress(): void {
@@ -310,69 +339,24 @@ export class OnboardingViewModel {
   }
 
   private clearProgress(): void {
+    this.draftSave.cancel();
     this.prefs.remove(StoreKeys.OB_STEP);
     this.prefs.remove(StoreKeys.OB_NAME);
     this.prefs.remove(StoreKeys.OB_USERNAME);
     this.prefs.remove(StoreKeys.OB_BIO);
     this.prefs.remove(StoreKeys.OB_ARTISTS);
     this.prefs.remove(StoreKeys.OB_SONGS);
-    OnboardingViewModel.deleteAvatarCache();
+    this.avatarDraft.clear();
   }
 
   // MARK: - Avatar cache file (the picked photo survives a restart)
 
-  private static avatarPath(): string {
-    return `${AppEnv.context.cacheDir}/${AVATAR_CACHE_FILE}`;
-  }
-
-  private static writeAvatarCache(jpeg: ArrayBuffer): void {
-    try {
-      const path: string = OnboardingViewModel.avatarPath();
-      const file = fileIo.openSync(path,
-        fileIo.OpenMode.CREATE | fileIo.OpenMode.READ_WRITE | fileIo.OpenMode.TRUNC);
-      try {
-        fileIo.writeSync(file.fd, jpeg);
-      } finally {
-        fileIo.closeSync(file);
-      }
-    } catch (err) {
-      Logger.warn(`avatar cache write failed: ${err}`);
-    }
-  }
-
   private async restoreAvatarCache(): Promise<void> {
-    const path: string = OnboardingViewModel.avatarPath();
-    try {
-      if (!fileIo.accessSync(path)) {
-        return;
-      }
-      const size: number = fileIo.statSync(path).size;
-      if (size === 0) {
-        return;
-      }
-      const buffer: ArrayBuffer = new ArrayBuffer(size);
-      const file = fileIo.openSync(path, fileIo.OpenMode.READ_ONLY);
-      try {
-        fileIo.readSync(file.fd, buffer);
-      } finally {
-        fileIo.closeSync(file);
-      }
-      this.avatarJpeg = buffer;
-      const source: image.ImageSource = image.createImageSource(buffer);
-      this.avatarPreview = await source.createPixelMap();
-    } catch (err) {
-      Logger.warn(`avatar cache restore failed: ${err}`);
+    const bytes: ArrayBuffer | null = this.avatarDraft.readBytes();
+    if (bytes === null) {
+      return;
     }
-  }
-
-  private static deleteAvatarCache(): void {
-    try {
-      const path: string = OnboardingViewModel.avatarPath();
-      if (fileIo.accessSync(path)) {
-        fileIo.unlinkSync(path);
-      }
-    } catch (err) {
-      Logger.warn(`avatar cache delete failed: ${err}`);
-    }
+    this.avatarJpeg = bytes;
+    this.avatarPreview = await this.avatarDraft.readPreview(bytes);
   }
 }
