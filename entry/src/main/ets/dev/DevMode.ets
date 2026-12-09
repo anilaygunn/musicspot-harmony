@@ -5,7 +5,8 @@ import { IWebSocketService } from '../core/net/WebSocketService';
 import { GeoPoint, ILocationService } from '../core/platform/LocationService';
 import { Logger } from '../core/util/Logger';
 import { Drop, MapUser } from '../model/Drop';
-import { MapUserDto } from '../model/Dto';
+import { CommentDto, DropDto, EmbeddedDropDto, MapUserDto, MusicTasteDto, SongDto,
+  UserDto } from '../model/Dto';
 import { Message } from '../model/Message';
 import { DevSeed } from './DevSeed';
 
@@ -56,39 +57,148 @@ function list(values: Object[]): string {
   return envelope(JSON.stringify(values));
 }
 
-/** Canned answers, matched on the path the repositories ask for. */
+interface TextBody {
+  body?: string;
+}
+
+/**
+ * Canned answers, matched on the path the repositories ask for.
+ *
+ * Writes echo what was sent rather than replaying a fixture: a dropped song
+ * comes back as that song, a comment as the text you typed, a profile save as
+ * the fields you changed. Anything else and the app looks broken when it is
+ * only this stand-in being lazy. The edits live as long as the process does.
+ */
 class DevHttpClient implements IHttpClient {
+  /** Patched by profile saves, so an edit sticks for the session. */
+  private me: UserDto = DevSeed.me;
+  /** Drops made during this run, newest first. */
+  private created: DropDto[] = [];
+  private nextId: number = 100;
+
   async send(path: string, method: http.RequestMethod, jsonBody?: Object): Promise<string> {
-    return DevHttpClient.answer(path, method);
+    // A posted comment comes back as the comment that was posted.
+    if (path.includes('/comments') && method === http.RequestMethod.POST) {
+      const text: string = (jsonBody as TextBody)?.body ?? '';
+      const comment: CommentDto = {
+        id: `dv_cm_${this.nextId++}`,
+        user: this.me,
+        body: text,
+        created_at: new Date().toISOString()
+      };
+      return one(comment);
+    }
+    return this.answer(path, method);
   }
 
   async upload(path: string, method: http.RequestMethod, parts: FormPart[]): Promise<string> {
-    // Onboarding and profile saves both answer with the signed-in user.
     if (path.includes('/api/drops/create')) {
-      return one(DevSeed.myDrops[0]);
+      return one(this.newDrop(parts));
     }
-    return one(DevSeed.me);
+    // Onboarding and profile saves both answer with the signed-in user.
+    this.me = DevHttpClient.patchUser(this.me, parts);
+    return one(this.me);
   }
 
   async sendWithBearer(path: string, method: http.RequestMethod, bearer: string,
                        jsonBody?: Object): Promise<void> {
   }
 
-  private static answer(path: string, method: http.RequestMethod): string {
+  /** Builds the drop that was actually submitted, song and all. */
+  private newDrop(parts: FormPart[]): DropDto {
+    const spotifyId: string = DevHttpClient.field(parts, 'spotify_track_id') ?? '';
+    const song: SongDto | undefined =
+      DevSeed.songs.find((s: SongDto) => s.spotify_id === spotifyId);
+    const drop: DropDto = {
+      id: `dv_drop_${this.nextId++}`,
+      user: this.me,
+      track_name: song?.name ?? 'Unknown track',
+      artist_name: song?.artist ?? '',
+      album_art_url: song?.image_url,
+      spotify_track_id: spotifyId,
+      latitude: Number.parseFloat(DevHttpClient.field(parts, 'latitude') ?? '0'),
+      longitude: Number.parseFloat(DevHttpClient.field(parts, 'longitude') ?? '0'),
+      location_name: 'Washington Square Park',
+      likes_count: 0,
+      comments_count: 0,
+      liked_by_me: false,
+      created_at: new Date().toISOString()
+    };
+    const note: string | undefined = DevHttpClient.field(parts, 'note');
+    if (note !== undefined && note.length > 0) {
+      drop.note = note;
+    }
+    this.created.unshift(drop);
+    return drop;
+  }
+
+  /** Only the fields the sheet actually submitted are touched. */
+  private static patchUser(current: UserDto, parts: FormPart[]): UserDto {
+    const next: UserDto = {
+      id: current.id,
+      email: current.email,
+      display_name: DevHttpClient.field(parts, 'display_name') ?? current.display_name,
+      username: DevHttpClient.field(parts, 'username') ?? current.username,
+      bio: DevHttpClient.field(parts, 'bio') ?? current.bio,
+      avatar_url: current.avatar_url,
+      friend_count: current.friend_count,
+      drop_count: current.drop_count,
+      friend_status: current.friend_status,
+      music_tastes: current.music_tastes
+    };
+    const tastes: string | undefined = DevHttpClient.field(parts, 'music_tastes');
+    if (tastes !== undefined) {
+      try {
+        next.music_tastes = JSON.parse(tastes) as MusicTasteDto[];
+      } catch (err) {
+        Logger.warn(`DEV MODE: music_tastes not readable: ${err}`);
+      }
+    }
+    return next;
+  }
+
+  private static field(parts: FormPart[], name: string): string | undefined {
+    return parts.find((part: FormPart) => part.name === name)?.value;
+  }
+
+  /** Own drops: the ones made this run, then the seeded history. */
+  private ownDrops(): EmbeddedDropDto[] {
+    const mine: EmbeddedDropDto[] = this.created.map((d: DropDto) => {
+      const dto: EmbeddedDropDto = {
+        id: d.id,
+        track_name: d.track_name,
+        artist_name: d.artist_name,
+        album_art_url: d.album_art_url,
+        note: d.note,
+        latitude: d.latitude,
+        longitude: d.longitude,
+        location_name: d.location_name,
+        likes_count: d.likes_count,
+        comments_count: d.comments_count,
+        liked_by_me: d.liked_by_me,
+        created_at: d.created_at
+      };
+      return dto;
+    });
+    return mine.concat(DevSeed.embeddedDrops());
+  }
+
+  private answer(path: string, method: http.RequestMethod): string {
     // Auth — any email, any 6-digit code.
     if (path.includes('/api/auth/send-otp')) {
       Logger.info(`DEV MODE: OTP is ${DevMode.OTP}`);
       return envelope('{}');
     }
     if (path.includes('/api/auth/verify-otp')) {
-      return envelope(`{"token":"dev-token","user":${JSON.stringify(DevSeed.me)},"is_new_user":false}`);
+      return envelope(`{"token":"dev-token","user":${JSON.stringify(this.me)},"is_new_user":false}`);
     }
 
     // Profile. /me carries the counts beside the user and embeds the drops.
     if (path.includes('/api/users/me')) {
-      return envelope(`{"user":${JSON.stringify(DevSeed.me)},"drop_count":${DevSeed.myDrops.length},`
+      const drops: EmbeddedDropDto[] = this.ownDrops();
+      return envelope(`{"user":${JSON.stringify(this.me)},"drop_count":${drops.length},`
         + `"friend_count":${DevSeed.friends.length},`
-        + `"drops":${JSON.stringify(DevSeed.embeddedDrops())}}`);
+        + `"drops":${JSON.stringify(drops)}}`);
     }
     if (path.includes('/api/users/blocked')) {
       return list([]);
@@ -97,7 +207,7 @@ class DevHttpClient implements IHttpClient {
       return list(DevSeed.friends.concat([DevSeed.ava, DevSeed.jonas]));
     }
     if (path.includes('/api/users/') && path.includes('/drops')) {
-      return list(DevSeed.myDrops);
+      return list(this.created.concat(DevSeed.myDrops));
     }
     if (path.includes('/api/users/') && !path.includes('device-token')) {
       // Someone else's profile: the same shape, their own drops.
@@ -116,10 +226,11 @@ class DevHttpClient implements IHttpClient {
 
     // Drops and the feed
     if (path.includes('/api/feed')) {
-      return `{"data":${JSON.stringify(DevSeed.feed)},"meta":{"has_more":false}}`;
+      const feed: DropDto[] = this.created.concat(DevSeed.feed);
+      return `{"data":${JSON.stringify(feed)},"meta":{"has_more":false}}`;
     }
     if (path.includes('/api/drops/nearby')) {
-      return list(DevSeed.nearby);
+      return list(this.created.concat(DevSeed.nearby));
     }
     if (path.includes('/comments')) {
       return method === http.RequestMethod.POST
