@@ -3,7 +3,7 @@
   "category": "Legal",
   "title": "Privacy Policy",
   "lastUpdated": "May 2026",
-  "intro": "This Privacy Policy describes how BopSpot collects, uses, stores, and protects your personal information when you use our iOS application.",
+  "intro": "This Privacy Policy describes how MusicSpot collects, uses, stores, and protects your personal information when you use our iOS application.",
   "sections": [
    {
     "number": "01",
@@ -11,7 +11,7 @@
     "content": [
      {
       "type": "paragraph",
-      "text": "BopSpot is a location-based music sharing platform available on iOS. \"BopSpot\", \"we\", \"our\", or \"us\" refers to the BopSpot application and its operators."
+      "text": "MusicSpot is a location-based music sharing platform available on iOS. \"MusicSpot\", \"we\", \"our\", or \"us\" refers to the MusicSpot application and its operators."
      }
     ]
    },
@@ -40,7 +40,7 @@
       "type": "bullets",
       "items": [
        "Location for drops — when you create a song drop, your precise GPS coordinates at that moment are stored on our servers as part of the drop.",
-       "Check-in presence — when you manually check in, your live location is streamed to our servers and shared with other BopSpot users on the map for the duration of your check-in session. Location sharing stops immediately when you check out.",
+       "Check-in presence — when you manually check in, your live location is streamed to our servers and shared with other MusicSpot users on the map for the duration of your check-in session. Location sharing stops immediately when you check out.",
        "Push notification token — a device token registered with Apple APNs, used solely to deliver push notifications to your device.",
        "Server-side logs — request logs and error records generated on our servers when you use the app."
       ]
@@ -56,7 +56,7 @@
       "items": [
        "Authenticate your identity via one-time passcode (OTP).",
        "Display your drops, real-time map presence, profile, and activity on the map and feed.",
-       "Share your live location with nearby BopSpot users only when you have manually checked in.",
+       "Share your live location with nearby MusicSpot users only when you have manually checked in.",
        "Enable social features: friends, messaging, comments, and likes.",
        "Personalize your experience based on your music preferences.",
        "Deliver push notifications you have opted into.",
@@ -78,7 +78,7 @@
      {
       "type": "bullets",
       "items": [
-       "(a) Contract — necessary to provide the BopSpot service.",
+       "(a) Contract — necessary to provide the MusicSpot service.",
        "(b) Legitimate Interests — for analytics, security, and fraud prevention.",
        "(c) Consent — for push notifications and precise location access."
       ]
@@ -95,7 +95,7 @@
     "content": [
      {
       "type": "paragraph",
-      "text": "BopSpot uses the Spotify Web API for music search. When you search for songs, queries are forwarded to Spotify's servers. BopSpot does not access your Spotify account, listening history, or credentials. BopSpot is not affiliated with or endorsed by Spotify AB."
+      "text": "MusicSpot uses the Spotify Web API for music search. When you search for songs, queries are forwarded to Spotify's servers. MusicSpot does not access your Spotify account, listening history, or credentials. MusicSpot is not affiliated with or endorsed by Spotify AB."
      }
     ]
    },
@@ -105,7 +105,7 @@
     "content": [
      {
       "type": "paragraph",
-      "text": "Location is accessed only while the app is in the foreground (\"While Using\"). BopSpot reads your GPS coordinates only when needed and does not stream your location automatically."
+      "text": "Location is accessed only while the app is in the foreground (\"While Using\"). MusicSpot reads your GPS coordinates only when needed and does not stream your location automatically."
      },
      {
       "type": "paragraph",
@@ -113,11 +113,11 @@
      },
      {
       "type": "paragraph",
-      "text": "Live location sharing only occurs when you manually tap the Check In button. While checked in, your location is streamed to our servers and displayed to other BopSpot users on the map. Your location is no longer shared the moment you check out. You must check in again each time you open the app — prior check-in state is never restored automatically."
+      "text": "Live location sharing only occurs when you manually tap the Check In button. While checked in, your location is streamed to our servers and displayed to other MusicSpot users on the map. Your location is no longer shared the moment you check out. You must check in again each time you open the app — prior check-in state is never restored automatically."
      },
      {
       "type": "paragraph",
-      "text": "We do not collect background location. You can revoke location access at any time in iOS Settings › Privacy & Security › Location Services › BopSpot."
+      "text": "We do not collect background location. You can revoke location access at any time in iOS Settings › Privacy & Security › Location Services › MusicSpot."
      }
     ]
    },
@@ -127,7 +127,7 @@
     "content": [
      {
       "type": "paragraph",
-      "text": "Photos uploaded to drops or your profile are stored on BopSpot's servers and displayed to other users. We do not scan or analyze photos for any purpose other than display. Revoke access in iOS Settings › Privacy & Security › Photos › BopSpot."
+      "text": "Photos uploaded to drops or your profile are stored on MusicSpot's servers and displayed to other users. We do not scan or analyze photos for any purpose other than display. Revoke access in iOS Settings › Privacy & Security › Photos › MusicSpot."
      }
     ]
    },
@@ -152,7 +152,7 @@
      {
       "type": "bullets",
       "items": [
-       "With other BopSpot users — your live location on the map (only while you are manually checked in), public profile, drops, comments, and likes are visible to other users. Direct messages are visible only to conversation participants.",
+       "With other MusicSpot users — your live location on the map (only while you are manually checked in), public profile, drops, comments, and likes are visible to other users. Direct messages are visible only to conversation participants.",
        "With service providers — hosting, push notification delivery (Apple APNs), and server-side error monitoring. Bound to process data only on our behalf.",
        "With Spotify — music search queries are forwarded to Spotify's API to return results.",
        "For legal compliance — when required by law, court order, or to protect the rights and safety of users or the public.",
@@ -213,7 +213,7 @@
     "content": [
      {
       "type": "paragraph",
-      "text": "BopSpot is not directed at children under 13 and does not knowingly collect data from them. Contact privacy@bopspot.app if you believe a child under 13 has an account."
+      "text": "MusicSpot is not directed at children under 13 and does not knowingly collect data from them. Contact privacy@bopspot.app if you believe a child under 13 has an account."
      }
     ]
    },
@@ -267,7 +267,7 @@
   "category": "Yasal",
   "title": "Gizlilik Politikası",
   "lastUpdated": "May 2026",
-  "intro": "Bu Gizlilik Politikası, BopSpot'un iOS uygulamasını kullandığınızda kişisel bilgilerinizi nasıl topladığını, kullandığını, sakladığını ve koruduğunu açıklamaktadır.",
+  "intro": "Bu Gizlilik Politikası, MusicSpot'un iOS uygulamasını kullandığınızda kişisel bilgilerinizi nasıl topladığını, kullandığını, sakladığını ve koruduğunu açıklamaktadır.",
   "sections": [
    {
     "number": "01",
@@ -275,7 +275,7 @@
     "content": [
      {
       "type": "paragraph",
-      "text": "BopSpot, iOS'ta kullanılabilen konum tabanlı bir müzik paylaşım platformudur. \"BopSpot\", \"biz\", \"bizim\" veya \"bize\" ifadeleri BopSpot uygulamasını ve operatörlerini ifade eder."
+      "text": "MusicSpot, iOS'ta kullanılabilen konum tabanlı bir müzik paylaşım platformudur. \"MusicSpot\", \"biz\", \"bizim\" veya \"bize\" ifadeleri MusicSpot uygulamasını ve operatörlerini ifade eder."
      }
     ]
    },
@@ -304,7 +304,7 @@
       "type": "bullets",
       "items": [
        "Drop konumu — bir şarkı bıraktığınızda o andaki GPS koordinatlarınız sunucularımıza bırakmanın bir parçası olarak kaydedilir.",
-       "Check-in varlığı — manuel olarak check-in yaptığınızda anlık konumunuz check-in oturumunuz boyunca sunucularımıza iletilir ve haritada diğer BopSpot kullanıcılarıyla paylaşılır. Check-out yaptığınız anda konum paylaşımı durur.",
+       "Check-in varlığı — manuel olarak check-in yaptığınızda anlık konumunuz check-in oturumunuz boyunca sunucularımıza iletilir ve haritada diğer MusicSpot kullanıcılarıyla paylaşılır. Check-out yaptığınız anda konum paylaşımı durur.",
        "Bildirim jetonu — cihazınıza bildirim göndermek için yalnızca Apple APNs ile kayıtlı bir cihaz jetonu kullanılır.",
        "Sunucu tarafı günlükleri — uygulamayı kullandığınızda sunucularımızda oluşturulan istek günlükleri ve hata kayıtları."
       ]
@@ -320,7 +320,7 @@
       "items": [
        "Tek kullanımlık şifre (OTP) ile kimliğinizi doğrulama.",
        "Bırakmalarınızı, gerçek zamanlı harita varlığınızı, profilinizi ve aktivitelerinizi harita ve akışta görüntüleme.",
-       "Canlı konumunuzu yalnızca manuel olarak check-in yaptığınızda yakınlarınızdaki BopSpot kullanıcılarıyla paylaşma.",
+       "Canlı konumunuzu yalnızca manuel olarak check-in yaptığınızda yakınlarınızdaki MusicSpot kullanıcılarıyla paylaşma.",
        "Sosyal özellikleri etkinleştirme: arkadaşlar, mesajlaşma, yorumlar ve beğeniler.",
        "Müzik tercihlerinize göre deneyiminizi kişiselleştirme.",
        "Kabul ettiğiniz anlık bildirimleri iletme.",
@@ -342,7 +342,7 @@
      {
       "type": "bullets",
       "items": [
-       "(a) Sözleşme — BopSpot hizmetinin sunulması için gereklidir.",
+       "(a) Sözleşme — MusicSpot hizmetinin sunulması için gereklidir.",
        "(b) Meşru Menfaatler — analitik, güvenlik ve sahtekarlığın önlenmesi için.",
        "(c) Onay — anlık bildirimler ve hassas konum erişimi için."
       ]
@@ -359,7 +359,7 @@
     "content": [
      {
       "type": "paragraph",
-      "text": "BopSpot, müzik araması için Spotify Web API'sini kullanır. Şarkı aradığınızda sorgular Spotify sunucularına iletilir. BopSpot, Spotify hesabınıza, dinleme geçmişinize veya kimlik bilgilerinize erişmez. BopSpot, Spotify AB ile bağlantılı veya onun tarafından onaylanmış değildir."
+      "text": "MusicSpot, müzik araması için Spotify Web API'sini kullanır. Şarkı aradığınızda sorgular Spotify sunucularına iletilir. MusicSpot, Spotify hesabınıza, dinleme geçmişinize veya kimlik bilgilerinize erişmez. MusicSpot, Spotify AB ile bağlantılı veya onun tarafından onaylanmış değildir."
      }
     ]
    },
@@ -369,7 +369,7 @@
     "content": [
      {
       "type": "paragraph",
-      "text": "Konuma yalnızca uygulama ön planda açıkken (\"Kullanırken\") erişilir. BopSpot GPS koordinatlarınızı yalnızca gerektiğinde okur ve konumunuzu otomatik olarak iletmez."
+      "text": "Konuma yalnızca uygulama ön planda açıkken (\"Kullanırken\") erişilir. MusicSpot GPS koordinatlarınızı yalnızca gerektiğinde okur ve konumunuzu otomatik olarak iletmez."
      },
      {
       "type": "paragraph",
@@ -377,11 +377,11 @@
      },
      {
       "type": "paragraph",
-      "text": "Canlı konum paylaşımı yalnızca Check In düğmesine manuel olarak dokunduğunuzda gerçekleşir. Check-in yapıldığında konumunuz sunucularımıza iletilir ve haritada diğer BopSpot kullanıcılarına gösterilir. Check-out yaptığınız anda konumunuz artık paylaşılmaz. Uygulamayı her açtığınızda tekrar check-in yapmanız gerekir — önceki check-in durumu hiçbir zaman otomatik olarak geri yüklenmez."
+      "text": "Canlı konum paylaşımı yalnızca Check In düğmesine manuel olarak dokunduğunuzda gerçekleşir. Check-in yapıldığında konumunuz sunucularımıza iletilir ve haritada diğer MusicSpot kullanıcılarına gösterilir. Check-out yaptığınız anda konumunuz artık paylaşılmaz. Uygulamayı her açtığınızda tekrar check-in yapmanız gerekir — önceki check-in durumu hiçbir zaman otomatik olarak geri yüklenmez."
      },
      {
       "type": "paragraph",
-      "text": "Arka plan konumu toplamıyoruz. Konum erişimini istediğiniz zaman iOS Ayarları › Gizlilik ve Güvenlik › Konum Servisleri › BopSpot yolundan iptal edebilirsiniz."
+      "text": "Arka plan konumu toplamıyoruz. Konum erişimini istediğiniz zaman iOS Ayarları › Gizlilik ve Güvenlik › Konum Servisleri › MusicSpot yolundan iptal edebilirsiniz."
      }
     ]
    },
@@ -391,7 +391,7 @@
     "content": [
      {
       "type": "paragraph",
-      "text": "Bırakmalara veya profilinize yüklenen fotoğraflar BopSpot sunucularında saklanır ve diğer kullanıcılara gösterilir. Fotoğrafları gösterim dışında herhangi bir amaçla taramıyor veya analiz etmiyoruz. Erişimi iOS Ayarları › Gizlilik ve Güvenlik › Fotoğraflar › BopSpot yolundan iptal edebilirsiniz."
+      "text": "Bırakmalara veya profilinize yüklenen fotoğraflar MusicSpot sunucularında saklanır ve diğer kullanıcılara gösterilir. Fotoğrafları gösterim dışında herhangi bir amaçla taramıyor veya analiz etmiyoruz. Erişimi iOS Ayarları › Gizlilik ve Güvenlik › Fotoğraflar › MusicSpot yolundan iptal edebilirsiniz."
      }
     ]
    },
@@ -416,7 +416,7 @@
      {
       "type": "bullets",
       "items": [
-       "Diğer BopSpot kullanıcılarıyla — haritadaki canlı konumunuz (yalnızca manuel olarak check-in yaptığınızda), genel profil, droplar, yorumlar ve beğeniler diğer kullanıcılara görünür. Doğrudan mesajlar yalnızca konuşma katılımcılarına görünür.",
+       "Diğer MusicSpot kullanıcılarıyla — haritadaki canlı konumunuz (yalnızca manuel olarak check-in yaptığınızda), genel profil, droplar, yorumlar ve beğeniler diğer kullanıcılara görünür. Doğrudan mesajlar yalnızca konuşma katılımcılarına görünür.",
        "Hizmet sağlayıcılarıyla — barındırma, anlık bildirim iletimi (Apple APNs) ve sunucu tarafı hata izleme. Verileri yalnızca bizim adımıza işlemekle yükümlüdürler.",
        "Spotify ile — müzik arama sorguları sonuç döndürmek için Spotify API'sine iletilir.",
        "Yasal uyum için — yasa, mahkeme kararı gerektirdiğinde veya kullanıcıların ya da kamuoyunun haklarını ve güvenliğini korumak amacıyla.",
@@ -477,7 +477,7 @@
     "content": [
      {
       "type": "paragraph",
-      "text": "BopSpot, 13 yaş altındaki çocuklara yönelik değildir ve onlardan bilerek veri toplamaz. 13 yaş altında bir çocuğun hesabı olduğunu düşünüyorsanız privacy@bopspot.app ile iletişime geçin."
+      "text": "MusicSpot, 13 yaş altındaki çocuklara yönelik değildir ve onlardan bilerek veri toplamaz. 13 yaş altında bir çocuğun hesabı olduğunu düşünüyorsanız privacy@bopspot.app ile iletişime geçin."
      }
     ]
    },

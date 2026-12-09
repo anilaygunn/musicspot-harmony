@@ -1,6 +1,6 @@
 {
   "string": [
-    { "name": "perm_location_reason", "value": "BopSpot, yakındaki şarkı droplarını göstermek ve check-in yaptığında konumunu haritada diğer kullanıcılarla paylaşmak için konumunu kullanır." },
+    { "name": "perm_location_reason", "value": "MusicSpot, yakındaki şarkı droplarını göstermek ve check-in yaptığında konumunu haritada diğer kullanıcılarla paylaşmak için konumunu kullanır." },
     { "name": "perm_camera_reason", "value": "Drop'una fotoğraf eklemek için kamera erişimi gerekir." },
 
     { "name": "common_ok", "value": "Tamam" },
@@ -29,7 +29,7 @@
 
     { "name": "splash_tagline", "value": "YEREL FREKANSLAR AYARLANIYOR" },
 
-    { "name": "auth_title", "value": "BopSpot'a Giriş Yap" },
+    { "name": "auth_title", "value": "MusicSpot'a Giriş Yap" },
     { "name": "auth_subtitle", "value": "Uygulamaya devam etmek için e-postanı gir" },
     { "name": "auth_continue_email", "value": "E-posta ile Devam Et" },
     { "name": "auth_legal_prefix", "value": "Devam et'e tıklayarak kabul etmiş olursun:" },
@@ -65,7 +65,7 @@
     { "name": "map_checked_in", "value": "Check In Yapıldı" },
     { "name": "map_checkin_failed", "value": "Check-in Başarısız" },
     { "name": "map_share_location_q", "value": "Konumunu Paylaş?" },
-    { "name": "map_checkin_consent_body", "value": "Check-in yaptığında, anlık konumun haritada diğer BopSpot kullanıcılarına görünür. İstediğin zaman check-out yapabilirsin." },
+    { "name": "map_checkin_consent_body", "value": "Check-in yaptığında, anlık konumun haritada diğer MusicSpot kullanıcılarına görünür. İstediğin zaman check-out yapabilirsin." },
     { "name": "map_not_now", "value": "Şimdi Değil" },
     { "name": "map_your_location", "value": "Konumun" },
     { "name": "map_listening_to", "value": "Şu an dinliyor:" },

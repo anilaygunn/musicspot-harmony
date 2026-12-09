@@ -1,5 +1,5 @@
 /**
- * Wire shapes exactly as the BopSpot backend sends them (snake_case).
+ * Wire shapes exactly as the MusicSpot backend sends them (snake_case).
  *
  * The iOS build leaned on JSONDecoder's .convertFromSnakeCase plus per-model
  * CodingKeys; here the DTOs keep the server's names and the model classes own

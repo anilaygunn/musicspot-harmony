@@ -11,7 +11,7 @@ export struct EmailStep {
     Column() {
       Blank()
 
-      Image($r('app.media.logo_bopspot'))
+      Image($r('app.media.logo_musicspot'))
         .width(100)
         .height(100)
         .objectFit(ImageFit.Contain)

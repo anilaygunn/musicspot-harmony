@@ -1,10 +1,10 @@
 {
   "string": [
-    { "name": "module_desc", "value": "BopSpot entry module" },
-    { "name": "ability_desc", "value": "BopSpot" },
+    { "name": "module_desc", "value": "MusicSpot entry module" },
+    { "name": "ability_desc", "value": "MusicSpot" },
     { "name": "perm_internet_reason", "value": "Used to load drops, profiles and messages." },
     { "name": "perm_network_state_reason", "value": "Used to detect connection loss." },
-    { "name": "perm_location_reason", "value": "BopSpot uses your location to show nearby song drops and to share your position with other users on the map when you choose to check in." },
+    { "name": "perm_location_reason", "value": "MusicSpot uses your location to show nearby song drops and to share your position with other users on the map when you choose to check in." },
     { "name": "perm_camera_reason", "value": "Camera access is needed to add a photo to your drop." },
     { "name": "perm_vibrate_reason", "value": "Used for subtle feedback on likes and sends." },
 
@@ -34,7 +34,7 @@
 
     { "name": "splash_tagline", "value": "CALIBRATING LOCAL FREQUENCIES" },
 
-    { "name": "auth_title", "value": "Sign in to BopSpot" },
+    { "name": "auth_title", "value": "Sign in to MusicSpot" },
     { "name": "auth_subtitle", "value": "Enter your email to continue to the app" },
     { "name": "auth_email_placeholder", "value": "name@example.com" },
     { "name": "auth_continue_email", "value": "Continue with Email" },
@@ -71,7 +71,7 @@
     { "name": "map_checked_in", "value": "Checked In" },
     { "name": "map_checkin_failed", "value": "Check-in Failed" },
     { "name": "map_share_location_q", "value": "Share Your Location?" },
-    { "name": "map_checkin_consent_body", "value": "While checked in, your live location is visible to other BopSpot users on the map. You can check out at any time." },
+    { "name": "map_checkin_consent_body", "value": "While checked in, your live location is visible to other MusicSpot users on the map. You can check out at any time." },
     { "name": "map_not_now", "value": "Not Now" },
     { "name": "map_your_location", "value": "Your Location" },
     { "name": "map_listening_to", "value": "Listening to" },

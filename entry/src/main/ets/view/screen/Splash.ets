@@ -45,7 +45,7 @@ export struct Splash {
         .opacity(0.05)
 
       Column({ space: 40 }) {
-        Image($r('app.media.logo_bopspot'))
+        Image($r('app.media.logo_musicspot'))
           .width(200)
           .height(200)
           .objectFit(ImageFit.Contain)

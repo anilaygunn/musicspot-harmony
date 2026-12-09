@@ -3,7 +3,7 @@ import { Logger } from '../util/Logger';
 import { ApiError, ApiErrorKind } from './ApiError';
 
 /**
- * Every BopSpot response is wrapped in { "data": …, "meta": … }.
+ * Every MusicSpot response is wrapped in { "data": …, "meta": … }.
  * This is APIClient.unwrap/decode from the iOS build: a parse failure becomes
  * a decoding ApiError instead of leaking a raw SyntaxError into a ViewModel.
  */

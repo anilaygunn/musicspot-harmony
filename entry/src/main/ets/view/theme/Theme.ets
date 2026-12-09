@@ -2,7 +2,7 @@ import { font, UIContext } from '@kit.ArkUI';
 import { Logger } from '../../core/util/Logger';
 
 /**
- * BopSpot design tokens — the "paper & ink" theme.
+ * MusicSpot design tokens — the "paper & ink" theme.
  * Light-first: white paper, near-black ink, soft gray-blue fills.
  *
  * iOS built each colour with a UIColor(traits:) closure. HarmonyOS resolves

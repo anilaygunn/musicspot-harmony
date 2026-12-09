@@ -1,10 +1,10 @@
 {
   "app": {
     // HarmonyOS requires at least three dot-separated segments, so the iOS id
-    // (Anil.BopSpot) cannot be reused verbatim. This must match the bundle name
+    // (Anil.MusicSpot) cannot be reused verbatim. This must match the bundle name
     // registered in AppGallery Connect.
-    "bundleName": "app.bopspot.harmony",
-    "vendor": "BopSpot",
+    "bundleName": "app.musicspot.harmony",
+    "vendor": "MusicSpot",
     "versionCode": 1000000,
     "versionName": "1.0.0",
     "icon": "$media:app_icon",

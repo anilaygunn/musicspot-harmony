@@ -110,5 +110,5 @@ export class SecureStore implements ISecureStore {
 
 /** Alias constants — one place, so a typo cannot silently sign the user out. */
 export class SecureKeys {
-  static readonly AUTH_TOKEN: string = 'bopspot.authToken';
+  static readonly AUTH_TOKEN: string = 'musicspot.authToken';
 }

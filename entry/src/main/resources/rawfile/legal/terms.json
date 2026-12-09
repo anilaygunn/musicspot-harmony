@@ -3,7 +3,7 @@
   "category": "Legal",
   "title": "Terms of Service",
   "lastUpdated": "May 2026",
-  "intro": "Please read these Terms carefully before using BopSpot. By creating an account or using the app, you agree to be bound by these terms.",
+  "intro": "Please read these Terms carefully before using MusicSpot. By creating an account or using the app, you agree to be bound by these terms.",
   "sections": [
    {
     "number": "01",
@@ -11,7 +11,7 @@
     "content": [
      {
       "type": "paragraph",
-      "text": "By downloading, installing, or using BopSpot, you agree to these Terms and our Privacy Policy. If you do not agree, you must not use BopSpot."
+      "text": "By downloading, installing, or using MusicSpot, you agree to these Terms and our Privacy Policy. If you do not agree, you must not use MusicSpot."
      }
     ]
    },
@@ -45,7 +45,7 @@
     "content": [
      {
       "type": "paragraph",
-      "text": "You retain ownership of content you post (drops, notes, photos, comments, messages). By posting, you grant BopSpot a non-exclusive, worldwide, royalty-free license to store, display, and distribute your content solely to operate and improve the service. This license ends when you delete your content or account."
+      "text": "You retain ownership of content you post (drops, notes, photos, comments, messages). By posting, you grant MusicSpot a non-exclusive, worldwide, royalty-free license to store, display, and distribute your content solely to operate and improve the service. This license ends when you delete your content or account."
      },
      {
       "type": "subheading",
@@ -70,7 +70,7 @@
     "content": [
      {
       "type": "subheading",
-      "text": "You must not use BopSpot to:"
+      "text": "You must not use MusicSpot to:"
      },
      {
       "type": "bullets",
@@ -90,7 +90,7 @@
     "content": [
      {
       "type": "paragraph",
-      "text": "Granting location permission allows BopSpot to read your GPS coordinates while the app is in the foreground. Your location is not automatically shared with other users. Live location sharing on the map only occurs when you manually tap the Check In button. You must check in each session — the app never restores a prior check-in state automatically. Check out at any time to stop sharing. Exercise appropriate judgment about when and where you drop songs."
+      "text": "Granting location permission allows MusicSpot to read your GPS coordinates while the app is in the foreground. Your location is not automatically shared with other users. Live location sharing on the map only occurs when you manually tap the Check In button. You must check in each session — the app never restores a prior check-in state automatically. Check out at any time to stop sharing. Exercise appropriate judgment about when and where you drop songs."
      }
     ]
    },
@@ -100,7 +100,7 @@
     "content": [
      {
       "type": "paragraph",
-      "text": "Music search is powered by the Spotify Web API. Use of music content is subject to Spotify's Terms of Service. BopSpot is not affiliated with or endorsed by Spotify AB."
+      "text": "Music search is powered by the Spotify Web API. Use of music content is subject to Spotify's Terms of Service. MusicSpot is not affiliated with or endorsed by Spotify AB."
      }
     ]
    },
@@ -125,14 +125,14 @@
      {
       "type": "bullets",
       "items": [
-       "Use BopSpot for any illegal purpose.",
-       "Reverse engineer or attempt to extract BopSpot's source code.",
-       "Use bots, scrapers, or automated tools to access BopSpot.",
+       "Use MusicSpot for any illegal purpose.",
+       "Reverse engineer or attempt to extract MusicSpot's source code.",
+       "Use bots, scrapers, or automated tools to access MusicSpot.",
        "Circumvent or disable security features.",
        "Harvest personal data of other users.",
        "Transmit spam or unsolicited messages.",
        "Create multiple accounts to evade restrictions.",
-       "Disrupt BopSpot's servers or infrastructure.",
+       "Disrupt MusicSpot's servers or infrastructure.",
        "Exploit bugs or vulnerabilities (report them to support@bopspot.app)."
       ]
      }
@@ -144,7 +144,7 @@
     "content": [
      {
       "type": "paragraph",
-      "text": "The BopSpot app, logo, name, and original content are owned by BopSpot and its licensors. \"BopSpot\" is a trademark of BopSpot. Nothing in these Terms grants you rights to use our trademarks without prior written consent."
+      "text": "The MusicSpot app, logo, name, and original content are owned by MusicSpot and its licensors. \"MusicSpot\" is a trademark of MusicSpot. Nothing in these Terms grants you rights to use our trademarks without prior written consent."
      }
     ]
    },
@@ -154,7 +154,7 @@
     "content": [
      {
       "type": "paragraph",
-      "text": "BopSpot is distributed via the Apple App Store. Apple is not a party to these Terms but is a third-party beneficiary and may enforce them against you. Your use is also subject to Apple's App Store Terms of Service."
+      "text": "MusicSpot is distributed via the Apple App Store. Apple is not a party to these Terms but is a third-party beneficiary and may enforce them against you. Your use is also subject to Apple's App Store Terms of Service."
      }
     ]
    },
@@ -164,7 +164,7 @@
     "content": [
      {
       "type": "paragraph",
-      "text": "BopSpot may reference third-party services (e.g., Spotify). We are not responsible for their content, policies, or practices."
+      "text": "MusicSpot may reference third-party services (e.g., Spotify). We are not responsible for their content, policies, or practices."
      }
     ]
    },
@@ -184,7 +184,7 @@
     "content": [
      {
       "type": "paragraph",
-      "text": "BopSpot is provided \"as is\" and \"as available\" without warranties of any kind. We do not warrant uninterrupted, error-free operation. Your use is at your sole risk."
+      "text": "MusicSpot is provided \"as is\" and \"as available\" without warranties of any kind. We do not warrant uninterrupted, error-free operation. Your use is at your sole risk."
      }
     ]
    },
@@ -194,7 +194,7 @@
     "content": [
      {
       "type": "paragraph",
-      "text": "To the maximum extent permitted by law, BopSpot is not liable for any indirect, incidental, special, consequential, or punitive damages. Our total liability shall not exceed the greater of the amount you have paid us in the preceding 12 months or USD $50."
+      "text": "To the maximum extent permitted by law, MusicSpot is not liable for any indirect, incidental, special, consequential, or punitive damages. Our total liability shall not exceed the greater of the amount you have paid us in the preceding 12 months or USD $50."
      }
     ]
    },
@@ -204,7 +204,7 @@
     "content": [
      {
       "type": "paragraph",
-      "text": "You agree to indemnify and hold harmless BopSpot and its operators from any claims, damages, or expenses (including legal fees) arising from your use of BopSpot, your content, or your violation of these Terms."
+      "text": "You agree to indemnify and hold harmless MusicSpot and its operators from any claims, damages, or expenses (including legal fees) arising from your use of MusicSpot, your content, or your violation of these Terms."
      }
     ]
    },
@@ -248,7 +248,7 @@
   "category": "Yasal",
   "title": "Kullanım Şartları",
   "lastUpdated": "May 2026",
-  "intro": "BopSpot'u kullanmadan önce lütfen bu Şartları dikkatlice okuyun. Hesap oluşturarak veya uygulamayı kullanarak bu şartlarla bağlı olmayı kabul etmiş olursunuz.",
+  "intro": "MusicSpot'u kullanmadan önce lütfen bu Şartları dikkatlice okuyun. Hesap oluşturarak veya uygulamayı kullanarak bu şartlarla bağlı olmayı kabul etmiş olursunuz.",
   "sections": [
    {
     "number": "01",
@@ -256,7 +256,7 @@
     "content": [
      {
       "type": "paragraph",
-      "text": "BopSpot'u indirerek, yükleyerek veya kullanarak bu Şartları ve Gizlilik Politikamızı kabul etmiş olursunuz. Kabul etmiyorsanız BopSpot'u kullanmamalısınız."
+      "text": "MusicSpot'u indirerek, yükleyerek veya kullanarak bu Şartları ve Gizlilik Politikamızı kabul etmiş olursunuz. Kabul etmiyorsanız MusicSpot'u kullanmamalısınız."
      }
     ]
    },
@@ -290,7 +290,7 @@
     "content": [
      {
       "type": "paragraph",
-      "text": "Paylaştığınız içeriğin (bırakmalar, notlar, fotoğraflar, yorumlar, mesajlar) mülkiyeti size aittir. Paylaşım yaparak BopSpot'a yalnızca hizmeti işletmek ve geliştirmek amacıyla içeriğinizi saklama, görüntüleme ve dağıtma konusunda münhasır olmayan, dünya çapında, telif ücretsiz bir lisans vermiş olursunuz. Bu lisans, içeriğinizi veya hesabınızı sildiğinizde sona erer."
+      "text": "Paylaştığınız içeriğin (bırakmalar, notlar, fotoğraflar, yorumlar, mesajlar) mülkiyeti size aittir. Paylaşım yaparak MusicSpot'a yalnızca hizmeti işletmek ve geliştirmek amacıyla içeriğinizi saklama, görüntüleme ve dağıtma konusunda münhasır olmayan, dünya çapında, telif ücretsiz bir lisans vermiş olursunuz. Bu lisans, içeriğinizi veya hesabınızı sildiğinizde sona erer."
      },
      {
       "type": "subheading",
@@ -315,7 +315,7 @@
     "content": [
      {
       "type": "subheading",
-      "text": "BopSpot'u şu amaçlarla kullanamazsınız:"
+      "text": "MusicSpot'u şu amaçlarla kullanamazsınız:"
      },
      {
       "type": "bullets",
@@ -335,7 +335,7 @@
     "content": [
      {
       "type": "paragraph",
-      "text": "Konum iznini vermek, BopSpot'un uygulama ön plandayken GPS koordinatlarınızı okumasına olanak tanır. Konumunuz diğer kullanıcılarla otomatik olarak paylaşılmaz. Haritada canlı konum paylaşımı yalnızca Check In düğmesine manuel dokunduğunuzda gerçekleşir. Her oturumda tekrar check-in yapmanız gerekir — uygulama önceki check-in durumunu hiçbir zaman otomatik olarak geri yüklemez. Paylaşımı durdurmak için istediğiniz zaman check-out yapabilirsiniz. Nerede ve ne zaman şarkı bıraktığınız konusunda uygun kararlar verin."
+      "text": "Konum iznini vermek, MusicSpot'un uygulama ön plandayken GPS koordinatlarınızı okumasına olanak tanır. Konumunuz diğer kullanıcılarla otomatik olarak paylaşılmaz. Haritada canlı konum paylaşımı yalnızca Check In düğmesine manuel dokunduğunuzda gerçekleşir. Her oturumda tekrar check-in yapmanız gerekir — uygulama önceki check-in durumunu hiçbir zaman otomatik olarak geri yüklemez. Paylaşımı durdurmak için istediğiniz zaman check-out yapabilirsiniz. Nerede ve ne zaman şarkı bıraktığınız konusunda uygun kararlar verin."
      }
     ]
    },
@@ -345,7 +345,7 @@
     "content": [
      {
       "type": "paragraph",
-      "text": "Müzik araması Spotify Web API'si tarafından desteklenmektedir. Müzik içeriğinin kullanımı Spotify'ın Hizmet Şartlarına tabidir. BopSpot, Spotify AB ile bağlantılı veya onun tarafından onaylanmış değildir."
+      "text": "Müzik araması Spotify Web API'si tarafından desteklenmektedir. Müzik içeriğinin kullanımı Spotify'ın Hizmet Şartlarına tabidir. MusicSpot, Spotify AB ile bağlantılı veya onun tarafından onaylanmış değildir."
      }
     ]
    },
@@ -370,14 +370,14 @@
      {
       "type": "bullets",
       "items": [
-       "BopSpot'u herhangi bir yasadışı amaçla kullanmak.",
-       "BopSpot'un kaynak kodunu tersine mühendislik yoluyla çıkarmaya çalışmak.",
-       "BopSpot'a erişmek için bot, veri kazıyıcı veya otomatik araçlar kullanmak.",
+       "MusicSpot'u herhangi bir yasadışı amaçla kullanmak.",
+       "MusicSpot'un kaynak kodunu tersine mühendislik yoluyla çıkarmaya çalışmak.",
+       "MusicSpot'a erişmek için bot, veri kazıyıcı veya otomatik araçlar kullanmak.",
        "Güvenlik özelliklerini devre dışı bırakmak veya atlatmak.",
        "Diğer kullanıcıların kişisel verilerini toplamak.",
        "Spam veya istenmeyen mesajlar göndermek.",
        "Kısıtlamalardan kaçınmak amacıyla birden fazla hesap oluşturmak.",
-       "BopSpot'un sunucularını veya altyapısını aksatmak.",
+       "MusicSpot'un sunucularını veya altyapısını aksatmak.",
        "Hataları veya güvenlik açıklarını istismar etmek (bunları support@bopspot.app adresine bildirin)."
       ]
      }
@@ -389,7 +389,7 @@
     "content": [
      {
       "type": "paragraph",
-      "text": "BopSpot uygulaması, logosu, adı ve orijinal içeriği BopSpot ve lisans verenlerine aittir. \"BopSpot\", BopSpot'un ticari markasıdır. Bu Şartlardaki hiçbir şey, önceden yazılı izin almaksızın ticari markalarımızı kullanma hakkı vermez."
+      "text": "MusicSpot uygulaması, logosu, adı ve orijinal içeriği MusicSpot ve lisans verenlerine aittir. \"MusicSpot\", MusicSpot'un ticari markasıdır. Bu Şartlardaki hiçbir şey, önceden yazılı izin almaksızın ticari markalarımızı kullanma hakkı vermez."
      }
     ]
    },
@@ -399,7 +399,7 @@
     "content": [
      {
       "type": "paragraph",
-      "text": "BopSpot, Apple App Store aracılığıyla dağıtılmaktadır. Apple bu Şartların tarafı değildir; ancak üçüncü taraf lehdarıdır ve bu Şartları size karşı uygulayabilir. Kullanımınız ayrıca Apple'ın App Store Hizmet Şartlarına tabidir."
+      "text": "MusicSpot, Apple App Store aracılığıyla dağıtılmaktadır. Apple bu Şartların tarafı değildir; ancak üçüncü taraf lehdarıdır ve bu Şartları size karşı uygulayabilir. Kullanımınız ayrıca Apple'ın App Store Hizmet Şartlarına tabidir."
      }
     ]
    },
@@ -409,7 +409,7 @@
     "content": [
      {
       "type": "paragraph",
-      "text": "BopSpot, üçüncü taraf hizmetlere (örn. Spotify) atıfta bulunabilir. Bu hizmetlerin içeriği, politikaları veya uygulamalarından sorumlu değiliz."
+      "text": "MusicSpot, üçüncü taraf hizmetlere (örn. Spotify) atıfta bulunabilir. Bu hizmetlerin içeriği, politikaları veya uygulamalarından sorumlu değiliz."
      }
     ]
    },
@@ -429,7 +429,7 @@
     "content": [
      {
       "type": "paragraph",
-      "text": "BopSpot, hiçbir garanti verilmeksizin \"olduğu gibi\" ve \"mevcut olduğu ölçüde\" sunulmaktadır. Kesintisiz ve hatasız çalışmayı garanti etmiyoruz. Kullanım tamamen sizin sorumluluğunuzdadır."
+      "text": "MusicSpot, hiçbir garanti verilmeksizin \"olduğu gibi\" ve \"mevcut olduğu ölçüde\" sunulmaktadır. Kesintisiz ve hatasız çalışmayı garanti etmiyoruz. Kullanım tamamen sizin sorumluluğunuzdadır."
      }
     ]
    },
@@ -439,7 +439,7 @@
     "content": [
      {
       "type": "paragraph",
-      "text": "Yasanın izin verdiği azami ölçüde BopSpot; dolaylı, arızi, özel, sonuçsal veya cezai zararlardan sorumlu değildir. Toplam sorumluluğumuz, son 12 ayda bize ödediğiniz tutarı veya 50 ABD Dolarını aşamaz."
+      "text": "Yasanın izin verdiği azami ölçüde MusicSpot; dolaylı, arızi, özel, sonuçsal veya cezai zararlardan sorumlu değildir. Toplam sorumluluğumuz, son 12 ayda bize ödediğiniz tutarı veya 50 ABD Dolarını aşamaz."
      }
     ]
    },
@@ -449,7 +449,7 @@
     "content": [
      {
       "type": "paragraph",
-      "text": "BopSpot'u kullanımınızdan, içeriğinizden veya bu Şartları ihlal etmenizden kaynaklanan tüm talep, zarar veya masraflar (avukatlık ücretleri dahil) için BopSpot'u ve operatörlerini tazmin etmeyi ve zarar görmemelerini sağlamayı kabul ediyorsunuz."
+      "text": "MusicSpot'u kullanımınızdan, içeriğinizden veya bu Şartları ihlal etmenizden kaynaklanan tüm talep, zarar veya masraflar (avukatlık ücretleri dahil) için MusicSpot'u ve operatörlerini tazmin etmeyi ve zarar görmemelerini sağlamayı kabul ediyorsunuz."
      }
     ]
    },

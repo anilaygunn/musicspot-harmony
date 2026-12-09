@@ -1,7 +1,7 @@
 import { hilog } from '@kit.PerformanceAnalysisKit';
 
 const DOMAIN: number = 0xB0B0;
-const TAG: string = 'BopSpot';
+const TAG: string = 'MusicSpot';
 
 /** Thin hilog wrapper — keeps %{public}s formatting in one place. */
 export class Logger {
