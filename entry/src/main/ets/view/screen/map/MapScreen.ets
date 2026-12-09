@@ -272,6 +272,32 @@ export struct MapScreen {
     }
   }
 
+  /** Round control floating over the map: recentre, zoom in, zoom out. */
+  @Builder
+  mapControl(symbol: Resource, place: Edges, action: () => void) {
+    Stack() {
+      SymbolGlyph(symbol)
+        .fontSize(17)
+        .fontWeight(FontWeight.Medium)
+        .fontColor([BSColor.accent])
+    }
+    .width(44)
+    .height(44)
+    .backgroundColor(BSColor.surfaceElevated)
+    .backgroundBlurStyle(BlurStyle.Thin)
+    .borderRadius(22)
+    .position(place)
+    .onClick(action)
+  }
+
+  private zoom(inward: boolean): void {
+    const controller: map.MapComponentController | null = this.controller;
+    if (controller === null) {
+      return;
+    }
+    controller.animateCamera(inward ? map.zoomIn() : map.zoomOut(), 200);
+  }
+
   private async addMarker(controller: map.MapComponentController, spec: PinSpec,
                           icon: image.PixelMap | undefined): Promise<void> {
     const options: mapCommon.MarkerOptions = {
@@ -502,6 +528,9 @@ export struct MapScreen {
             this.mapReady = true;
             controller.setMyLocationEnabled(true);
             controller.setMyLocationControlsEnabled(false);
+            // Map Kit pins its own zoom buttons to the right edge and exposes no
+            // position for them (unlike the scale and compass), so ours replace them.
+            controller.setZoomControlsEnabled(false);
             controller.on('markerClick', (marker: map.Marker) => {
               this.onMarkerTap(marker);
             });
@@ -511,21 +540,16 @@ export struct MapScreen {
           .width('100%')
           .height('100%')
 
-        // Recentre on me.
-        Stack() {
-          SymbolGlyph($r('sys.symbol.navigation'))
-            .fontSize(17)
-            .fontWeight(FontWeight.Medium)
-            .fontColor([BSColor.accent])
-        }
-        .width(44)
-        .height(44)
-        .backgroundColor(BSColor.surfaceElevated)
-        .backgroundBlurStyle(BlurStyle.Thin)
-        .borderRadius(22)
-        .position({ top: 50, right: 10 })
-        .onClick(() => {
+        this.mapControl($r('sys.symbol.navigation'), { top: 50, right: 10 }, () => {
           this.recentre();
+        })
+
+        this.mapControl($r('sys.symbol.plus_magnifyingglass'), { bottom: 122, left: 10 }, () => {
+          this.zoom(true);
+        })
+
+        this.mapControl($r('sys.symbol.minus_magnifyingglass'), { bottom: 70, left: 10 }, () => {
+          this.zoom(false);
         })
 
         // Check in, then drop.
@@ -586,12 +610,25 @@ export struct MapScreen {
       }
       .width('100%')
       .height('100%')
-      .bindSheet($$this.showConsent, this.consentSheet(), { height: 360, dragBar: true })
-      .bindSheet($$this.showUserSheet, this.userSheet(), { height: SheetSize.MEDIUM, dragBar: true })
-      .bindSheet($$this.showDropSheet, this.dropSheet(), { height: SheetSize.MEDIUM, dragBar: true })
+      .bindSheet($$this.showConsent, this.consentSheet(), {
+        height: 360,
+        dragBar: true,
+        showClose: false
+      })
+      .bindSheet($$this.showUserSheet, this.userSheet(), {
+        height: SheetSize.MEDIUM,
+        dragBar: true,
+        showClose: false
+      })
+      .bindSheet($$this.showDropSheet, this.dropSheet(), {
+        height: SheetSize.MEDIUM,
+        dragBar: true,
+        showClose: false
+      })
       .bindSheet($$this.showDropSongSheet, this.dropSongSheet(), {
         height: SheetSize.LARGE,
-        dragBar: true
+        dragBar: true,
+        showClose: false
       })
     }
     .hideTitleBar(true)

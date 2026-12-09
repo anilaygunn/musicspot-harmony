@@ -74,6 +74,9 @@ export struct CommentRow {
     .width('100%')
     .alignItems(VerticalAlign.Top)
     .padding({ left: 20, right: 20, top: 10, bottom: 10 })
-    .bindSheet($$this.showReport, this.reportSheet(), { height: SheetSize.FIT_CONTENT })
+    .bindSheet($$this.showReport, this.reportSheet(), {
+      height: SheetSize.FIT_CONTENT,
+      showClose: false
+    })
   }
 }

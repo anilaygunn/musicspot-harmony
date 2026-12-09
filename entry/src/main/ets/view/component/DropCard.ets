@@ -232,6 +232,9 @@ export struct DropCard {
     .padding(16)
     .backgroundColor(BSColor.surface)
     .borderRadius(BSRadius.LG)
-    .bindSheet($$this.showReport, this.reportSheet(), { height: SheetSize.FIT_CONTENT })
+    .bindSheet($$this.showReport, this.reportSheet(), {
+      height: SheetSize.FIT_CONTENT,
+      showClose: false
+    })
   }
 }

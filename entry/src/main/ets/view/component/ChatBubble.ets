@@ -120,7 +120,10 @@ export struct ChatBubble {
             }
           })
       )
-      .bindSheet($$this.showReport, this.reportSheet(), { height: SheetSize.FIT_CONTENT })
+      .bindSheet($$this.showReport, this.reportSheet(), {
+        height: SheetSize.FIT_CONTENT,
+        showClose: false
+      })
 
       if (this.mine) {
         AsyncImage({ url: this.senderImageUrl, side: 30, corner: 15 })

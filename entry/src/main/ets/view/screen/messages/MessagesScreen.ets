@@ -184,7 +184,8 @@ export struct MessagesScreen {
       .backgroundColor(BSColor.bgPrimary)
       .bindSheet($$this.showRequests, this.requestsSheet(), {
         height: SheetSize.MEDIUM,
-        dragBar: true
+        dragBar: true,
+        showClose: false
       })
     }
     .hideTitleBar(true)

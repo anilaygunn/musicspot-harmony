@@ -137,7 +137,8 @@ export struct FeedScreen {
     .backgroundColor(BSColor.bgPrimary)
     .bindSheet($$this.showDetail, this.detailSheet(), {
       height: SheetSize.LARGE,
-      dragBar: true
+      dragBar: true,
+      showClose: false
     })
   }
 

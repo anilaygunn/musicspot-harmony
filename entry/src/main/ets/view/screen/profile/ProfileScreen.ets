@@ -338,8 +338,16 @@ export struct ProfileScreen {
     .width('100%')
     .height('100%')
     .backgroundColor(BSColor.bgPrimary)
-    .bindSheet($$this.showEdit, this.editSheet(), { height: SheetSize.LARGE, dragBar: true })
-    .bindSheet($$this.showDropDetail, this.dropSheet(), { height: SheetSize.LARGE, dragBar: true })
+    .bindSheet($$this.showEdit, this.editSheet(), {
+      height: SheetSize.LARGE,
+      dragBar: true,
+      showClose: false
+    })
+    .bindSheet($$this.showDropDetail, this.dropSheet(), {
+      height: SheetSize.LARGE,
+      dragBar: true,
+      showClose: false
+    })
   }
 
   // MARK: - Header
