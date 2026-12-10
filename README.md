@@ -9,17 +9,12 @@ with the same mechanics and the same visual design.
 
 ## Preview
 
-Captured on the Pura 90 emulator, in the order a new user meets
-them. Map tiles are blank because Map Kit is not registered yet (see
-[Constraints and Restrictions](#constraints-and-restrictions)).
+Captured on the Pura 90 emulator. Map tiles are blank because Map Kit is not
+registered yet (see [Constraints and Restrictions](#constraints-and-restrictions)).
 
-| Sign in | Verify | Map | Drop | Drop a song |
-|---|---|---|---|---|
-| <img src="docs/screenshots/01-sign-in.jpg" width="160"> | <img src="docs/screenshots/02-verify.jpg" width="160"> | <img src="docs/screenshots/03-map.jpg" width="160"> | <img src="docs/screenshots/04-drop-detail.jpg" width="160"> | <img src="docs/screenshots/05-drop-a-song.jpg" width="160"> |
-
-| Feed | Messages | Chat | People | Profile |
-|---|---|---|---|---|
-| <img src="docs/screenshots/06-feed.jpg" width="160"> | <img src="docs/screenshots/07-messages.jpg" width="160"> | <img src="docs/screenshots/08-chat.jpg" width="160"> | <img src="docs/screenshots/09-people.jpg" width="160"> | <img src="docs/screenshots/10-profile.jpg" width="160"> |
+| Map | Drop | Chat | Profile |
+|---|---|---|---|
+| <img src="docs/screenshots/01-map.jpg" width="200"> | <img src="docs/screenshots/02-drop.jpg" width="200"> | <img src="docs/screenshots/03-chat.jpg" width="200"> | <img src="docs/screenshots/04-profile.jpg" width="200"> |
 
 # Use Cases
 
@@ -78,16 +73,10 @@ musicspot/
 │   └── app.json5
 ├── docs/
 │   └── screenshots/
-│       ├── 01-sign-in.jpg
-│       ├── 02-verify.jpg
-│       ├── 03-map.jpg
-│       ├── 04-drop-detail.jpg
-│       ├── 05-drop-a-song.jpg
-│       ├── 06-feed.jpg
-│       ├── 07-messages.jpg
-│       ├── 08-chat.jpg
-│       ├── 09-people.jpg
-│       └── 10-profile.jpg
+│       ├── 01-map.jpg
+│       ├── 02-drop.jpg
+│       ├── 03-chat.jpg
+│       └── 04-profile.jpg
 ├── entry/
 │   ├── src/
 │   │   └── main/
