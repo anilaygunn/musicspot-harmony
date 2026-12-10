@@ -25,7 +25,6 @@
             "actions": ["action.system.home"]
           },
           {
-            // bopspot://drop/{id}  — same custom scheme as the iOS build.
             "actions": ["ohos.want.action.viewData"],
             "entities": ["entity.system.browsable"],
             "uris": [
@@ -36,8 +35,6 @@
             ]
           },
           {
-            // https://bopspot.app/drop/{id} — App Linking (iOS universal links).
-            // domainVerify requires the assetlinks file to be served from the host.
             "actions": ["ohos.want.action.viewData"],
             "entities": ["entity.system.browsable"],
             "domainVerify": true,

@@ -1,9 +1,5 @@
 {
   "app": {
-    // Three dot-separated segments minimum, so the iOS id (Anil.MusicSpot)
-    // cannot be reused. "harmony" is a reserved segment and is refused at
-    // registration, along with oh, ohos, harmonyos, openharmony and system.
-    // This must match the package name registered in the developer console.
     "bundleName": "com.musicspot.app",
     "vendor": "MusicSpot",
     "versionCode": 1000000,

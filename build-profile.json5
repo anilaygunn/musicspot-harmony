@@ -10,7 +10,6 @@
         "runtimeOS": "HarmonyOS",
         "buildOption": {
           "strictMode": {
-            // ArkTS strict typing: no implicit any, no structural shortcuts.
             "useNormalizedOHMUrl": true
           }
         }

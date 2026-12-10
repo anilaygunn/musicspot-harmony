@@ -1,4 +1,1 @@
-# Obfuscation is off for now (entry/build-profile.json5 -> ruleOptions.enable: false).
-# Turn it on before release and keep the DTO property names: the backend's
-# snake_case fields are read by name in model/Dto.ets.
 -keep-property-name

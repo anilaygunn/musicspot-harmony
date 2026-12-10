@@ -1,6 +1,6 @@
 {
   "modelVersion": "5.0.0",
-  "name": "musicspot",
+  "name": "music-spot",
   "version": "1.0.0",
   "description": "MusicSpot — location-based music sharing for HarmonyOS (ArkTS port of the iOS app)",
   "main": "",
