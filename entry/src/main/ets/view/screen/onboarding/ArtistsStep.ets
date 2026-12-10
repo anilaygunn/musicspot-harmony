@@ -35,7 +35,6 @@ export struct ArtistsStep {
           .padding({ left: 24, right: 24 })
           .margin({ top: 48, bottom: 22 })
 
-          // Picked artists ride along the top and can be dropped again.
           if (this.vm.selectedArtists.length > 0) {
             Scroll() {
               Row({ space: 8 }) {

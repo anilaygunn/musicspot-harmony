@@ -5,17 +5,12 @@ import { Json } from '../core/net/Json';
 import { ConversationDto, Envelope, MessageDto } from '../model/Dto';
 import { Conversation, Message, MessagesPage } from '../model/Message';
 
-/** The page size the backend serves; used to guess hasMore when meta is absent. */
 const PAGE_SIZE: number = 50;
 
 interface StartConversationBody {
   user_id: string;
 }
 
-/**
- * REST half of messaging — the live half is WebSocketService.
- * History is paged backwards with before_id, not a page number.
- */
 export class ConversationRepository {
   private api: IHttpClient;
 
@@ -40,7 +35,6 @@ export class ConversationRepository {
     return result;
   }
 
-  /** Returns the existing conversation if one already exists. */
   async startConversation(userId: string): Promise<Conversation> {
     const body: StartConversationBody = { user_id: userId };
     const raw: string = await this.api.send(Endpoints.START_CONVERSATION, http.RequestMethod.POST, body);

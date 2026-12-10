@@ -8,7 +8,6 @@ import { EmbeddedDropDto, UserDto, UserProfileDto } from '../model/Dto';
 import { Artist, Song } from '../model/Song';
 import { User } from '../model/User';
 
-/** GET /api/users/me and /api/users/{id} — a user plus their drops. */
 export class UserProfile {
   user: User;
   drops: Drop[];
@@ -32,8 +31,6 @@ export class UserRepository {
     this.api = api;
   }
 
-  // MARK: - Onboarding
-
   async submitOnboarding(displayName: string, username: string, bio: string | undefined,
                          avatarJpeg: ArrayBuffer | undefined,
                          artists: Artist[], songs: Song[]): Promise<User> {
@@ -52,8 +49,6 @@ export class UserRepository {
     return User.fromDto(Json.unwrap<UserDto>(raw));
   }
 
-  // MARK: - Profile
-
   async myProfile(): Promise<UserProfile> {
     const raw: string = await this.api.send(Endpoints.MY_PROFILE, http.RequestMethod.GET);
     return UserRepository.toProfile(Json.unwrap<UserProfileDto>(raw), false);
@@ -69,14 +64,6 @@ export class UserRepository {
     return profile.user;
   }
 
-  /**
-   * Always multipart POST with _method=PATCH — the one body format this backend
-   * demonstrably parses. JSON PATCH and form-urlencoded POST both answered 200
-   * while silently dropping every field (same finding as on iOS).
-   *
-   * Returns null when the response body is not a user: the caller then keeps
-   * its local state instead of wiping the profile.
-   */
   async updateProfile(displayName?: string, username?: string, bio?: string,
                       avatarJpeg?: ArrayBuffer, artists?: Artist[], songs?: Song[]): Promise<User | null> {
     const parts: FormPart[] = [{ name: '_method', value: 'PATCH' }];
@@ -86,7 +73,6 @@ export class UserRepository {
     if (username !== undefined && username.length > 0) {
       parts.push({ name: 'username', value: username });
     }
-    // An empty bio is a deliberate clear, so only undefined is skipped.
     if (bio !== undefined) {
       parts.push({ name: 'bio', value: bio });
     }
@@ -111,29 +97,19 @@ export class UserRepository {
     return User.fromDtoList(Json.unwrap<UserDto[]>(raw));
   }
 
-  // MARK: - Account
-
   async deleteAccount(): Promise<void> {
     await this.api.send(Endpoints.DELETE_ACCOUNT, http.RequestMethod.DELETE);
   }
-
-  // MARK: - Push token
 
   async registerDeviceToken(token: string): Promise<void> {
     const body: DeviceTokenBody = { device_token: token };
     await this.api.send(Endpoints.DEVICE_TOKEN, http.RequestMethod.PUT, body);
   }
 
-  /**
-   * Best effort, with the bearer passed in: sign-out wipes the stored token
-   * before this runs, and a backend without the route must not block it.
-   */
   async unregisterDeviceToken(token: string, bearer: string): Promise<void> {
     const body: DeviceTokenBody = { device_token: token };
     await this.api.sendWithBearer(Endpoints.DEVICE_TOKEN, http.RequestMethod.DELETE, bearer, body);
   }
-
-  // MARK: - Blocking
 
   async blockUser(userId: string): Promise<void> {
     await this.api.send(Endpoints.block(userId), http.RequestMethod.POST);
@@ -148,12 +124,6 @@ export class UserRepository {
     return User.fromDtoList(Json.unwrap<UserDto[]>(raw));
   }
 
-  // MARK: - Internals
-
-  /**
-   * drop_count / friend_count arrive beside the user, not inside it, and the
-   * embedded drops carry no `user` — the parent profile user is injected.
-   */
   private static toProfile(dto: UserProfileDto, applyFriendStatus: boolean): UserProfile {
     const user: User = User.fromDto(dto.user);
     user.dropCount = dto.drop_count ?? user.dropCount;
@@ -166,7 +136,6 @@ export class UserRepository {
     return new UserProfile(user, drops, dto.is_blocked_by_me ?? false);
   }
 
-  /** Artists and tracks travel as one JSON string in a form field. */
   private static tastesJson(artists: Artist[], songs: Song[]): string {
     const tastes: Record<string, string>[] = [];
     for (const artist of artists) {

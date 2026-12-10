@@ -21,15 +21,12 @@ import { MusicRepository } from '../repository/MusicRepository';
 import { UserRepository } from '../repository/UserRepository';
 
 const SEARCH_DEBOUNCE_MS: number = 400;
-/** How long after the last keystroke the note is written to disk. */
 const DRAFT_DEBOUNCE_MS: number = 500;
 const NEARBY_RADIUS_KM: number = 5;
 const LOCATION_WAIT_MS: number = 2000;
 const TRENDING_COUNT: number = 10;
-/** Trending is "no query" plus a few popular genres, pooled and shuffled. */
 const TRENDING_QUERIES: string[] = ['', 'pop', 'hip hop', 'dance', 'love'];
 
-/** The map screen: nearby people, nearby drops, check-in and the drop flow. */
 @ObservedV2
 export class MapViewModel {
   @Trace nearbyUsers: MapUser[] = [];
@@ -43,7 +40,6 @@ export class MapViewModel {
   @Trace isLoading: boolean = false;
   @Trace errorMessage: string | null = null;
 
-  // Drop flow
   @Trace dropSearchQuery: string = '';
   @Trace dropSearchResults: Song[] = [];
   @Trace dropSelectedSong: Song | null = null;
@@ -56,7 +52,6 @@ export class MapViewModel {
   @Trace lastCreatedDrop: Drop | null = null;
   private dropImageJpeg: ArrayBuffer | null = null;
 
-  // Check-in
   @Trace isCheckedIn: boolean = false;
   @Trace isCheckingIn: boolean = false;
   @Trace showCheckInConsent: boolean = false;
@@ -77,7 +72,6 @@ export class MapViewModel {
   private prefs: IKeyValueStore;
 
   private dropSearch: Debouncer = new Debouncer();
-  /** Keeps the note off the disk on every keystroke. */
   private draftSave: Debouncer = new Debouncer();
   private photoDraft: ImageDraft = new ImageDraft('drop_draft.jpg');
   private subscriptions: EventSubscriptions = new EventSubscriptions();
@@ -100,8 +94,6 @@ export class MapViewModel {
     this.restoreDropDraft();
   }
 
-  // MARK: - Lifecycle
-
   async onAppear(): Promise<void> {
     await this.locationService.requestPermission();
     this.locationService.start();
@@ -116,7 +108,6 @@ export class MapViewModel {
     this.loadFriendIds();
   }
 
-  /** The socket stays connected while the app runs; only observation stops. */
   onDisappear(): void {
     this.dropSearch.cancel();
     this.sockets.onNearbyUsers = undefined;
@@ -151,8 +142,6 @@ export class MapViewModel {
         return;
       }
       this.blockedUserIds.delete(userId);
-      // Reload so the unblocked user's pins reappear at once; the next
-      // users_update tick restores their own pin, since merge no longer filters.
       this.loadNearbyDrops();
     });
 
@@ -161,8 +150,6 @@ export class MapViewModel {
       if (updated === undefined) {
         return;
       }
-      // Patch the embedded user in own pins so the new avatar and name show
-      // immediately, without a full reload.
       this.patchDropUser(updated);
     });
   }
@@ -193,11 +180,6 @@ export class MapViewModel {
     }
   }
 
-  /**
-   * Merges a snapshot with minimal array churn — replacing the whole array every
-   * tick made the map rebuild every visible annotation. Both passes use a Map
-   * lookup instead of a linear scan.
-   */
   private mergeNearbyUsers(incoming: MapUser[]): void {
     const filtered: MapUser[] = incoming.filter((u: MapUser) => !this.blockedUserIds.has(u.user.id));
     const incomingById: Map<string, MapUser> = new Map<string, MapUser>();
@@ -207,7 +189,6 @@ export class MapViewModel {
 
     this.nearbyUsers = this.nearbyUsers.filter((u: MapUser) => incomingById.has(u.id));
 
-    // Index after the removal, so the positions are still valid.
     const indexById: Map<string, number> = new Map<string, number>();
     for (let i = 0; i < this.nearbyUsers.length; i++) {
       indexById.set(this.nearbyUsers[i].id, i);
@@ -222,15 +203,12 @@ export class MapViewModel {
       }
       const existing: MapUser = this.nearbyUsers[index];
       this.nearbyUsers[index] = fresh;
-      // When the avatar or name changed, patch this user's drop pins too.
       if (existing.user.profileImageURL !== fresh.user.profileImageURL
         || existing.user.displayName !== fresh.user.displayName) {
         this.patchDropUser(fresh.user);
       }
     }
   }
-
-  // MARK: - Loading
 
   async loadFriendIds(): Promise<void> {
     try {
@@ -241,14 +219,12 @@ export class MapViewModel {
       }
       this.friendUserIds = ids;
     } catch (err) {
-      // A secondary stat; the map works without it.
     }
   }
 
   async loadNearbyDrops(): Promise<void> {
     let point: GeoPoint | null = this.locationService.current();
     if (point === null) {
-      // The first fix can lag the screen by a second or two.
       await delay(LOCATION_WAIT_MS);
       point = this.locationService.current();
     }
@@ -262,8 +238,6 @@ export class MapViewModel {
       return;
     }
 
-    // This response is the only source that always carries the latest avatar,
-    // even for users who are not checked in and so absent from users_update.
     const freshById: Map<string, User> = new Map<string, User>();
     for (const drop of nearby) {
       if (!this.blockedUserIds.has(drop.user.id) && !freshById.has(drop.user.id)) {
@@ -280,8 +254,6 @@ export class MapViewModel {
       }
     }
 
-    // Refresh the embedded user of existing drops, skipping the current ones
-    // so nothing redraws for nothing.
     for (let i = 0; i < this.drops.length; i++) {
       const fresh: User | undefined = freshById.get(this.drops[i].user.id);
       if (fresh === undefined) {
@@ -295,7 +267,6 @@ export class MapViewModel {
     }
   }
 
-  /** Pools several queries in parallel, then shows ten at random. */
   async loadTrendingTracks(): Promise<void> {
     if (this.trendingTracks.length > 0) {
       return;
@@ -332,9 +303,6 @@ export class MapViewModel {
     }
   }
 
-  // MARK: - Drop flow
-
-  /** The page picks or shoots the photo; this keeps the 1080 px version. */
   async setDropImage(picked: image.PixelMap): Promise<void> {
     try {
       const processed: ProcessedImage = await this.images.dropPhoto(picked);
@@ -346,7 +314,6 @@ export class MapViewModel {
     }
   }
 
-  /** Picking a song is worth persisting at once; a note can wait 500 ms. */
   selectSong(song: Song | null): void {
     this.dropSelectedSong = song;
     this.saveDropDraft();
@@ -370,10 +337,6 @@ export class MapViewModel {
     ]);
   }
 
-  /**
-   * Brings back a drop that was being composed when the app went away. Opening
-   * the sheet no longer wipes it — that is the point of keeping it.
-   */
   private async restoreDropDraft(): Promise<void> {
     const raw: string = this.prefs.getString(StoreKeys.DROP_DRAFT_SONG, '');
     if (raw.length > 0) {
@@ -457,14 +420,12 @@ export class MapViewModel {
     this.isSearchingDrop = false;
   }
 
-  /** Drops just the photo, keeping the chosen song and note. */
   clearDropImage(): void {
     this.dropImageJpeg = null;
     this.dropImagePreview = null;
     this.photoDraft.clear();
   }
 
-  /** Called once the drop has been made; also forgets the saved draft. */
   resetDropFlow(): void {
     this.clearDropSearch();
     this.dropSelectedSong = null;
@@ -475,28 +436,18 @@ export class MapViewModel {
     this.clearDropDraft();
   }
 
-  /** Back from the confirm screen — only the selection and the error go. */
   deselectSong(): void {
     this.dropSelectedSong = null;
     this.errorMessage = null;
     this.saveDropDraft();
   }
 
-  // MARK: - Check-in
-
-  /**
-   * Check-in is never restored automatically: the user must check in again each
-   * session (App Store guideline 5.1.2(i), and the same promise is kept here).
-   * A check-in left over from a previous session is cancelled on the server so
-   * no location is shared without a fresh, deliberate action.
-   */
   async loadCheckInStatus(): Promise<void> {
     try {
       if (await this.locationApi.isCheckedIn()) {
         await this.locationApi.checkOut();
       }
     } catch (err) {
-      // Nothing to do: the local state below is the safe one either way.
     }
     this.isCheckedIn = false;
     this.sockets.isLocationSharingEnabled = false;
@@ -542,7 +493,6 @@ export class MapViewModel {
     }
   }
 
-  /** iOS kept these two in sync with a didSet; ArkTS has no property observer. */
   private failCheckIn(message: string): void {
     this.checkInError = message;
     this.showCheckInError = true;
@@ -553,13 +503,10 @@ export class MapViewModel {
     this.showCheckInError = false;
   }
 
-  // MARK: - People on the map
-
   async blockUser(userId: string): Promise<void> {
     try {
       await this.users.blockUser(userId);
     } catch (err) {
-      // iOS ignored the failure here too: the local hide is what the user asked for.
     }
     this.removeUserFromMap(userId);
     this.showUserSheet = false;
@@ -587,8 +534,6 @@ export class MapViewModel {
   userCoordinate(): GeoPoint | null {
     return this.locationService.current();
   }
-
-  // MARK: - Helpers
 
   private static shuffled(songs: Song[]): Song[] {
     const copy: Song[] = songs.slice();

@@ -1,11 +1,6 @@
 import { AsyncImage } from './AsyncImage';
 import { BSColor, BSText } from '../theme/Theme';
 
-/**
- * Avatar plus display name and handle, the left half of every people row.
- * The whole block is one tap target, because on iOS both the picture and the
- * name opened the profile.
- */
 @ComponentV2
 export struct PersonIdentity {
   @Param displayName: string = '';

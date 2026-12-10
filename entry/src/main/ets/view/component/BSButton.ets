@@ -1,10 +1,5 @@
 import { BSColor, BSMetric, BSText } from '../theme/Theme';
 
-/**
- * Primary action: soft pill, bold ink label. The brand mockup's main button.
- * Shows a spinner in place of the label while the action runs, and disables
- * itself so the same request cannot be fired twice.
- */
 @ComponentV2
 export struct BSPrimaryButton {
   @Param label: ResourceStr = '';
@@ -36,15 +31,10 @@ export struct BSPrimaryButton {
   }
 }
 
-/**
- * Secondary action: outlined pill. A pure ghost button was invisible against
- * the white paper background, hence the border.
- */
 @ComponentV2
 export struct BSSecondaryButton {
   @Param label: ResourceStr = '';
   @Param isEnabled: boolean = true;
-  /** Onboarding's Back button; the rest of the app uses the plain label. */
   @Param leadingChevron: boolean = false;
   @Event onTap: () => void = () => {
   };
@@ -75,10 +65,6 @@ export struct BSSecondaryButton {
   }
 }
 
-/**
- * Filled-ink variant: solid accent with inverse text. Used outside onboarding
- * (drop confirm, profile save) where the action is the only thing on screen.
- */
 @ComponentV2
 export struct BopPrimaryButton {
   @Param label: ResourceStr = '';

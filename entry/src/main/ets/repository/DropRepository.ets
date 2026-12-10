@@ -16,9 +16,6 @@ export class DropRepository {
     this.api = api;
   }
 
-  // MARK: - Drops
-
-  /** multipart because of the optional photo; the song is sent by Spotify id. */
   async createDrop(spotifyTrackId: string, note: string | undefined,
                    latitude: number, longitude: number,
                    imageJpeg?: ArrayBuffer): Promise<Drop> {
@@ -52,8 +49,6 @@ export class DropRepository {
     return Drop.fromDtoList(Json.unwrap<DropDto[]>(raw));
   }
 
-  // MARK: - Likes (same path, POST adds / DELETE removes)
-
   async like(dropId: string): Promise<void> {
     await this.api.send(Endpoints.like(dropId), http.RequestMethod.POST);
   }
@@ -62,9 +57,6 @@ export class DropRepository {
     await this.api.send(Endpoints.like(dropId), http.RequestMethod.DELETE);
   }
 
-  // MARK: - Feed
-
-  /** The only paged response whose meta the app reads for "load more". */
   async feed(page: number = 1): Promise<FeedPage> {
     const raw: string = await this.api.send(Endpoints.feed(page), http.RequestMethod.GET);
     const envelope: Envelope<DropDto[]> = Json.envelope<DropDto[]>(raw);
@@ -74,8 +66,6 @@ export class DropRepository {
     };
     return result;
   }
-
-  // MARK: - Comments
 
   async comments(dropId: string, page: number = 1): Promise<Comment[]> {
     const raw: string = await this.api.send(Endpoints.comments(dropId, page), http.RequestMethod.GET);

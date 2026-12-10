@@ -8,10 +8,6 @@ import { Drop } from '../model/Drop';
 import { Message, MessagesPage } from '../model/Message';
 import { ConversationRepository } from '../repository/ConversationRepository';
 
-/**
- * One conversation. History comes over REST, everything live goes through the
- * chat socket — sending is socket-only, as on iOS.
- */
 const DRAFT_DEBOUNCE_MS: number = 500;
 
 @ObservedV2
@@ -23,7 +19,6 @@ export class ChatViewModel {
   @Trace hasMore: boolean = true;
   @Trace showError: boolean = false;
   @Trace errorMessage: string | null = null;
-  /** Bumped whenever the list should jump to the newest message. */
   @Trace scrollToBottomTrigger: number = 0;
   @Trace conversationId: string = '';
 
@@ -44,11 +39,6 @@ export class ChatViewModel {
     this.prefs = prefs;
   }
 
-  /**
-   * An unsent message is the one thing in a chat worth keeping: it is the only
-   * text here that the user wrote and nobody else has a copy of. Stored per
-   * conversation, so switching threads keeps both drafts.
-   */
   setDraft(text: string): void {
     this.messageText = text;
     const key: string = StoreKeys.chatDraft(this.conversationId);
@@ -62,8 +52,6 @@ export class ChatViewModel {
     this.prefs.remove(StoreKeys.chatDraft(this.conversationId));
   }
 
-  // MARK: - Connect
-
   connect(conversationId: string, currentUserId: string): void {
     this.conversationId = conversationId;
     this.currentUserId = currentUserId;
@@ -71,28 +59,22 @@ export class ChatViewModel {
     this.sockets.connectToChat(conversationId);
 
     this.sockets.onNewChatMessage = (message: Message) => {
-      // Own messages were already added locally on send.
       if (message.senderId === this.currentUserId) {
         return;
       }
-      // Dedup: it may already be here from the REST load.
       if (this.messages.some((m: Message) => m.id === message.id)) {
         return;
       }
       this.messages.push(message);
       this.scrollToBottomTrigger++;
-      // The user is looking at the thread, so mark it read.
       this.sockets.sendMarkRead();
     };
 
-    // OBJECTIONABLE_CONTENT from the backend's content filter: take the message
-    // back out of the list and return the text so it can be rewritten.
     this.sockets.onChatError = (message: string) => {
       for (let i = this.messages.length - 1; i >= 0; i--) {
         if (this.messages[i].isLocalEcho) {
           const removed: Message = this.messages[i];
           this.messages.splice(i, 1);
-          // Rejected by the content filter: give the text back, draft included.
           this.setDraft(removed.text ?? '');
           break;
         }
@@ -102,11 +84,8 @@ export class ChatViewModel {
   }
 
   disconnect(): void {
-    // Also clears onNewChatMessage and onChatError.
     this.sockets.disconnectChat();
   }
-
-  // MARK: - History (cursor paging, not page numbers)
 
   async loadMessages(): Promise<void> {
     if (this.isLoading) {
@@ -116,12 +95,10 @@ export class ChatViewModel {
     this.oldestMessageId = null;
     try {
       const page: MessagesPage = await this.conversations.messages(this.conversationId);
-      // The API already returns oldest to newest.
       this.messages = page.messages;
       this.hasMore = page.hasMore;
       this.oldestMessageId = this.messages.length > 0 ? this.messages[0].id : null;
       this.scrollToBottomTrigger++;
-      // The REST read marks them read server-side; mirror that to the socket.
       this.sockets.sendMarkRead();
     } catch (err) {
       this.fail(ApiError.describe(err));
@@ -137,18 +114,13 @@ export class ChatViewModel {
     try {
       const page: MessagesPage =
         await this.conversations.messages(this.conversationId, this.oldestMessageId ?? undefined);
-      // Prepend the older block to stay chronological; no scroll trigger,
-      // the user is reading upwards.
       this.messages = page.messages.concat(this.messages);
       this.hasMore = page.hasMore;
       this.oldestMessageId = this.messages.length > 0 ? this.messages[0].id : null;
     } catch (err) {
-      // Keep what is already loaded.
     }
     this.isLoadingMore = false;
   }
-
-  // MARK: - Send
 
   sendMessage(): void {
     const text: string = this.messageText.trim();
@@ -158,9 +130,6 @@ export class ChatViewModel {
     this.messageText = '';
     this.clearDraft();
 
-    // Shown straight away as a confirmed local message — no pending state.
-    // The local_ prefix is what Message.isLocalEcho reads, and the server's
-    // echo of this message is skipped by sender id.
     this.messages.push(new Message({
       id: `local_${util.generateRandomUUID(true)}`,
       conversationId: this.conversationId,
@@ -183,7 +152,6 @@ export class ChatViewModel {
     this.showError = false;
   }
 
-  /** iOS kept these in sync with a didSet; ArkTS has no property observer. */
   private fail(message: string): void {
     this.errorMessage = message;
     this.showError = true;

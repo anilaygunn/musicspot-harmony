@@ -1,7 +1,6 @@
 import { AsyncImage } from './AsyncImage';
 import { BSColor, BSRadius, BSText } from '../theme/Theme';
 
-/** A picked artist or track, with the x that drops it again. */
 @ComponentV2
 export struct MusicChip {
   @Param name: string = '';
@@ -31,7 +30,6 @@ export struct MusicChip {
   }
 }
 
-/** The read-only variant shown on the summary step and on a profile. */
 @ComponentV2
 export struct SummaryChip {
   @Param name: string = '';

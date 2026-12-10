@@ -2,7 +2,6 @@ import { delay } from '../../core/util/Debouncer';
 import { AppState } from '../../viewmodel/AppState';
 import { BSColor, BSText } from '../theme/Theme';
 
-/** Minimum time the splash stays up, even if the session check is instant. */
 const MINIMUM_MS: number = 1800;
 
 @ComponentV2
@@ -18,7 +17,6 @@ export struct Splash {
     this.start();
   }
 
-  /** Both run together, so a fast check does not flash the screen. */
   private async start(): Promise<void> {
     const check: Promise<void> = this.appState.checkAuthState();
     const minimum: Promise<void> = delay(MINIMUM_MS);
@@ -28,7 +26,6 @@ export struct Splash {
 
   build() {
     Stack() {
-      // Ambient rings — the app's heartbeat.
       Circle()
         .width(400)
         .height(400)

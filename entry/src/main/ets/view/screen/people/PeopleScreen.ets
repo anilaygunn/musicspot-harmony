@@ -15,11 +15,9 @@ const SEG_FRIENDS: number = 2;
 const CHAT_ROUTE: string = 'chat';
 const PROFILE_ROUTE: string = 'profile';
 
-/** Find people, answer requests, and the friend list. */
 @ComponentV2
 export struct PeopleScreen {
   @Require @Param appState: AppState;
-  /** Lets the shell hide the tab bar while a chat is open. */
   @Event onInChatChange: (inChat: boolean) => void = () => {
   };
 
@@ -28,7 +26,6 @@ export struct PeopleScreen {
   @Local conversation: Conversation | null = null;
   @Local profileUserId: string | null = null;
   @Local refreshing: boolean = false;
-  /** Mirror for the search box: clearSearch() empties the query itself. */
   @Local query: string = '';
   private stack: NavPathStack = new NavPathStack();
 
@@ -41,7 +38,6 @@ export struct PeopleScreen {
     this.vm.dispose();
   }
 
-  /** Each segment refreshes what it is about to show. */
   @Monitor('segment')
   onSegmentChange(): void {
     if (this.segment === SEG_REQUESTS) {
@@ -58,12 +54,6 @@ export struct PeopleScreen {
     }
   }
 
-  /**
-   * The monitors only ever push. Going back is always one pop, done by
-   * whichever side triggered it — the header chevron pops explicitly, and the
-   * system back lets NavDestination pop while onBackPressed clears the state.
-   * Clearing the stack here too would pop twice.
-   */
   @Monitor('conversation')
   onConversationChange(): void {
     const open: boolean = this.conversation !== null;
@@ -84,7 +74,6 @@ export struct PeopleScreen {
     try {
       this.conversation = await this.vm.startConversation(userId);
     } catch (err) {
-      // startConversation already surfaces nothing on iOS either.
     }
   }
 
@@ -108,8 +97,6 @@ export struct PeopleScreen {
             this.conversation = conversation;
           },
           onOpenRoute: (route: ProfileRoute) => {
-            // Someone else's profile only offers block / unblock, which
-            // needs no navigation.
           }
         })
       }
@@ -135,8 +122,6 @@ export struct PeopleScreen {
           .textAlign(TextAlign.Start)
           .padding({ left: 20, right: 20, top: 12, bottom: 8 })
 
-        // Segmented control — ArkUI has no built-in one, so this is three
-        // tap targets inside a pill.
         Row() {
           this.segmentButton($r('app.string.people_find'), SEG_FIND, 0)
           this.segmentButton($r('app.string.people_requests'), SEG_REQUESTS,
@@ -197,8 +182,6 @@ export struct PeopleScreen {
       this.segment = value;
     })
   }
-
-  // MARK: - Find people
 
   @Builder
   findTab() {
@@ -275,7 +258,6 @@ export struct PeopleScreen {
         }
       })
 
-      // Nothing to do about yourself.
       if (user.id !== this.appState.currentUser?.id) {
         if (user.friendStatus === 'friends') {
           Row({ space: 4 }) {
@@ -305,8 +287,6 @@ export struct PeopleScreen {
     .width('100%')
     .padding({ top: 10, bottom: 10 })
   }
-
-  // MARK: - Requests
 
   @Builder
   requestsTab() {
@@ -382,8 +362,6 @@ export struct PeopleScreen {
     .padding({ top: 10, bottom: 10 })
   }
 
-  // MARK: - Friends
-
   @Builder
   friendsTab() {
     if (this.vm.isLoadingFriends && this.vm.friends.length === 0) {
@@ -429,11 +407,8 @@ export struct PeopleScreen {
     }
   }
 
-  // MARK: - Helpers
-
   private async acceptRequest(request: FriendRequest): Promise<void> {
     await this.vm.acceptRequest(request);
-    // The accepted friend counts towards my own total right away.
     if (this.vm.errorMessage === null && this.appState.currentUser !== null) {
       this.appState.currentUser!.friendCount += 1;
     }

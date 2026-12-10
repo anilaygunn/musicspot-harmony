@@ -5,7 +5,6 @@ import { Json } from '../core/net/Json';
 import { ArtistDto, SongDto } from '../model/Dto';
 import { Artist, Song } from '../model/Song';
 
-/** Spotify search proxied by the backend. */
 export class MusicRepository {
   private api: IHttpClient;
 

@@ -9,7 +9,6 @@ import { ConversationRepository } from '../repository/ConversationRepository';
 import { DropRepository } from '../repository/DropRepository';
 import { FriendRepository } from '../repository/FriendRepository';
 
-/** The friends feed, plus the drop detail sheet it opens. */
 @ObservedV2
 export class FeedViewModel {
   @Trace drops: Drop[] = [];
@@ -20,11 +19,9 @@ export class FeedViewModel {
   @Trace selectedDrop: Drop | null = null;
   @Trace showDropDetail: boolean = false;
 
-  // Detail / comments
   @Trace detailComments: Comment[] = [];
   @Trace isLoadingDetailComments: boolean = false;
   @Trace isPostingComment: boolean = false;
-  /** Set on OBJECTIONABLE_CONTENT so the page can put the text back in the box. */
   @Trace commentDraftToRestore: string | null = null;
 
   private dropsApi: DropRepository;
@@ -66,8 +63,6 @@ export class FeedViewModel {
     this.subscriptions.clear();
   }
 
-  // MARK: - Load
-
   async loadFeed(): Promise<void> {
     if (this.isLoading) {
       return;
@@ -98,12 +93,9 @@ export class FeedViewModel {
       this.hasMore = page.hasMore;
       this.currentPage = nextPage;
     } catch (err) {
-      // Silent: the list the user already has stays usable.
     }
     this.isLoadingMore = false;
   }
-
-  // MARK: - Like (optimistic)
 
   async toggleLike(drop: Drop): Promise<void> {
     const target: Drop | undefined = this.drops.find((d: Drop) => d.id === drop.id);
@@ -121,8 +113,6 @@ export class FeedViewModel {
         await this.dropsApi.like(drop.id);
       }
     } catch (err) {
-      // Roll back by id, not by index: a concurrent loadFeed may have replaced
-      // the array since the optimistic update above.
       this.applyLike(drop.id, wasLiked, wasLiked ? 1 : -1);
     }
   }
@@ -140,8 +130,6 @@ export class FeedViewModel {
     }
   }
 
-  // MARK: - Detail
-
   openDetail(drop: Drop): void {
     this.selectedDrop = drop;
     this.detailComments = [];
@@ -157,19 +145,15 @@ export class FeedViewModel {
     try {
       this.detailComments = await this.dropsApi.comments(dropId);
     } catch (err) {
-      // The sheet still shows the drop itself.
     }
     this.isLoadingDetailComments = false;
   }
-
-  // MARK: - Comment (optimistic)
 
   async postComment(text: string, currentUser: User): Promise<void> {
     const dropId: string | undefined = this.selectedDrop?.id;
     if (dropId === undefined) {
       return;
     }
-    // The temp_ prefix is what Comment.isPending reads.
     const tempId: string = `temp_${util.generateRandomUUID(true)}`;
     this.detailComments.push(new Comment(tempId, currentUser, text, Date.now()));
     this.incrementCommentCount(dropId, 1);
@@ -185,7 +169,6 @@ export class FeedViewModel {
       this.detailComments = this.detailComments.filter((c: Comment) => c.id !== tempId);
       this.incrementCommentCount(dropId, -1);
       this.errorMessage = ApiError.describe(err);
-      // Give the text back so the user can rewrite it.
       if (err instanceof ApiError && err.isObjectionableContent) {
         this.commentDraftToRestore = text;
       }
@@ -203,8 +186,6 @@ export class FeedViewModel {
       selected.commentCount += delta;
     }
   }
-
-  // MARK: - Social actions from the detail sheet
 
   async sendFriendRequest(userId: string): Promise<void> {
     try {

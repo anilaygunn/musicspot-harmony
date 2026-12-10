@@ -3,12 +3,10 @@ import { Artist, Song } from './Song';
 import { DateUtil } from '../core/util/DateUtil';
 
 export class MusicTasteItem {
-  /** "artist" or "track" */
   type: string;
   spotifyId: string;
   name: string;
   imageUrl?: string;
-  /** Tracks only. */
   artist?: string;
 
   constructor(type: string, spotifyId: string, name: string, imageUrl?: string, artist?: string) {
@@ -52,11 +50,6 @@ export interface UserInit {
   musicTastes?: MusicTasteItem[];
 }
 
-/**
- * @ObservedV2 + @Trace: the profile screen and the embedded user inside drops
- * are patched in place (avatar change, friend count), and V2 needs the fields
- * marked to propagate those mutations into the UI.
- */
 @ObservedV2
 export class User {
   id: string;
@@ -64,11 +57,9 @@ export class User {
   @Trace displayName: string;
   @Trace username: string;
   @Trace bio?: string;
-  /** api: avatar_url */
   @Trace profileImageURL?: string;
   @Trace friendCount: number;
   @Trace dropCount: number;
-  /** "friends" | "request_sent" | "request_received" | undefined */
   @Trace friendStatus?: string;
   @Trace musicTastes?: MusicTasteItem[];
 
@@ -142,7 +133,6 @@ export class User {
     return list.map((dto: UserDto) => User.fromDto(dto));
   }
 
-  /** Used for the local blocked-users cache. */
   toDto(): UserDto {
     return {
       id: this.id,
@@ -176,7 +166,6 @@ export class User {
 
 export class FriendRequest {
   id: string;
-  /** API sends "user"; kept as `sender` to match the iOS view code. */
   sender: User;
   createdAt: number;
 
@@ -195,13 +184,11 @@ export class FriendRequest {
   }
 }
 
-/** Shared by onboarding and edit-profile, identical rules to the iOS build. */
 export class UsernameRule {
   static readonly MIN_LENGTH: number = 3;
   static readonly MAX_LENGTH: number = 20;
   private static readonly ALLOWED: string = 'abcdefghijklmnopqrstuvwxyz0123456789_.';
 
-  /** Lowercases, strips disallowed characters, caps at MAX_LENGTH. */
   static sanitized(raw: string): string {
     let out: string = '';
     const lower: string = raw.toLowerCase();

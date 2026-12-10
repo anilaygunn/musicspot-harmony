@@ -11,18 +11,14 @@ import { PhotoEditorScreen } from '../photo/PhotoEditorScreen';
 
 const NOTE_MAX: number = 280;
 
-/** Pick a song, optionally add a photo and a note, then drop it where you are. */
 @ComponentV2
 export struct DropSongSheet {
   @Require @Param vm: MapViewModel;
   @Event onClose: () => void = () => {
   };
 
-  /** Mirror: clearDropSearch() empties the query in the ViewModel. */
   @Local query: string = '';
-  /** While set, the editor takes over this sheet. */
   @Local pendingPhoto: image.PixelMap | null = null;
-  /** Drop photos keep their own shape, so the crop frame follows the source. */
   @Local pendingAspect: number = 1;
 
   aboutToAppear(): void {
@@ -89,7 +85,6 @@ export struct DropSongSheet {
           .fontColor(BSColor.textPrimary)
           .layoutWeight(1)
           .textAlign(TextAlign.Center)
-        // Keeps the title centred against the Cancel label.
         Text('')
           .width(50)
       }
@@ -106,8 +101,6 @@ export struct DropSongSheet {
     .height('100%')
     .backgroundColor(BSColor.bgPrimary)
   }
-
-  // MARK: - Pick
 
   @Builder
   pickSong() {
@@ -237,8 +230,6 @@ export struct DropSongSheet {
     .width('100%')
     .scrollBar(BarState.Off)
   }
-
-  // MARK: - Confirm
 
   @Builder
   confirmDrop(song: Song) {

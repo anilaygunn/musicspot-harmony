@@ -5,12 +5,6 @@ import { MessagesViewModel } from '../../../viewmodel/MessagesViewModel';
 import { AsyncImage } from '../../component/AsyncImage';
 import { BSColor, BSRadius, BSText } from '../../theme/Theme';
 
-/**
- * Conversations from people who are not friends yet. Accepting moves one into
- * the inbox and sends or accepts the friend request behind it; declining hides
- * it for good. Both decisions are the client's own — the backend has no notion
- * of a message request.
- */
 @ComponentV2
 export struct MessageRequestsSheet {
   @Require @Param vm: MessagesViewModel;
@@ -97,7 +91,6 @@ export struct MessageRequestsSheet {
   @Builder
   requestRow(request: Conversation) {
     Column() {
-      // The preview is tappable so the message can be read before deciding.
       Row({ space: 12 }) {
         AsyncImage({ url: request.otherParticipant?.profileImageURL, side: 48, corner: 24 })
         Column({ space: 3 }) {

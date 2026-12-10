@@ -10,10 +10,6 @@ import { ProfileRoute, ProfileScreen } from './ProfileScreen';
 const CHAT_ROUTE: string = 'chat';
 const SETTINGS_ROUTE: string = 'settings';
 
-/**
- * The profile tab's navigation host. ProfileScreen itself owns no stack, so it
- * can also be pushed from People; this wrapper is what the tab root needs.
- */
 @ComponentV2
 export struct ProfileTab {
   @Require @Param appState: AppState;
@@ -24,7 +20,6 @@ export struct ProfileTab {
   @Local settingsRoute: ProfileRoute = ProfileRoute.BlockedUsers;
   private stack: NavPathStack = new NavPathStack();
 
-  /** Pushes only; the pop belongs to whoever went back. */
   @Monitor('conversation')
   onConversationChange(): void {
     const open: boolean = this.conversation !== null;

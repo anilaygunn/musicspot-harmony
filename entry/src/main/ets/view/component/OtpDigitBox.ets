@@ -1,9 +1,5 @@
 import { BSColor, BSMetric, BSRadius } from '../theme/Theme';
 
-/**
- * One digit cell. `surface` rather than `surfaceElevated`: elevated is pure
- * white in light mode, which made the empty boxes vanish against the page.
- */
 @ComponentV2
 export struct OtpDigitBox {
   @Param digit: string = '';

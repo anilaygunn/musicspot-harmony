@@ -1,6 +1,5 @@
 import { BSColor, BSRadius, BSText } from '../theme/Theme';
 
-/** Filled search box with a leading magnifier — artists, tracks, people. */
 @ComponentV2
 export struct SearchField {
   @Param placeholder: ResourceStr = '';
@@ -14,7 +13,6 @@ export struct SearchField {
     this.value = this.text;
   }
 
-  /** clearSearch() empties the query in the ViewModel; follow it. */
   @Monitor('text')
   onParamChange(): void {
     if (this.value !== this.text) {

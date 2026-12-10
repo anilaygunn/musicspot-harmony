@@ -36,7 +36,6 @@ export struct ProfileStep {
           }
           .margin({ top: 48, bottom: 36 })
 
-          // Avatar picker — the + badge is the only accent-filled dot here.
           Stack({ alignContent: Alignment.BottomEnd }) {
             Stack() {
               if (this.vm.avatarPreview !== null) {
@@ -89,13 +88,10 @@ export struct ProfileStep {
               verticalPadding: 16,
               onTextChange: (value: string) => {
                 this.vm.username = value;
-                // Lowercases, strips what the handle may not contain, and
-                // starts the availability probe.
                 this.vm.sanitizeUsername();
               }
             })
 
-            // Format hint, only while the handle is actually wrong.
             if (this.vm.username.length > 0 && !this.vm.usernameIsValid) {
               Text($r('app.string.ob_username_rule'))
                 .fontSize(BSText.caption.size)

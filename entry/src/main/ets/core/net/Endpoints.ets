@@ -1,4 +1,3 @@
-/** Same hosts and routes as APIService.swift. */
 export class ApiConfig {
   static readonly BASE_URL: string = 'https://api.bopspot.app';
   static readonly WS_BASE_URL: string = 'wss://api.bopspot.app/ws';
@@ -10,13 +9,10 @@ function q(value: string): string {
   return encodeURIComponent(value);
 }
 
-/** Every path the app calls, in one place. */
 export class Endpoints {
-  // Auth
   static readonly SEND_OTP: string = '/api/auth/send-otp';
   static readonly VERIFY_OTP: string = '/api/auth/verify-otp';
 
-  // Users
   static readonly ONBOARDING: string = '/api/users/onboarding';
   static readonly MY_PROFILE: string = '/api/users/me';
   static readonly UPDATE_PROFILE: string = '/api/users/me';
@@ -40,7 +36,6 @@ export class Endpoints {
     return `/api/users/${userId}/block`;
   }
 
-  // Music
   static searchMusic(query: string, type: string): string {
     return `/api/music/search?q=${q(query)}&type=${q(type)}`;
   }
@@ -49,7 +44,6 @@ export class Endpoints {
     return `/api/music/track/${spotifyId}`;
   }
 
-  // Drops
   static readonly CREATE_DROP: string = '/api/drops/create';
 
   static drop(id: string): string {
@@ -76,12 +70,10 @@ export class Endpoints {
     return `/api/drops/${dropId}/comments/${commentId}`;
   }
 
-  // Feed
   static feed(page: number): string {
     return `/api/feed?page=${page}`;
   }
 
-  // Friends
   static readonly FRIENDS: string = '/api/friends';
   static readonly FRIEND_REQUESTS: string = '/api/friends/requests';
 
@@ -97,11 +89,9 @@ export class Endpoints {
     return `/api/friends/${userId}`;
   }
 
-  // Location
   static readonly CHECK_IN: string = '/api/location/checkin';
   static readonly CHECK_IN_STATUS: string = '/api/location/status';
 
-  // Conversations
   static readonly CONVERSATIONS: string = '/api/conversations';
   static readonly START_CONVERSATION: string = '/api/conversations/start';
 
@@ -110,11 +100,9 @@ export class Endpoints {
     return beforeId !== undefined ? `${base}?before_id=${q(beforeId)}` : base;
   }
 
-  // Reports
   static readonly REPORT: string = '/api/reports';
 }
 
-/** Socket URLs — the token travels as a query parameter, as on iOS. */
 export class WsEndpoints {
   static map(token: string): string {
     return `${ApiConfig.WS_BASE_URL}/map?token=${q(token)}`;
@@ -124,7 +112,6 @@ export class WsEndpoints {
     return `${ApiConfig.WS_BASE_URL}/messages?conversation_id=${q(conversationId)}&token=${q(token)}`;
   }
 
-  /** No conversation_id → the server delivers events for every conversation. */
   static inbox(token: string): string {
     return `${ApiConfig.WS_BASE_URL}/messages?token=${q(token)}`;
   }

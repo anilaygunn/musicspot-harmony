@@ -3,10 +3,6 @@ import { BSColor, BSText } from '../theme/Theme';
 
 const ART_SIZE: number = 42;
 
-/**
- * One search result. Artists get round art and no subtitle, tracks get square
- * art and the artist name underneath; the taste editor reuses both shapes.
- */
 @ComponentV2
 export struct MusicResultRow {
   @Param imageUrl: string | undefined = undefined;

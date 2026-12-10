@@ -5,7 +5,6 @@ import { BSColor, BSRadius, BSText } from '../../theme/Theme';
 
 const MIN_ZOOM: number = 1;
 const MAX_ZOOM: number = 4;
-/** Luminance weights, the same ones Core Image uses. */
 const LUM_R: number = 0.299;
 const LUM_G: number = 0.587;
 const LUM_B: number = 0.114;
@@ -22,13 +21,6 @@ const STYLE_ORDER: PhotoStyle[] = [
   PhotoStyle.Original, PhotoStyle.Mono, PhotoStyle.Chrome, PhotoStyle.Fade, PhotoStyle.Instant
 ];
 
-/**
- * 4x5 colour matrices, row-first, offsets in 0..1.
- *
- * Core Image's photo effects are proprietary tone curves; these are honest
- * approximations built from saturation, contrast and a tint, which is what
- * those presets amount to visually. Mono is exact — grayscale is unambiguous.
- */
 class ColorMatrix {
   static identity(): number[] {
     return [
@@ -39,13 +31,11 @@ class ColorMatrix {
     ];
   }
 
-  /** Saturation, contrast and brightness in one matrix, as iOS colorControls. */
   static controls(saturation: number, contrast: number, brightness: number): number[] {
     const s: number = saturation;
     const sr: number = (1 - s) * LUM_R;
     const sg: number = (1 - s) * LUM_G;
     const sb: number = (1 - s) * LUM_B;
-    // Contrast pivots around mid grey, then brightness shifts the result.
     const c: number = contrast;
     const o: number = (1 - c) * 0.5 + brightness;
     return [
@@ -65,7 +55,6 @@ class ColorMatrix {
     ];
   }
 
-  /** `second` applied after `first`. */
   static compose(second: number[], first: number[]): number[] {
     const out: number[] = [];
     for (let row = 0; row < 4; row++) {
@@ -111,18 +100,9 @@ class ColorMatrix {
   }
 }
 
-/**
- * Crop and tune a picked photo before it is uploaded: pinch and drag inside a
- * fixed frame, five preset styles, three sliders.
- *
- * Preview and export run the exact same 4x5 matrix — ArkUI's Image.colorFilter
- * and effectKit's setColorMatrix take the same format — so what you see is what
- * gets uploaded.
- */
 @ComponentV2
 export struct PhotoEditorScreen {
   @Require @Param source: image.PixelMap;
-  /** Crop frame aspect, width / height. 1 for avatars. */
   @Param aspect: number = 1;
   @Event onDone: (edited: image.PixelMap) => void = () => {
   };
@@ -132,8 +112,6 @@ export struct PhotoEditorScreen {
   @Local zoom: number = 1;
   @Local offsetX: number = 0;
   @Local offsetY: number = 0;
-  // `brightness`, `contrast` and `saturate` are universal ArkUI attributes, so
-  // a component field may not share those names.
   @Local adjBrightness: number = 0;
   @Local adjContrast: number = 1;
   @Local adjSaturation: number = 1;
@@ -179,7 +157,6 @@ export struct PhotoEditorScreen {
     return width === 0 ? 0 : width / this.aspect;
   }
 
-  /** Keeps the crop frame fully covered by the photo. */
   private clamp(): void {
     const frameW: number = this.frameWidth();
     const frameH: number = this.frameHeight();
@@ -193,11 +170,6 @@ export struct PhotoEditorScreen {
     this.offsetY = Math.min(Math.max(this.offsetY, -maxY), maxY);
   }
 
-  /**
-   * Crops to what the frame shows, then applies the matrix. The crop runs
-   * first because a per-pixel matrix does not care about order and the filter
-   * then has fewer pixels to touch.
-   */
   private async exportImage(): Promise<void> {
     if (this.exporting) {
       return;
@@ -210,7 +182,6 @@ export struct PhotoEditorScreen {
         const fill: number = Math.max(frameW / this.sourceWidth, frameH / this.sourceHeight) * this.zoom;
         const visibleW: number = frameW / fill;
         const visibleH: number = frameH / fill;
-        // Screen offsets are in frame points; divide by the fill scale to get pixels.
         const centerX: number = this.sourceWidth / 2 - this.offsetX / fill;
         const centerY: number = this.sourceHeight / 2 - this.offsetY / fill;
         const x: number = Math.max(0, Math.round(centerX - visibleW / 2));
@@ -223,7 +194,6 @@ export struct PhotoEditorScreen {
             height: Math.round(Math.min(visibleH, this.sourceHeight - y))
           }
         };
-        // cropSync works in place: the picked PixelMap exists for this edit.
         this.source.cropSync(region);
       }
 
@@ -274,7 +244,6 @@ export struct PhotoEditorScreen {
       .width('100%')
       .padding({ left: 20, right: 20, top: 12, bottom: 12 })
 
-      // Crop canvas
       Stack({ alignContent: Alignment.Bottom }) {
         Stack() {
           if (this.frameWidth() > 0) {

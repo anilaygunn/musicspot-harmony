@@ -7,7 +7,6 @@ import { BSColor, BSRadius, BSText } from '../theme/Theme';
 
 const NOTE_MAX: number = 500;
 
-/** Reporting a drop, a comment or a message. Same sheet for all three. */
 @ComponentV2
 export struct ReportSheet {
   @Require @Param targetType: ReportTargetType;
@@ -40,7 +39,6 @@ export struct ReportSheet {
   build() {
     Column({ space: 16 }) {
       if (this.submitted) {
-        // Confirmation replaces the form; there is nothing left to do here.
         Column({ space: 12 }) {
           SymbolGlyph($r('sys.symbol.checkmark_circle_fill'))
             .fontSize(48)

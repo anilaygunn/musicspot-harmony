@@ -5,7 +5,6 @@ import { Logger } from '../../../core/util/Logger';
 import { Strings } from '../../../core/util/Strings';
 import { BSColor, BSText } from '../../theme/Theme';
 
-/** One block of a section: a paragraph, a subheading, or a bullet list. */
 interface LegalBlock {
   type: string;
   text?: string;
@@ -26,7 +25,6 @@ interface LegalDocument {
   sections: LegalSection[];
 }
 
-/** Both languages travel in one file, so there is nothing to pick at build time. */
 interface LegalBundle {
   en: LegalDocument;
   tr: LegalDocument;
@@ -37,14 +35,6 @@ export enum LegalDoc {
   Terms = 'legal/terms.json'
 }
 
-/**
- * The privacy policy and the terms of service.
- *
- * The text is not in string.json: it is nearly a hundred paragraphs per
- * document, which belongs in a rawfile rather than the string table. Both
- * files were generated from the iOS sources, with the Turkish pulled from
- * tr.lproj, and carry both languages.
- */
 @ComponentV2
 export struct LegalDocumentScreen {
   @Require @Param document: LegalDoc;

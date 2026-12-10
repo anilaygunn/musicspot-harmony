@@ -5,11 +5,6 @@ import { ReportSheet } from '../screen/ReportSheet';
 import { AsyncImage } from './AsyncImage';
 import { BSColor, BSText } from '../theme/Theme';
 
-/**
- * One comment. A comment still in flight (temp_ id) is dimmed and shows a
- * spinner instead of the report button, so an optimistic row never looks
- * like it is already posted.
- */
 @ComponentV2
 export struct CommentRow {
   @Require @Param comment: Comment;

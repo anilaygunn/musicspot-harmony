@@ -1,12 +1,6 @@
 import { Strings } from './Strings';
 
-/**
- * Date helpers mirroring the iOS build:
- *  - ISO8601 parsing with and without fractional seconds (the backend sends both)
- *  - Date.timeAgo ("Just now", "5m ago", "3h ago", "2d ago")
- */
 export class DateUtil {
-  /** Parses an ISO8601 timestamp; returns `fallback` when the value is unusable. */
   static parseIso(value: string | undefined | null, fallback: number = Date.now()): number {
     if (value === undefined || value === null || value.length === 0) {
       return fallback;
@@ -15,7 +9,6 @@ export class DateUtil {
     if (!isNaN(ms)) {
       return ms;
     }
-    // Date.parse rejects some fractional-second forms; strip them and retry.
     const stripped: string = value.replace(/\.\d+/, '');
     const retry: number = Date.parse(stripped);
     return isNaN(retry) ? fallback : retry;
@@ -25,7 +18,6 @@ export class DateUtil {
     return new Date(ms).toISOString();
   }
 
-  /** Same thresholds and wording as Date+Extensions.swift. */
   static timeAgo(ms: number): string {
     const seconds: number = (Date.now() - ms) / 1000;
     if (seconds < 60) {

@@ -1,11 +1,6 @@
 import { BSPrimaryButton, BSSecondaryButton } from '../../component/BSButton';
 import { BSColor } from '../../theme/Theme';
 
-/**
- * The pinned bar every onboarding step ends with. It sits outside the scroll
- * view on purpose: hints and error messages appear and disappear above it, and
- * the button must not move when they do.
- */
 @ComponentV2
 export struct StepFooter {
   @Param showBack: boolean = true;

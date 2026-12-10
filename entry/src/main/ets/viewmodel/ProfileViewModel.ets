@@ -18,11 +18,9 @@ import { UserProfile, UserRepository } from '../repository/UserRepository';
 
 const MAX_FAVORITES: number = 3;
 const SEARCH_DEBOUNCE_MS: number = 350;
-/** The PATCH response can race the write; one retry is enough in practice. */
 const VERIFY_ATTEMPTS: number = 2;
 const VERIFY_RETRY_MS: number = 700;
 
-/** Own profile and other people's, plus the edit sheet and the taste editor. */
 @ObservedV2
 export class ProfileViewModel {
   @Trace user: User | null = null;
@@ -34,7 +32,6 @@ export class ProfileViewModel {
   @Trace isBlocked: boolean = false;
   @Trace isBlockLoading: boolean = false;
 
-  // Edit profile
   @Trace editDisplayName: string = '';
   @Trace editUsername: string = '';
   @Trace editBio: string = '';
@@ -43,7 +40,6 @@ export class ProfileViewModel {
   @Trace profileSaved: boolean = false;
   private editImageJpeg: ArrayBuffer | null = null;
 
-  // Music taste editor
   @Trace editArtists: Artist[] = [];
   @Trace editTracks: Song[] = [];
   @Trace editedMusicTaste: boolean = false;
@@ -75,20 +71,10 @@ export class ProfileViewModel {
     this.images = images;
   }
 
-  // MARK: - Load
-
-  /**
-   * @param preserveMusicTastes keeps the in-memory tastes even if the server
-   * answers with different data — pass true right after a taste save, so the
-   * user's edits are not overwritten by a merged or stale response.
-   */
   async loadOwnProfile(preserveMusicTastes: boolean = false): Promise<void> {
     this.isLoading = true;
     this.isOwnProfile = true;
     try {
-      // Both start together. /me carries no friend_count, so it is derived from
-      // the friends list; a failure there falls back to the last known value
-      // rather than showing an error for a secondary stat.
       const profilePromise: Promise<UserProfile> = this.users.myProfile();
       const friendsPromise: Promise<User[]> = this.friendsQuietly();
       const profile: UserProfile = await profilePromise;
@@ -114,12 +100,6 @@ export class ProfileViewModel {
     this.isLoading = false;
   }
 
-  /**
-   * preserve → keep what the caller already applied; a non-empty server value
-   * wins and refreshes the cache; otherwise fall back to memory, then cache.
-   * An empty array is treated as absent: the server returns music_tastes:[]
-   * transiently and that must not shadow the cache.
-   */
   private resolveLoadedTastes(fetched: User, preserve: boolean): MusicTasteItem[] | undefined {
     if (preserve) {
       return this.user?.musicTastes;
@@ -154,7 +134,6 @@ export class ProfileViewModel {
     try {
       this.friendRequests = await this.friends.requests();
     } catch (err) {
-      // friend_count already came from /me; this list is extra.
     }
   }
 
@@ -165,8 +144,6 @@ export class ProfileViewModel {
       return [];
     }
   }
-
-  // MARK: - Friend actions
 
   async addFriend(): Promise<void> {
     const target: User | null = this.user;
@@ -196,7 +173,6 @@ export class ProfileViewModel {
     }
   }
 
-  /** Optimistic: the row goes at once and comes back to its place on failure. */
   async acceptFriendRequest(requestId: string): Promise<void> {
     const index: number = this.friendRequests.findIndex((r: FriendRequest) => r.id === requestId);
     if (index < 0) {
@@ -217,8 +193,6 @@ export class ProfileViewModel {
     }
   }
 
-  // MARK: - Block
-
   async blockUser(): Promise<void> {
     const target: User | null = this.user;
     if (target === null) {
@@ -233,8 +207,6 @@ export class ProfileViewModel {
       if (wasFriend) {
         target.friendCount = Math.max(0, target.friendCount - 1);
       }
-      // The user object travels with the event so AppState can list them
-      // without another round-trip.
       EventBus.emit(AppEvent.UserDidBlock, { userId: target.id, user: target });
     } catch (err) {
       this.errorMessage = ApiError.describe(err);
@@ -262,8 +234,6 @@ export class ProfileViewModel {
     return this.conversations.startConversation(userId);
   }
 
-  // MARK: - Edit
-
   prepareEdit(): void {
     const current: User | null = this.user;
     this.editDisplayName = current?.displayName ?? '';
@@ -282,7 +252,6 @@ export class ProfileViewModel {
     this.profileSaved = false;
   }
 
-  /** The photo editor hands back the final image. */
   async applyEditedPhoto(edited: image.PixelMap): Promise<void> {
     try {
       const processed: ProcessedImage = await this.images.avatar(edited);
@@ -300,7 +269,6 @@ export class ProfileViewModel {
     const trimmedName: string = this.editDisplayName.trim();
     const trimmedUsername: string = this.editUsername.trim();
 
-    // A profile can never end up without a valid identity.
     if (trimmedName.length === 0) {
       this.errorMessage = Strings.get($r('app.string.ob_display_name_required'));
       return;
@@ -312,9 +280,6 @@ export class ProfileViewModel {
       return;
     }
 
-    // PATCH only what changed: re-sending an unchanged username trips the
-    // server's uniqueness check against the user's own handle, which made
-    // every profile save fail.
     const current: User | null = this.user;
     const nameChanged: boolean = trimmedName !== (current?.displayName ?? '');
     const usernameChanged: boolean = trimmedUsername !== (current?.username ?? '');
@@ -322,7 +287,6 @@ export class ProfileViewModel {
 
     if (!nameChanged && !usernameChanged && !bioChanged
       && this.editImageJpeg === null && !this.editedMusicTaste) {
-      // Nothing to send; dismiss without a round-trip.
       this.errorMessage = null;
       return;
     }
@@ -338,9 +302,6 @@ export class ProfileViewModel {
         this.editedMusicTaste ? this.editArtists : undefined,
         this.editedMusicTaste ? this.editTracks : undefined);
 
-      // A 200 from this backend does not prove persistence (responses have been
-      // seen echoing pre-update values). Identity changes are verified against a
-      // fresh /me and fail honestly instead of showing a save that will revert.
       if ((nameChanged || usernameChanged)
         && !await this.verifyIdentity(trimmedName, trimmedUsername, nameChanged, usernameChanged)) {
         this.errorMessage = Strings.get($r('app.string.error_changes_not_saved'));
@@ -348,9 +309,6 @@ export class ProfileViewModel {
         return;
       }
 
-      // The PATCH response is unreliable: it can echo the old username and
-      // always returns music_tastes as []. What was just sent is the truth —
-      // only the server-generated avatar URL is taken from the response.
       this.user = new User({
         id: current?.id ?? updated?.id ?? '',
         email: current?.email ?? updated?.email,
@@ -380,7 +338,6 @@ export class ProfileViewModel {
       try {
         fresh = await this.users.myUser();
       } catch (err) {
-        // The verification fetch itself failed (network) — trust the 200.
         return true;
       }
       const ok: boolean = (!usernameChanged || fresh.username === username)
@@ -392,8 +349,6 @@ export class ProfileViewModel {
     return false;
   }
 
-  // MARK: - Music taste only
-
   async saveMusicTaste(): Promise<void> {
     if (this.isSavingProfile) {
       return;
@@ -402,21 +357,13 @@ export class ProfileViewModel {
     this.errorMessage = null;
     const current: User | null = this.user;
     try {
-      // The tastes travel with the current display name so the server gets an
-      // identity field alongside them. The username is deliberately not
-      // re-sent: an unchanged handle trips the uniqueness check.
       const displayName: string | undefined =
         current !== null && current.displayName.length > 0 ? current.displayName : undefined;
       await this.users.updateProfile(displayName, undefined, current?.bio, undefined,
         this.editArtists, this.editTracks);
 
-      // The local edit state is always the truth after a successful save: the
-      // server merges music_tastes instead of replacing them, so reading its
-      // answer back would restore entries the user just removed.
       const resolved: MusicTasteItem[] | undefined = this.tastesFromEditState();
       if (current !== null) {
-        // Patch only the tastes, so a PATCH response that omits friendCount or
-        // dropCount cannot clobber them.
         current.musicTastes = resolved;
         if (resolved !== undefined && resolved.length > 0) {
           this.cacheTastes(resolved, current.id);
@@ -431,7 +378,6 @@ export class ProfileViewModel {
     this.isSavingProfile = false;
   }
 
-  /** undefined when the user cleared everything on purpose. */
   private tastesFromEditState(): MusicTasteItem[] | undefined {
     if (this.editArtists.length === 0 && this.editTracks.length === 0) {
       return undefined;
@@ -444,8 +390,6 @@ export class ProfileViewModel {
     }
     return items;
   }
-
-  // MARK: - Taste cache (survives a restart even when /me omits the tastes)
 
   private cacheTastes(tastes: MusicTasteItem[], userId: string): void {
     const dtos: MusicTasteDto[] = tastes.map((item: MusicTasteItem) => item.toDto());
@@ -465,8 +409,6 @@ export class ProfileViewModel {
       return undefined;
     }
   }
-
-  // MARK: - Search inside the taste editor
 
   searchArtistsForEdit(): void {
     const query: string = this.artistSearchQuery.trim();
@@ -515,7 +457,6 @@ export class ProfileViewModel {
   }
 
   addEditArtist(artist: Artist): void {
-    // Same three-favorite cap as onboarding.
     if (this.editArtists.length >= MAX_FAVORITES
       || this.editArtists.some((a: Artist) => a.id === artist.id)) {
       return;

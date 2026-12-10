@@ -2,7 +2,6 @@ import { Song } from '../../model/Song';
 import { AsyncImage } from './AsyncImage';
 import { BSColor, BSText } from '../theme/Theme';
 
-/** A pickable song — shared by the drop search results and the trending list. */
 @ComponentV2
 export struct SongRow {
   @Require @Param song: Song;

@@ -4,7 +4,6 @@ import { User } from '../../model/User';
 import { AsyncImage } from './AsyncImage';
 import { BSColor, BSText } from '../theme/Theme';
 
-/** One inbox row: who, when, and a one-line preview. */
 @ComponentV2
 export struct ConversationRow {
   @Require @Param conversation: Conversation;
@@ -13,7 +12,6 @@ export struct ConversationRow {
     return this.conversation.otherParticipant;
   }
 
-  /** A shared drop has no text of its own, so it gets its own preview line. */
   private preview(): ResourceStr {
     const last: Message | undefined = this.conversation.lastMessage;
     if (last === undefined) {

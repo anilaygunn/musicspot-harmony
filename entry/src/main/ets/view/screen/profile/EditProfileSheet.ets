@@ -16,7 +16,6 @@ export struct EditProfileSheet {
   @Event onClose: () => void = () => {
   };
 
-  /** While set, the editor takes over this sheet — avatars crop square. */
   @Local pendingPhoto: image.PixelMap | null = null;
 
   private async pickPhoto(): Promise<void> {
@@ -85,7 +84,6 @@ export struct EditProfileSheet {
 
       Scroll() {
         Column({ space: 24 }) {
-          // Photo with a camera scrim over it, as on iOS.
           Stack() {
             if (this.vm.editImagePreview !== null) {
               Image(this.vm.editImagePreview)
@@ -143,7 +141,6 @@ export struct EditProfileSheet {
                 placeholder: $r('app.string.profile_username_placeholder'),
                 text: this.vm.editUsername,
                 onTextChange: (value: string) => {
-                  // Same charset rule as onboarding.
                   this.vm.editUsername = UsernameRule.sanitized(value);
                 }
               })

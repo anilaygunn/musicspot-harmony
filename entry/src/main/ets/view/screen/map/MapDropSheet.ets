@@ -7,7 +7,6 @@ import { Conversation } from '../../../model/Message';
 import { AsyncImage } from '../../component/AsyncImage';
 import { BSColor, BSRadius, BSText } from '../../theme/Theme';
 
-/** White at various opacities — this sheet is dark whatever the system theme. */
 const INK: string = '#FFFFFF';
 const INK_70: string = '#B3FFFFFF';
 const INK_50: string = '#80FFFFFF';
@@ -16,15 +15,10 @@ const INK_15: string = '#26FFFFFF';
 const INK_12: string = '#1FFFFFFF';
 const SCRIM: string = '#B8000000';
 
-/**
- * A drop tapped on the map. Deliberately dark and tinted by the album art —
- * the one screen in the app that leaves the paper theme behind.
- */
 @ComponentV2
 export struct MapDropSheet {
   @Require @Param drop: Drop;
   @Param isOwnDrop: boolean = false;
-  /** "friends" | "request_sent" | "request_received" | undefined */
   @Param friendStatus: string | undefined = undefined;
   @Event onClose: () => void = () => {
   };
@@ -68,7 +62,6 @@ export struct MapDropSheet {
 
   build() {
     Stack() {
-      // Blurred album art behind everything, then a heavy scrim.
       if (this.drop.song.albumArtURL !== undefined) {
         Image(this.drop.song.albumArtURL)
           .width('100%')
@@ -85,7 +78,6 @@ export struct MapDropSheet {
 
       Scroll() {
         Column() {
-          // Song header with the close button in the corner.
           Stack({ alignContent: Alignment.TopEnd }) {
             Row({ space: 14 }) {
               AsyncImage({ url: this.drop.song.albumArtURL, side: 64, corner: 10 })
@@ -120,7 +112,6 @@ export struct MapDropSheet {
           }
           .width('100%')
 
-          // Who dropped it — tapping goes to their profile.
           Row({ space: 12 }) {
             AsyncImage({ url: this.drop.user.profileImageURL, side: 38, corner: 19 })
             Column({ space: 3 }) {
@@ -182,7 +173,6 @@ export struct MapDropSheet {
             .strokeWidth(1)
             .color(INK_15)
 
-          // Nothing to do on your own drop.
           if (!this.isOwnDrop) {
             Row({ space: 8 }) {
               if (this.starting) {

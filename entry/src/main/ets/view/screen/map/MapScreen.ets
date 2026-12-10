@@ -19,12 +19,9 @@ import { MapUserSheet } from './MapUserSheet';
 const DEFAULT_ZOOM: number = 15;
 const CHAT_ROUTE: string = 'chat';
 const PROFILE_ROUTE: string = 'profile';
-/** Gives a pin's network image time to load before the snapshot is taken. */
 const PIN_SNAPSHOT_DELAY_MS: number = 500;
-/** How long to wait for the map before saying it is not coming. */
 const MAP_READY_TIMEOUT_MS: number = 2500;
 
-/** What a pin needs to draw itself, so the snapshot builder stays dumb. */
 interface PinSpec {
   key: string;
   latitude: number;
@@ -35,14 +32,6 @@ interface PinSpec {
   badgeCorner: number;
 }
 
-/**
- * The map.
- *
- * SwiftUI could place arbitrary views on the map as annotations; Map Kit takes
- * a marker with an image icon, so each pin is rendered from an ArkUI builder
- * into a PixelMap with componentSnapshot and cached. The pulse ring the iOS
- * pins had cannot survive a still image and is dropped.
- */
 @ComponentV2
 export struct MapScreen {
   @Require @Param appState: AppState;
@@ -56,7 +45,6 @@ export struct MapScreen {
   @Local showUserSheet: boolean = false;
   @Local showDropSheet: boolean = false;
   @Local showDropSongSheet: boolean = false;
-  /** The map canvas is the one thing here that needs Map Kit and a device. */
   @Local mapReady: boolean = false;
   @Local mapLate: boolean = false;
 
@@ -64,7 +52,6 @@ export struct MapScreen {
   private controller: map.MapComponentController | null = null;
   private markers: Map<string, map.Marker> = new Map<string, map.Marker>();
   private iconCache: Map<string, image.PixelMap> = new Map<string, image.PixelMap>();
-  /** Bumped on every sync so a late icon cannot add a marker that is gone. */
   private syncGeneration: number = 0;
   private mapOptions: mapCommon.MapOptions = MapScreen.initialOptions();
 
@@ -84,8 +71,6 @@ export struct MapScreen {
 
   aboutToAppear(): void {
     this.vm.onAppear();
-    // Only complain once the map has had its chance, so a device that is
-    // simply slow never flashes the notice.
     setTimeout(() => {
       this.mapLate = true;
     }, MAP_READY_TIMEOUT_MS);
@@ -94,8 +79,6 @@ export struct MapScreen {
   aboutToDisappear(): void {
     this.vm.onDisappear();
   }
-
-  // MARK: - Sheet mirrors (bindSheet needs a local flag)
 
   @Monitor('vm.showCheckInConsent')
   onConsentFlag(): void {
@@ -170,7 +153,6 @@ export struct MapScreen {
     });
   }
 
-  /** A freshly created drop also belongs to the signed-in user's own list. */
   @Monitor('vm.lastCreatedDrop')
   onDropCreated(): void {
     const drop: Drop | null = this.vm.lastCreatedDrop;
@@ -189,8 +171,6 @@ export struct MapScreen {
     this.syncMarkers();
   }
 
-  // MARK: - Navigation
-
   @Monitor('conversation')
   onConversationChange(): void {
     const open: boolean = this.conversation !== null;
@@ -206,8 +186,6 @@ export struct MapScreen {
       this.stack.pushPathByName(PROFILE_ROUTE, null);
     }
   }
-
-  // MARK: - Markers
 
   private specs(): PinSpec[] {
     const specs: PinSpec[] = [];
@@ -249,7 +227,6 @@ export struct MapScreen {
       wanted.set(spec.key, spec);
     }
 
-    // Drop what is no longer nearby.
     const existing: string[] = Array.from(this.markers.keys());
     for (const key of existing) {
       if (!wanted.has(key)) {
@@ -264,7 +241,6 @@ export struct MapScreen {
         continue;
       }
       const icon: image.PixelMap | undefined = await this.pinIcon(entry[1]);
-      // The list may have moved on while the icon rendered.
       if (generation !== this.syncGeneration || this.markers.has(key)) {
         continue;
       }
@@ -272,7 +248,6 @@ export struct MapScreen {
     }
   }
 
-  /** Round control floating over the map: recentre, zoom in, zoom out. */
   @Builder
   mapControl(symbol: Resource, place: Edges, action: () => void) {
     Stack() {
@@ -303,7 +278,6 @@ export struct MapScreen {
     const options: mapCommon.MarkerOptions = {
       position: { latitude: spec.latitude, longitude: spec.longitude },
       clickable: true,
-      // Anchor at the centre: these pins are badges, not needles.
       anchorU: 0.5,
       anchorV: 0.5
     };
@@ -319,7 +293,6 @@ export struct MapScreen {
     }
   }
 
-  /** Renders the pin once per image and keeps it; pins repeat as users move. */
   private async pinIcon(spec: PinSpec): Promise<image.PixelMap | undefined> {
     const cacheKey: string = `${spec.imageUrl ?? '-'}|${spec.badgeUrl ?? '-'}|${spec.badgeCorner}`;
     const cached: image.PixelMap | undefined = this.iconCache.get(cacheKey);
@@ -335,7 +308,6 @@ export struct MapScreen {
       this.iconCache.set(cacheKey, snapshot);
       return snapshot;
     } catch (err) {
-      // Map Kit draws its default marker when no icon is given.
       Logger.warn(`pin snapshot failed: ${err}`);
       return undefined;
     }
@@ -376,8 +348,6 @@ export struct MapScreen {
     .width(56)
     .height(56)
   }
-
-  // MARK: - Sheets
 
   @Builder
   consentSheet() {
@@ -421,9 +391,6 @@ export struct MapScreen {
       MapDropSheet({
         drop: this.vm.selectedDrop,
         isOwnDrop: this.vm.selectedDrop!.user.id === this.appState.currentUser?.id,
-        // friendUserIds is the authoritative "friends" set: a map drop may not
-        // carry friendStatus, but the user field still knows about a pending
-        // request, which the set does not track.
         friendStatus: this.vm.friendUserIds.has(this.vm.selectedDrop!.user.id)
           ? 'friends'
           : this.vm.selectedDrop!.user.friendStatus,
@@ -472,7 +439,6 @@ export struct MapScreen {
             this.conversation = conversation;
           },
           onOpenRoute: (route: ProfileRoute) => {
-            // Someone else's profile only offers block / unblock.
           }
         })
       }
@@ -489,8 +455,6 @@ export struct MapScreen {
   build() {
     Navigation(this.stack) {
       Stack({ alignContent: Alignment.BottomEnd }) {
-        // Sits behind the canvas: without it a map that does not render leaves
-        // the controls floating on nothing, which reads as a broken screen.
         Column()
           .width('100%')
           .height('100%')
@@ -528,8 +492,6 @@ export struct MapScreen {
             this.mapReady = true;
             controller.setMyLocationEnabled(true);
             controller.setMyLocationControlsEnabled(false);
-            // Map Kit pins its own zoom buttons to the right edge and exposes no
-            // position for them (unlike the scale and compass), so ours replace them.
             controller.setZoomControlsEnabled(false);
             controller.on('markerClick', (marker: map.Marker) => {
               this.onMarkerTap(marker);
@@ -552,7 +514,6 @@ export struct MapScreen {
           this.zoom(false);
         })
 
-        // Check in, then drop.
         Column({ space: 12 }) {
           Row({ space: 6 }) {
             if (this.vm.isCheckingIn) {
@@ -599,9 +560,6 @@ export struct MapScreen {
           .borderRadius(32)
           .shadow({ radius: 24, color: BSColor.overlay, offsetY: 8 })
           .onClick(() => {
-            // No reset here any more: a drop left half-composed is restored on
-            // launch, and wiping it on open would throw that away. The flow is
-            // cleared once the drop actually goes out.
             this.vm.showDropSongSheet = true;
           })
         }

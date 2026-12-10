@@ -23,29 +23,18 @@ const TAB_PROFILE: number = 4;
 
 const BAR_HEIGHT: number = 64;
 
-/**
- * The signed-in shell: five tabs behind a floating capsule bar.
- *
- * Tabs are created on first selection and kept alive after that, so switching
- * back preserves what the screen was doing. Without that, opening the app
- * would boot five ViewModels and fire five rounds of requests while only the
- * map is visible.
- */
 @ComponentV2
 export struct MainTabShell {
   @Require @Param appState: AppState;
 
   @Local selected: number = MainTabShell.restoredTab();
   @Local loaded: Set<number> = new Set<number>([TAB_MAP, this.selected]);
-  /** The bar steps aside for a chat, which has its own header. */
   @Local messagesInChat: boolean = false;
   @Local peopleInChat: boolean = false;
   @Local profileInChat: boolean = false;
   @Local mapInChat: boolean = false;
-  /** Set when a notification named one conversation; Messages consumes it. */
   @Local openConversationId: string | null = null;
 
-  /** A drop opened from a link gets its own ViewModel, as on iOS. */
   @Local deepLinkVm: FeedViewModel = Di.get().newFeedViewModel();
   @Local showDeepLinkDrop: boolean = false;
 
@@ -53,16 +42,10 @@ export struct MainTabShell {
     this.loadBadges();
     Di.get().sockets.connectToInbox();
     this.startNotifications();
-    // A tap or a link that landed before this screen existed is already waiting.
     this.consumePendingDrop();
     this.consumePendingRoute();
   }
 
-  /**
-   * Permission, then the device token bound to this account. The token can
-   * change between launches, so it is re-sent every time — sign-out unbinds
-   * it with the bearer it was registered under.
-   */
   private async startNotifications(): Promise<void> {
     const notifications = Di.get().notifications;
     notifications.clearBadge();
@@ -92,7 +75,6 @@ export struct MainTabShell {
     this.consumePendingRoute();
   }
 
-  /** The port of iOS's handleRoute: pick the tab, then the thing inside it. */
   private consumePendingRoute(): void {
     const route: NotificationRoute | null = this.appState.pendingRoute;
     if (route === null) {
@@ -137,11 +119,9 @@ export struct MainTabShell {
     try {
       this.appState.friendRequestCount = (await Di.get().friends.requests()).length;
     } catch (err) {
-      // The badge is not worth an error banner.
     }
   }
 
-  /** Where the user was last. A tab is cheap to lose, so no forced flush. */
   private static restoredTab(): number {
     const tab: number = Di.get().prefs.getNumber(StoreKeys.SELECTED_TAB, TAB_MAP);
     return tab >= TAB_MAP && tab <= TAB_PROFILE ? tab : TAB_MAP;
@@ -151,8 +131,6 @@ export struct MainTabShell {
     this.loaded.add(tab);
     Di.get().prefs.put(StoreKeys.SELECTED_TAB, tab);
     if (tab === this.selected) {
-      // ponytail: same-tab tap pops that tab to its root once Messages,
-      // People and Profile have navigation stacks of their own.
       return;
     }
     this.selected = tab;
@@ -170,9 +148,6 @@ export struct MainTabShell {
   }
 
   build() {
-    // A Column, not a Stack: on iOS the bar was a bottom safeAreaInset, which
-    // reserves its height so content lays out above it. Overlaying it left the
-    // map's check-in pill and the last row of every list behind the bar.
     Column() {
       Tabs({ index: this.selected }) {
         TabContent() {
@@ -278,7 +253,6 @@ export struct MainTabShell {
   tabItem(tab: number, icon: Resource, filled: Resource, label: ResourceStr,
           badge: number, isProfile: boolean) {
     Column({ space: 3 }) {
-      // The accent dot is what marks the active tab.
       Circle()
         .width(4)
         .height(4)
@@ -286,8 +260,6 @@ export struct MainTabShell {
 
       Stack({ alignContent: Alignment.TopEnd }) {
         if (isProfile) {
-          // The profile tab wears the user's own avatar; currentUser updates
-          // right after every photo change, so this follows along.
           AsyncImage({ url: this.appState.currentUser?.profileImageURL, side: 24, corner: 12 })
             .borderWidth(this.selected === tab ? 1.5 : 1)
             .borderColor(this.selected === tab ? BSColor.accent : BSColor.hairline)

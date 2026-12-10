@@ -26,7 +26,6 @@ export class FriendRepository {
     await this.api.send(Endpoints.sendFriendRequest(userId), http.RequestMethod.POST);
   }
 
-  /** Takes the request id, not the sender id. */
   async acceptRequest(requestId: string): Promise<void> {
     await this.api.send(Endpoints.acceptFriendRequest(requestId), http.RequestMethod.POST);
   }

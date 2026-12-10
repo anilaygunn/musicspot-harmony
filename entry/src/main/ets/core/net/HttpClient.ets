@@ -8,41 +8,23 @@ import { AppEvent, EventBus } from '../events/EventBus';
 import { Logger } from '../util/Logger';
 import { Strings } from '../util/Strings';
 
-/** One field of a multipart/form-data body. */
 export interface FormPart {
   name: string;
-  /** Text field value. */
   value?: string;
-  /** In-memory binary (JPEG bytes from the photo editor). */
   data?: ArrayBuffer;
-  /** On-disk binary, used when the picker already handed us a file. */
   filePath?: string;
   fileName?: string;
   contentType?: string;
 }
 
 export interface IHttpClient {
-  /** JSON request → raw response body. Throws ApiError on any non-2xx. */
   send(path: string, method: http.RequestMethod, jsonBody?: Object): Promise<string>;
 
-  /** multipart/form-data request → raw response body. */
   upload(path: string, method: http.RequestMethod, parts: FormPart[]): Promise<string>;
 
-  /**
-   * Fire-and-forget call with an explicit bearer, for the one case where the
-   * local session is already wiped (push-token unbind on sign-out).
-   */
   sendWithBearer(path: string, method: http.RequestMethod, bearer: string, jsonBody?: Object): Promise<void>;
 }
 
-/**
- * Port of APIClient.swift's transport half.
- *
- * Network Kit's http module is used per request and destroyed afterwards
- * (recommended by the Huawei docs); responses are never served from cache, the
- * iOS build had the same rule after a cached GET /me kept resurrecting stale
- * profile data.
- */
 export class HttpClient implements IHttpClient {
   private secure: ISecureStore;
 
@@ -103,14 +85,11 @@ export class HttpClient implements IHttpClient {
       }
       await request.request(ApiConfig.BASE_URL + path, options);
     } catch (err) {
-      // Best effort by design: a backend without this route must not block sign-out.
       Logger.warn(`sendWithBearer ignored failure: ${err}`);
     } finally {
       request.destroy();
     }
   }
-
-  // MARK: - Internals
 
   private authorize(header: Record<string, string>): void {
     const token: string | null = this.secure.readString(SecureKeys.AUTH_TOKEN);
@@ -159,10 +138,6 @@ export class HttpClient implements IHttpClient {
     }
   }
 
-  /**
-   * Centralised status checker — 401 session expiry, 403 ACCOUNT_DISABLED,
-   * 422 OBJECTIONABLE_CONTENT and everything else, exactly as on iOS.
-   */
   private checkStatus(status: number, body: string): void {
     if (status >= 200 && status <= 299) {
       return;
@@ -177,7 +152,6 @@ export class HttpClient implements IHttpClient {
     try {
       parsed = JSON.parse(body) as ErrorBody;
     } catch (err) {
-      // Gateway-level rejections answer with HTML; classify() handles those by status.
       parsed = null;
     }
 

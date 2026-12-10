@@ -6,7 +6,6 @@ import { Logger } from '../core/util/Logger';
 import { Strings } from '../core/util/Strings';
 import { ReportedDto } from '../model/Dto';
 
-/** Wire values — do not rename, the backend matches on them. */
 export enum ReportTargetType {
   Drop = 'drop',
   Comment = 'comment',
@@ -20,7 +19,6 @@ export enum ReportReason {
   Other = 'other'
 }
 
-/** Order shown in the report sheet, same as iOS CaseIterable. */
 export class ReportReasons {
   static readonly ALL: ReportReason[] = [
     ReportReason.Spam,
@@ -57,11 +55,6 @@ export class ReportRepository {
     this.api = api;
   }
 
-  /**
-   * Resolves true unless the request itself failed: a 2xx with an unreadable
-   * body still counts as reported, so the user is never told it failed when
-   * the server took it (same as iOS).
-   */
   async report(targetType: ReportTargetType, targetId: string,
                reason: ReportReason, note?: string): Promise<boolean> {
     const body: ReportBody = {

@@ -33,7 +33,6 @@ export struct EmailStep {
         .padding({ left: 40, right: 40 })
         .margin({ bottom: 40 })
 
-      // The focus ring is the only accent on this screen.
       TextInput({ text: this.vm.email, placeholder: $r('app.string.auth_email_placeholder') })
         .type(InputType.Email)
         .fontSize(BSText.body.size)
@@ -80,8 +79,6 @@ export struct EmailStep {
 
       Blank()
 
-      // ponytail: the two links become sheets in the legal slice — the
-      // documents themselves are not ported yet.
       Column({ space: 4 }) {
         Text($r('app.string.auth_legal_prefix'))
           .fontSize(BSText.caption.size)

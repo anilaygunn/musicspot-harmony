@@ -7,18 +7,11 @@ import { image } from '@kit.ImageKit';
 import { Logger } from '../util/Logger';
 
 export interface IPhotoPicker {
-  /** Opens the system gallery picker. null when the user backs out. */
   pickImage(): Promise<image.PixelMap | null>;
 
-  /** Opens the system camera. null when the user backs out. */
   takePhoto(): Promise<image.PixelMap | null>;
 }
 
-/**
- * PhotosPicker's counterpart. The system picker runs out of process and hands
- * back a URI the app may read, so no gallery permission is needed — the user
- * granting a specific photo IS the permission.
- */
 export class PhotoPicker implements IPhotoPicker {
   async pickImage(): Promise<image.PixelMap | null> {
     try {
@@ -32,16 +25,11 @@ export class PhotoPicker implements IPhotoPicker {
       }
       return await PhotoPicker.decode(result.photoUris[0]);
     } catch (err) {
-      // Cancelling the picker throws too; nothing here is worth an error banner.
       Logger.warn(`photo pick ended without an image: ${err}`);
       return null;
     }
   }
 
-  /**
-   * The system camera, also out of process: it hands back a URI the app may
-   * read, so no camera permission of our own is involved.
-   */
   async takePhoto(): Promise<image.PixelMap | null> {
     try {
       const profile: cameraPicker.PickerProfile = {
@@ -59,7 +47,6 @@ export class PhotoPicker implements IPhotoPicker {
     }
   }
 
-  /** The URI is only readable while the fd is open, hence decode-then-close. */
   private static async decode(uri: string): Promise<image.PixelMap | null> {
     let file: fileIo.File | null = null;
     try {
@@ -70,7 +57,6 @@ export class PhotoPicker implements IPhotoPicker {
       Logger.warn(`could not decode the picked photo: ${err}`);
       return null;
     } finally {
-      // A throwing close would otherwise mask the decoded result.
       try {
         if (file !== null) {
           fileIo.closeSync(file);

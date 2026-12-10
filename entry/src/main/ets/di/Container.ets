@@ -25,12 +25,6 @@ import { OnboardingViewModel } from '../viewmodel/OnboardingViewModel';
 import { PeopleViewModel } from '../viewmodel/PeopleViewModel';
 import { ProfileViewModel } from '../viewmodel/ProfileViewModel';
 
-/**
- * Replaceable pieces. Only the four platform-backed services are swappable —
- * they are the ones that touch Asset Store Kit, preferences and the network.
- * The repositories are pure mapping on top of IHttpClient, so a test fakes the
- * client and still exercises the real DTO mapping.
- */
 export interface ContainerParts {
   secure?: ISecureStore;
   prefs?: IKeyValueStore;
@@ -43,11 +37,6 @@ export interface ContainerParts {
   notifications?: INotificationService;
 }
 
-/**
- * The object graph, built once. Nothing in the app reaches for a singleton of
- * its own: ViewModels take what they need through their constructors, and this
- * is the only place that decides which implementation they get.
- */
 export class Container {
   readonly secure: ISecureStore;
   readonly prefs: IKeyValueStore;
@@ -68,10 +57,8 @@ export class Container {
   readonly location: LocationRepository;
   readonly reports: ReportRepository;
 
-  /** The one piece of state shared by every screen. */
   readonly appState: AppState;
 
-  /** Needs AppEnv.context to be set already (preferences open against it). */
   constructor(parts: ContainerParts = {}) {
     this.secure = parts.secure ?? new SecureStore();
     this.prefs = parts.prefs ?? new KeyValueStore();
@@ -83,9 +70,6 @@ export class Container {
     this.photos = parts.photos ?? new PhotoPicker();
     this.notifications = parts.notifications ?? new NotificationService(this.prefs);
 
-    // iOS wired this inside CLLocationManager's delegate; keeping it here lets
-    // the location service stay unaware of the socket layer. The socket drops
-    // the update unless the user is checked in.
     this.locationService.onChange = (point: GeoPoint) => {
       this.sockets.sendLocationUpdate(point.latitude, point.longitude);
     };
@@ -101,12 +85,6 @@ export class Container {
 
     this.appState = new AppState(this.secure, this.prefs, this.users);
   }
-
-  // MARK: - ViewModel factories
-  //
-  // A page cannot take constructor arguments, so it asks here instead of
-  // reaching for the pieces itself. These are the only places that know what
-  // each ViewModel depends on — change a dependency and only this file moves.
 
   newAuthViewModel(): AuthViewModel {
     return new AuthViewModel(this.auth);
@@ -143,11 +121,6 @@ export class Container {
   }
 }
 
-/**
- * Entry point for the UI layer only. An ArkUI page cannot take constructor
- * arguments, so a page reads the container here and hands dependencies to its
- * ViewModel; no other layer calls Di.get().
- */
 export class Di {
   private static container: Container | null = null;
 

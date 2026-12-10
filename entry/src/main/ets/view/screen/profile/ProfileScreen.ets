@@ -19,7 +19,6 @@ import { MusicTasteEditor } from './MusicTasteEditor';
 const COLUMNS: number = 3;
 const AVATAR_SIZE: number = 80;
 
-/** Settings rows the overflow menu offers; the host decides what to show. */
 export enum ProfileRoute {
   BlockedUsers = 'blocked',
   Privacy = 'privacy',
@@ -27,16 +26,8 @@ export enum ProfileRoute {
   Contact = 'contact'
 }
 
-/**
- * A profile, own or someone else's.
- *
- * The screen owns no navigation of its own: the profile tab wraps it in a
- * Navigation, and when it is pushed from People it is already inside that
- * stack. Anything that needs a push leaves through an event.
- */
 @ComponentV2
 export struct ProfileScreen {
-  /** null means the signed-in user's own profile. */
   @Param userId: string | null = null;
   @Require @Param appState: AppState;
   @Event onOpenChat: (conversation: Conversation) => void = () => {
@@ -50,11 +41,6 @@ export struct ProfileScreen {
   @Local editingTaste: boolean = false;
   @Local showDropDetail: boolean = false;
 
-  /**
-   * True for the own-profile tab, when the caller passed our own id, or when
-   * the loaded profile turns out to be us — that last case covers tapping your
-   * own drop on the map before currentUser was known.
-   */
   private isOwnProfile(): boolean {
     const currentId: string | undefined = this.appState.currentUser?.id;
     if (currentId === undefined) {
@@ -98,11 +84,6 @@ export struct ProfileScreen {
     }
   }
 
-  /**
-   * Closing the edit sheet broadcasts what was just saved instead of
-   * re-fetching /me: a fetch racing the PATCH can answer with stale data and
-   * visibly revert the edit. The map and the feed listen for this.
-   */
   private onEditClosed(): void {
     this.showEdit = false;
     const updated: User | null = this.vm.user;
@@ -115,12 +96,9 @@ export struct ProfileScreen {
   private async saveMusicTaste(): Promise<void> {
     await this.vm.saveMusicTaste();
     if (this.vm.errorMessage !== null) {
-      // The editor stays open so the user can retry.
       return;
     }
     this.editingTaste = false;
-    // preserveMusicTastes: saveMusicTaste already applied the right local
-    // state; the server's merged response must not overwrite it.
     await this.vm.loadOwnProfile(true);
     this.appState.myDrops = this.vm.drops;
     if (this.vm.user !== null) {
@@ -133,7 +111,6 @@ export struct ProfileScreen {
     try {
       await Di.get().users.deleteAccount();
     } catch (err) {
-      // Sign out regardless: the user asked to be gone.
     }
     this.appState.signOut();
   }
@@ -142,7 +119,6 @@ export struct ProfileScreen {
     try {
       this.onOpenChat(await this.vm.startConversation(user.id));
     } catch (err) {
-      // Nothing to show; iOS swallowed this too.
     }
   }
 
@@ -150,7 +126,6 @@ export struct ProfileScreen {
     try {
       await this.vm.startConversation(user.id);
     } catch (err) {
-      // Best effort.
     }
     this.getUIContext().showAlertDialog({
       title: $r('app.string.msg_request_sent_title'),
@@ -295,7 +270,6 @@ export struct ProfileScreen {
 
   build() {
     Column() {
-      // Title bar
       Row() {
         Text(this.isOwnProfile()
           ? Strings.get($r('app.string.profile_title'))
@@ -350,14 +324,10 @@ export struct ProfileScreen {
     })
   }
 
-  // MARK: - Header
-
   @Builder
   header() {
     Column({ space: 16 }) {
       Row({ space: 20 }) {
-        // The local preview shows immediately after a photo save, so the UI
-        // does not lag while the new server URL is fetched.
         Stack() {
           if (this.vm.editImagePreview !== null && this.vm.profileSaved) {
             Image(this.vm.editImagePreview)
@@ -562,8 +532,6 @@ export struct ProfileScreen {
     }
   }
 
-  // MARK: - Music taste
-
   @Builder
   musicTaste(user: User) {
     if (this.editingTaste) {
@@ -645,8 +613,6 @@ export struct ProfileScreen {
     .padding({ top: 12, bottom: 12 })
   }
 
-  // MARK: - Drops
-
   @Builder
   dropsGrid() {
     if (this.vm.isLoading && this.dropRows().length === 0) {
@@ -668,15 +634,12 @@ export struct ProfileScreen {
       .width('100%')
       .padding(40)
     } else {
-      // Rows of three, built by hand: a scrolling Grid nested inside the page
-      // Scroll would fight it for the gesture.
       Column({ space: 2 }) {
         ForEach(this.dropRows(), (row: Drop[], rowIndex: number) => {
           Row({ space: 2 }) {
             ForEach(row, (drop: Drop) => {
               this.dropCell(drop)
             }, (drop: Drop) => drop.id)
-            // Keeps the last row's cells the same size as a full row's.
             ForEach(ProfileScreen.padding(row.length), (slot: number) => {
               Blank()
                 .layoutWeight(1)

@@ -3,13 +3,6 @@ import { image } from '@kit.ImageKit';
 import { AppEnv } from '../util/AppEnv';
 import { Logger } from '../util/Logger';
 
-/**
- * A single picked photo, parked in the cache directory so it survives a crash
- * along with the rest of the draft it belongs to.
- *
- * preferences is the wrong place for image bytes, and the onboarding avatar and
- * the drop photo need exactly the same three operations, so they share this.
- */
 export class ImageDraft {
   private path: string;
 
@@ -31,7 +24,6 @@ export class ImageDraft {
     }
   }
 
-  /** The bytes as stored, for re-uploading without re-encoding. */
   readBytes(): ArrayBuffer | null {
     try {
       if (!fileIo.accessSync(this.path)) {
@@ -55,7 +47,6 @@ export class ImageDraft {
     }
   }
 
-  /** The same bytes decoded, for showing the preview again. */
   async readPreview(bytes: ArrayBuffer): Promise<image.PixelMap | null> {
     try {
       return await image.createImageSource(bytes).createPixelMap();

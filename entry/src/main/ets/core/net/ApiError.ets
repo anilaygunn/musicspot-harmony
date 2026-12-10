@@ -8,7 +8,6 @@ export enum ApiErrorKind {
   Decoding,
   Timeout,
   Unknown,
-  /** Backend ContentFilterService 422 OBJECTIONABLE_CONTENT. */
   ObjectionableContent,
   PhotoTooLarge,
   UsernameTaken,
@@ -19,21 +18,14 @@ export enum ApiErrorKind {
   ValidationFailed
 }
 
-/** Network Kit transport error codes worth translating for the user. */
 const NET_ERR_NO_HOST: number = 2300006;
 const NET_ERR_CONNECT: number = 2300007;
 const NET_ERR_TIMEOUT: number = 2300028;
 const NET_ERR_RESOLVE: number = 2300003;
 
-/**
- * Port of APIError.swift — including classify(), which keeps raw backend text
- * ("validation failed") out of the UI and maps every rejection onto a
- * purpose-written message.
- */
 export class ApiError extends Error {
   kind: ApiErrorKind;
   statusCode?: number;
-  /** Server message, only kept when it actually explains something. */
   serverMessage?: string;
 
   constructor(kind: ApiErrorKind, serverMessage?: string, statusCode?: number) {
@@ -86,11 +78,6 @@ export class ApiError extends Error {
     return this.kind === ApiErrorKind.UsernameTaken;
   }
 
-  /**
-   * Maps a non-2xx response onto a specific case. Field names from the server's
-   * validation payload win; message/code matching is the fallback so gateway
-   * level rejections (413 with an HTML body) still classify.
-   */
   static classify(status: number, code: string | undefined, message: string | undefined,
                   fields: string[]): ApiError {
     const lowerCode: string = (code ?? '').toLowerCase();
@@ -103,7 +90,6 @@ export class ApiError extends Error {
     const photoTerms: string[] = ['avatar', 'image', 'photo', 'file'];
 
     if (status === 413) {
-      // Request entity too large — the classic oversized-upload rejection.
       return new ApiError(ApiErrorKind.PhotoTooLarge, undefined, status);
     }
 
@@ -121,7 +107,6 @@ export class ApiError extends Error {
         return new ApiError(ApiErrorKind.ValidationFailed,
           Strings.get($r('app.string.error_invalid_email')), status);
       }
-      // Never surface raw "validation failed" boilerplate.
       const generic: boolean = lowerMsg.length === 0
         || lowerMsg.includes('validation')
         || lowerMsg.includes('unprocessable')
@@ -141,7 +126,6 @@ export class ApiError extends Error {
     return new ApiError(ApiErrorKind.Http, message, status);
   }
 
-  /** Wraps a transport/BusinessError into the app's error type. */
   static fromTransport(code: number, message: string): ApiError {
     if (code === NET_ERR_TIMEOUT) {
       return new ApiError(ApiErrorKind.Timeout);
@@ -152,7 +136,6 @@ export class ApiError extends Error {
     return new ApiError(ApiErrorKind.Network, message);
   }
 
-  /** Any thrown value → a displayable ApiError. */
   static from(error: Object): ApiError {
     if (error instanceof ApiError) {
       return error;
@@ -163,7 +146,6 @@ export class ApiError extends Error {
     return new ApiError(ApiErrorKind.Unknown);
   }
 
-  /** Message to show for any thrown value — the `catch` one-liner from iOS. */
   static describe(error: Object): string {
     return ApiError.from(error).description;
   }

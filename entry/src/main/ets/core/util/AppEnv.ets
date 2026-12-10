@@ -1,10 +1,5 @@
 import { common } from '@kit.AbilityKit';
 
-/**
- * Holds the ability context so non-UI layers (storage, pickers, resources) can
- * reach it without threading a context parameter through every call.
- * Set once from EntryAbility.onCreate.
- */
 export class AppEnv {
   private static ctx: common.UIAbilityContext | null = null;
 

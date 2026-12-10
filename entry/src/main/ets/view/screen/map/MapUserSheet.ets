@@ -8,7 +8,6 @@ import { MapUser } from '../../../model/Drop';
 import { AsyncImage } from '../../component/AsyncImage';
 import { BSColor, BSRadius, BSText } from '../../theme/Theme';
 
-/** Tapping someone's pin: who they are, what they are playing, and the actions. */
 @ComponentV2
 export struct MapUserSheet {
   @Require @Param mapUser: MapUser;
@@ -43,7 +42,6 @@ export struct MapUserSheet {
       this.onOpenChat(conversation);
       return;
     }
-    // Not friends yet: the message lands in their requests, so say so.
     this.getUIContext().showAlertDialog({
       title: $r('app.string.msg_request_sent_title'),
       message: Strings.format($r('app.string.msg_request_info'), this.mapUser.user.displayName),

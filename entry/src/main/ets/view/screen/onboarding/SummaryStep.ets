@@ -23,7 +23,6 @@ export struct SummaryStep {
             .fontColor(BSColor.textPrimary)
             .margin({ top: 48, bottom: 32 })
 
-          // Avatar with the accent ring — ready to drop in.
           Stack() {
             if (this.vm.avatarPreview !== null) {
               Image(this.vm.avatarPreview)

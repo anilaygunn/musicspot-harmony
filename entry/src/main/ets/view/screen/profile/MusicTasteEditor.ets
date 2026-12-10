@@ -6,10 +6,6 @@ import { BSColor, BSRadius, BSText } from '../../theme/Theme';
 const MAX_FAVORITES: number = 3;
 const MAX_RESULTS: number = 4;
 
-/**
- * Taste editing, inline on the profile rather than in a sheet — the same place
- * the chips are read, so the edit never loses its context.
- */
 @ComponentV2
 export struct MusicTasteEditor {
   @Require @Param vm: ProfileViewModel;
@@ -18,7 +14,6 @@ export struct MusicTasteEditor {
   @Event onSave: () => void = () => {
   };
 
-  /** Mirrors: the ViewModel clears both queries when an item is picked. */
   @Local artistQuery: string = '';
   @Local trackQuery: string = '';
 
@@ -38,8 +33,6 @@ export struct MusicTasteEditor {
 
   build() {
     Column() {
-      // Header — the spinner sits on the hidden Save label so Cancel cannot
-      // shift sideways while the save runs.
       Row() {
         Text($r('app.string.profile_music_taste'))
           .fontSize(15)
@@ -125,8 +118,6 @@ export struct MusicTasteEditor {
         .align(Alignment.Start)
       }
 
-      // At the cap the search is hidden rather than showing results that would
-      // do nothing on tap.
       if (this.vm.editArtists.length < MAX_FAVORITES) {
         this.searchBox($r('app.string.profile_search_artists'), this.artistQuery,
           (value: string) => {

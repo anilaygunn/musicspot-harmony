@@ -6,10 +6,6 @@ import { AppState } from '../../../viewmodel/AppState';
 import { PersonIdentity } from '../../component/PersonIdentity';
 import { BSColor, BSRadius, BSText } from '../../theme/Theme';
 
-/**
- * The block list lives on AppState: unblocking here only fires the event, and
- * AppState's own observer removes the row and rewrites the cache.
- */
 @ComponentV2
 export struct BlockedUsersScreen {
   @Require @Param appState: AppState;

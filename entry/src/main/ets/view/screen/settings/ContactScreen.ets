@@ -3,7 +3,6 @@ import { AppEnv } from '../../../core/util/AppEnv';
 import { Logger } from '../../../core/util/Logger';
 import { BSColor, BSText } from '../../theme/Theme';
 
-/** Four inboxes, so a message reaches the right person. */
 @ComponentV2
 export struct ContactScreen {
   @Event onBack: () => void = () => {

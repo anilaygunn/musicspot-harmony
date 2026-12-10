@@ -12,7 +12,6 @@ export enum NotificationRouteKind {
   Drop
 }
 
-/** ArkTS enums carry no payload, so the ids ride alongside the kind. */
 export class NotificationRoute {
   kind: NotificationRouteKind;
   conversationId?: string;
@@ -26,27 +25,15 @@ export class NotificationRoute {
 }
 
 export interface INotificationService {
-  /**
-   * Set by the chat screen while a conversation is open, so a push for the
-   * thread being read can be suppressed. On iOS the app could decide that as
-   * the notification arrived; on HarmonyOS only a PushExtensionAbility sees a
-   * data message, so this is the state that extension will consult.
-   */
   activeConversationId: string | null;
 
   requestPermission(): Promise<void>;
 
-  /** Fetches the push token and binds it to the account. */
   registerToken(): Promise<string | null>;
 
   clearBadge(): void;
 }
 
-/**
- * Push Kit's side of notifications: permission, the device token and the
- * badge. Turning a tapped notification into a route is `routeFrom`, because
- * HarmonyOS delivers the tap as a Want to the ability rather than a callback.
- */
 export class NotificationService implements INotificationService {
   activeConversationId: string | null = null;
 
@@ -63,15 +50,10 @@ export class NotificationService implements INotificationService {
       }
       await notificationManager.requestEnableNotification(AppEnv.context);
     } catch (err) {
-      // Declined, or already answered: neither is worth surfacing.
       Logger.info(`notifications not enabled: ${err}`);
     }
   }
 
-  /**
-   * The token can change between launches, so it is fetched every time and
-   * remembered — sign-out needs it to unbind this device from the account.
-   */
   async registerToken(): Promise<string | null> {
     try {
       const token: string = await pushService.getToken();
@@ -92,10 +74,6 @@ export class NotificationService implements INotificationService {
     });
   }
 
-  /**
-   * Same payload keys the iOS build read. A notification tap launches or
-   * resumes the ability, so the payload arrives in want.parameters.
-   */
   static routeFrom(want: Want): NotificationRoute | null {
     const params: Record<string, Object> | undefined = want.parameters;
     if (params === undefined) {
@@ -115,7 +93,6 @@ export class NotificationService implements INotificationService {
     }
     if (type === 'new_drop' || type === 'drop_liked' || type === 'drop_commented') {
       const dropId: string = NotificationService.text(params, 'drop_id');
-      // Straight to the drop when the payload names one.
       return dropId.length > 0
         ? new NotificationRoute(NotificationRouteKind.Drop, undefined, dropId)
         : new NotificationRoute(NotificationRouteKind.Feed);

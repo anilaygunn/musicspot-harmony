@@ -6,7 +6,6 @@ export interface SongInit {
   artistName: string;
   albumName?: string;
   albumArtURL?: string;
-  /** api: preview_url — reused as the "listen" link, as on iOS. */
   spotifyDeepLink?: string;
   type?: string;
 }
@@ -46,7 +45,6 @@ export class Song {
     return list.map((dto: SongDto) => Song.fromDto(dto));
   }
 
-  /** Shape used for the music_tastes form field and for local drafts. */
   toDto(): SongDto {
     return {
       spotify_id: this.id,

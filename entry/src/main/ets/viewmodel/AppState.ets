@@ -15,17 +15,12 @@ export enum AppRoute {
   Main
 }
 
-/**
- * Session and app-wide state — the port of AppState.swift. Owned by the root
- * page and handed to every screen that needs the signed-in user.
- */
 @ObservedV2
 export class AppState {
   @Trace currentRoute: AppRoute = AppRoute.Splash;
   @Trace currentUser: User | null = null;
   @Trace myDrops: Drop[] = [];
   @Trace pendingDropId: string | null = null;
-  /** A tapped notification, waiting for the main shell to act on it. */
   @Trace pendingRoute: NotificationRoute | null = null;
   @Trace blockedUserIds: Set<string> = new Set<string>();
   @Trace blockedUsers: User[] = [];
@@ -40,9 +35,6 @@ export class AppState {
     this.prefs = prefs;
     this.users = users;
 
-    // A stored secret can outlive the install it belongs to; without this a
-    // delete-and-reinstall could silently resume the previous account. The
-    // preference is wiped with the app, so a missing flag means fresh install.
     if (!this.prefs.getBool(StoreKeys.HAS_LAUNCHED_BEFORE, false)) {
       this.prefs.put(StoreKeys.HAS_LAUNCHED_BEFORE, true);
       this.secure.remove(SecureKeys.AUTH_TOKEN);
@@ -77,9 +69,6 @@ export class AppState {
     });
   }
 
-  // MARK: - Routing
-
-  /** bopspot://drop/{id} and https://bopspot.app/drop/{id}. */
   handleDeepLink(uri: string): void {
     const id: string | null = AppState.dropIdFrom(uri);
     if (id !== null) {
@@ -98,7 +87,6 @@ export class AppState {
     if (rest === null) {
       return null;
     }
-    // Trailing path or query is not part of the id.
     const id: string = rest.split('/')[0].split('?')[0];
     return id.length > 0 ? id : null;
   }
@@ -110,8 +98,6 @@ export class AppState {
     this.myDrops.unshift(drop);
   }
 
-  // MARK: - Session
-
   async checkAuthState(): Promise<void> {
     const token: string | null = this.secure.readString(SecureKeys.AUTH_TOKEN);
     if (token === null || token.length === 0) {
@@ -122,7 +108,6 @@ export class AppState {
       const user: User = await this.users.myUser();
       this.currentUser = user;
       this.loadBlockedUsers(user.id);
-      // An empty username means onboarding never finished.
       this.currentRoute = user.username.length === 0 ? AppRoute.Onboarding : AppRoute.Main;
     } catch (err) {
       this.secure.remove(SecureKeys.AUTH_TOKEN);
@@ -136,9 +121,6 @@ export class AppState {
   }
 
   signOut(): void {
-    // Unbind this device's push token from the account being signed out, or its
-    // notifications keep arriving after another account signs in on the phone.
-    // The bearer is captured before the token store is wiped.
     const bearer: string | null = this.secure.readString(SecureKeys.AUTH_TOKEN);
     const deviceToken: string = this.prefs.getString(StoreKeys.LAST_DEVICE_TOKEN, '');
     if (bearer !== null && bearer.length > 0 && deviceToken.length > 0) {
@@ -152,8 +134,6 @@ export class AppState {
     this.blockedUserIds = new Set<string>();
     this.currentRoute = AppRoute.Auth;
   }
-
-  // MARK: - Blocked users (cache first, server is the truth)
 
   private loadBlockedUsers(userId: string): void {
     const raw: string = this.prefs.getString(StoreKeys.blockedUsers(userId), '');
@@ -172,7 +152,6 @@ export class AppState {
       this.applyBlocked(await this.users.blockedUsers());
       this.saveBlockedUsers();
     } catch (err) {
-      // Keep the cached list; blocking is not worth an error banner.
     }
   }
 

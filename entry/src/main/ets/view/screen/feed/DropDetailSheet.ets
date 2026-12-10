@@ -7,7 +7,6 @@ import { AsyncImage } from '../../component/AsyncImage';
 import { CommentRow } from '../../component/CommentRow';
 import { BSColor, BSRadius, BSText } from '../../theme/Theme';
 
-/** The drop sheet: the song, who dropped it, and the comment thread. */
 @ComponentV2
 export struct DropDetailSheet {
   @Require @Param vm: FeedViewModel;
@@ -21,10 +20,6 @@ export struct DropDetailSheet {
     this.vm.loadDetailComments();
   }
 
-  /**
-   * The ViewModel hands the text back when the content filter rejects it, so
-   * the user can edit instead of retyping.
-   */
   @Monitor('vm.commentDraftToRestore')
   onDraftRestored(): void {
     const draft: string | null = this.vm.commentDraftToRestore;
@@ -46,7 +41,6 @@ export struct DropDetailSheet {
 
   build() {
     Column() {
-      // Header
       Row() {
         Text($r('app.string.feed_drop_title'))
           .fontSize(BSText.headline.size)
@@ -129,7 +123,6 @@ export struct DropDetailSheet {
         .scrollBar(BarState.Off)
       }
 
-      // Comment bar
       Row({ space: 12 }) {
         TextInput({ text: $$this.commentText, placeholder: $r('app.string.feed_add_comment') })
           .fontSize(BSText.body.size)

@@ -19,7 +19,6 @@ export struct OtpStep {
     return index < code.length ? code.charAt(index) : '';
   }
 
-  /** A numeric keyboard can still deliver separators on some layouts. */
   private static digitsOnly(value: string): string {
     let digits: string = '';
     for (const char of value) {
@@ -66,8 +65,6 @@ export struct OtpStep {
       }
       .padding({ left: 24, right: 24 })
 
-      // The boxes are decoration; a transparent TextInput lies on top of them
-      // so a tap anywhere raises the keyboard and the text lands in one place.
       Stack() {
         Row({ space: 12 }) {
           ForEach([0, 1, 2, 3, 4, 5], (index: number) => {

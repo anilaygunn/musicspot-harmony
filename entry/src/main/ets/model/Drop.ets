@@ -22,10 +22,6 @@ export interface DropInit {
   expiresAt?: number;
 }
 
-/**
- * Like/comment counters are mutated optimistically by the feed, so they are
- * @Trace'd; the rest is set once at decode time.
- */
 @ObservedV2
 export class Drop {
   id: string;
@@ -44,7 +40,6 @@ export class Drop {
   @Trace isLiked: boolean;
   createdAt: number;
   expiresAt?: number;
-  /** Built once at decode time (iOS stored it for the same reason). */
   song: Song;
 
   constructor(init: DropInit) {
@@ -98,7 +93,6 @@ export class Drop {
     return list.map((dto: DropDto) => Drop.fromDto(dto));
   }
 
-  /** Profile responses embed drops without a `user`; inject the profile owner. */
   static fromEmbedded(dto: EmbeddedDropDto, user: User): Drop {
     return new Drop({
       id: dto.id,
@@ -120,7 +114,6 @@ export class Drop {
     });
   }
 
-  /** Replaces the embedded user (avatar/display-name refresh) keeping counters. */
   withUser(updated: User): Drop {
     return new Drop({
       id: this.id,
@@ -146,7 +139,6 @@ export class Drop {
 export class Comment {
   id: string;
   user: User;
-  /** api: body */
   text: string;
   createdAt: number;
 
@@ -166,7 +158,6 @@ export class Comment {
     return list.map((dto: CommentDto) => Comment.fromDto(dto));
   }
 
-  /** Optimistic comments carry a temp id, shown dimmed until the POST returns. */
   get isPending(): boolean {
     return this.id.startsWith('temp_');
   }
@@ -177,7 +168,6 @@ export interface FeedPage {
   hasMore: boolean;
 }
 
-/** Decoded from the map socket's users_update frame. */
 export class MapUser {
   id: string;
   user: User;

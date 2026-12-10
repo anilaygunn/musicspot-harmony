@@ -1,20 +1,9 @@
 import { BSColor, BSText } from '../theme/Theme';
 
-/**
- * Underlined single-line field.
- *
- * Why the @Local mirror: the ViewModel rewrites some fields as you type
- * (sanitizeUsername lowercases and strips characters, continueWithEmail trims).
- * `$$` gives the built-in TextInput a genuine two-way binding to a component
- * state, and @Monitor pushes a ViewModel-side rewrite back into it — without
- * that, the box would keep showing what was typed while the ViewModel held
- * something else.
- */
 @ComponentV2
 export struct BopTextField {
   @Param placeholder: ResourceStr = '';
   @Param text: string = '';
-  /** Onboarding's fields are roomier than the profile sheet's. */
   @Param verticalPadding: number = 4;
   @Event onTextChange: (value: string) => void = () => {
   };
@@ -52,14 +41,12 @@ export struct BopTextField {
   }
 }
 
-/** Underlined multi-line field with a live character counter (bio, note). */
 @ComponentV2
 export struct BopTextEditor {
   @Param placeholder: ResourceStr = '';
   @Param text: string = '';
   @Param maxLength: number = 150;
   @Param minHeight: number = 60;
-  /** Onboarding puts the counter on the hairline instead of under it. */
   @Param counterInline: boolean = false;
   @Event onTextChange: (value: string) => void = () => {
   };

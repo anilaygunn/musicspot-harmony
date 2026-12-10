@@ -7,11 +7,9 @@ import { AsyncImage } from './AsyncImage';
 import { BSColor, BSRadius, BSText } from '../theme/Theme';
 
 const CORNER: number = 18;
-/** The one tight corner that points at the sender. */
 const TAIL: number = 6;
 const GUTTER: number = 50;
 
-/** A shared drop, rendered inside a bubble. */
 @ComponentV2
 export struct SharedDropCard {
   @Require @Param drop: Drop;
@@ -54,11 +52,6 @@ export struct SharedDropCard {
   }
 }
 
-/**
- * One message. Mine sit right with an ink fill, theirs left on surface.
- * iOS drew the tail with a custom Shape; here it is simply the one corner
- * given a small radius.
- */
 @ComponentV2
 export struct ChatBubble {
   @Require @Param message: Message;
@@ -110,8 +103,6 @@ export struct ChatBubble {
           .padding({ left: 4, right: 4 })
       }
       .alignItems(this.mine ? HorizontalAlign.End : HorizontalAlign.Start)
-      // Long press reports — only ever the other side's messages, same as the
-      // iOS context menu, which had no items on your own.
       .gesture(
         LongPressGesture()
           .onAction(() => {

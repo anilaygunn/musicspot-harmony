@@ -7,10 +7,6 @@ import { AsyncImage } from '../../component/AsyncImage';
 import { ChatBubble } from '../../component/ChatBubble';
 import { BSColor, BSRadius, BSText } from '../../theme/Theme';
 
-/**
- * One conversation. History comes over REST; everything live, including
- * sending, goes through the chat socket. Leaving the screen disconnects it.
- */
 @ComponentV2
 export struct ChatScreen {
   @Require @Param conversation: Conversation;
@@ -19,11 +15,6 @@ export struct ChatScreen {
   };
 
   @Local vm: ChatViewModel = Di.get().newChatViewModel();
-  /**
-   * Mirror for the input box. The ViewModel writes messageText itself — it
-   * empties it on send and puts the text back when the content filter rejects
-   * a message — and those writes have to reach the box.
-   */
   @Local draft: string = '';
   private scroller: Scroller = new Scroller();
 
@@ -36,8 +27,6 @@ export struct ChatScreen {
   }
 
   aboutToAppear(): void {
-    // A push for the thread being read should not raise a banner; the push
-    // extension reads this when it lands.
     Di.get().notifications.activeConversationId = this.conversation.id;
     this.vm.connect(this.conversation.id, this.currentUserId());
     this.vm.loadMessages();
@@ -83,7 +72,6 @@ export struct ChatScreen {
 
   build() {
     Column() {
-      // Header — iOS put this in the navigation bar's principal slot.
       Row({ space: 8 }) {
         SymbolGlyph($r('sys.symbol.chevron_left'))
           .fontSize(18)
@@ -156,7 +144,6 @@ export struct ChatScreen {
       .padding({ left: 16, right: 16, top: 8, bottom: 8 })
       .scrollBar(BarState.Off)
 
-      // Input bar
       Row({ space: 12 }) {
         TextArea({ text: $$this.draft, placeholder: $r('app.string.msg_input_placeholder') })
           .fontSize(BSText.body.size)

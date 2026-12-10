@@ -8,19 +8,10 @@ import { ReportSheet } from '../screen/ReportSheet';
 import { AsyncImage } from './AsyncImage';
 import { BSColor, BSRadius, BSText } from '../theme/Theme';
 
-/** Left gutter that keeps the note and the action row under the content column. */
 const CONTENT_INSET: number = 56;
 const HEART_PEAK: number = 1.35;
 const BOUNCE_MS: number = 150;
 
-/**
- * One feed drop: who dropped it, the song, an optional note and photo, then
- * like / comment / listen / report.
- *
- * `drop` is an @ObservedV2 model, so the like and comment counters update in
- * place when the ViewModel mutates them optimistically — nothing here needs to
- * copy or re-fetch anything.
- */
 @ComponentV2
 export struct DropCard {
   @Require @Param drop: Drop;
@@ -59,7 +50,6 @@ export struct DropCard {
     this.onLike();
   }
 
-  /** Opens the track in whatever handles the link — Spotify, or a browser. */
   private openSpotify(link: string): void {
     AppEnv.context.openLink(link).catch((error: BusinessError) => {
       Logger.warn(`could not open the track link (${error.code})`);
@@ -73,7 +63,6 @@ export struct DropCard {
           .onClick(() => this.onProfileTap())
 
         Column({ space: 10 }) {
-          // Header — a tap here goes to the profile, not the drop.
           Column({ space: 2 }) {
             Text(this.drop.user.displayName)
               .fontSize(14)
@@ -100,7 +89,6 @@ export struct DropCard {
           .width('100%')
           .onClick(() => this.onProfileTap())
 
-          // Song card
           Row({ space: 12 }) {
             AsyncImage({ url: this.drop.song.albumArtURL, side: 52, corner: 8 })
 
@@ -163,7 +151,6 @@ export struct DropCard {
           .onClick(() => this.onTap())
       }
 
-      // The photo spans the whole card, so the avatar column does not shift it.
       if (this.drop.imageUrl !== undefined) {
         Image(this.drop.imageUrl)
           .width('100%')

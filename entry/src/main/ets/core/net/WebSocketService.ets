@@ -8,10 +8,6 @@ import { MapUser, Drop } from '../../model/Drop';
 import { Message } from '../../model/Message';
 import { SocketFrame, SocketMessageFrame } from '../../model/Dto';
 
-/**
- * Outgoing frame shapes. ArkTS has no untyped object literals, so every frame
- * the app sends is declared here; the field names are the wire names.
- */
 interface PingFrame {
   type: string;
 }
@@ -48,11 +44,6 @@ const MAX_BACKOFF_MS: number = 60_000;
 const MAP_HEARTBEAT_MS: number = 10_000;
 const CHAT_HEARTBEAT_MS: number = 30_000;
 
-/**
- * One socket with reconnect + heartbeat. The iOS build repeated this logic
- * three times (map / chat / inbox); here it is written once and instantiated
- * three times, with the same backoff curve (1s doubling to 60s).
- */
 class ManagedSocket {
   private name: string;
   private urlProvider: () => string | null;
@@ -65,7 +56,6 @@ class ManagedSocket {
   private backoffMs: number = 1000;
   private heartbeatTimer: number = -1;
   private reconnectTimer: number = -1;
-  /** Bumped on every (dis)connect so stale callbacks can be ignored. */
   private generation: number = 0;
 
   constructor(name: string, urlProvider: () => string | null, onFrame: (text: string) => void,
@@ -227,14 +217,6 @@ export interface IWebSocketService {
   onChatError?: (message: string) => void;
 }
 
-/**
- * Port of WebSocketManager.swift: the map socket, the per-conversation chat
- * socket and the global inbox socket.
- *
- * Platform note: @ohos.net.webSocket exposes no ping frame, so keep-alive is a
- * `{"type":"ping"}` text frame. The backend already ignores unknown frame
- * types (the iOS client relied on that for forward compatibility).
- */
 export class WebSocketService implements IWebSocketService {
   private secure: ISecureStore;
 
@@ -246,10 +228,6 @@ export class WebSocketService implements IWebSocketService {
   private pendingLatitude: number = 0;
   private pendingLongitude: number = 0;
 
-  /**
-   * Gate for sending location to the server. True only while the user is
-   * actively checked in (App Store guideline 5.1.2 on iOS; same promise here).
-   */
   isLocationSharingEnabled: boolean = false;
 
   onNearbyUsers?: (users: MapUser[]) => void;
@@ -298,8 +276,6 @@ export class WebSocketService implements IWebSocketService {
     });
   }
 
-  // MARK: - Map
-
   connectToMap(): void {
     this.mapSocket.connect();
   }
@@ -308,7 +284,6 @@ export class WebSocketService implements IWebSocketService {
     this.mapSocket.disconnect();
   }
 
-  /** {"type":"location_update","lat":…,"lng":…} — only while checked in. */
   sendLocationUpdate(latitude: number, longitude: number): void {
     this.pendingLatitude = latitude;
     this.pendingLongitude = longitude;
@@ -341,19 +316,15 @@ export class WebSocketService implements IWebSocketService {
     }
   }
 
-  // MARK: - Chat
-
   connectToChat(conversationId: string): void {
     if (this.currentConversationId === conversationId && this.chatSocket.isConnected) {
       return;
     }
-    // Keep onNewChatMessage wired across reconnects — only the socket is reset.
     this.chatSocket.disconnect();
     this.currentConversationId = conversationId;
     this.chatSocket.connect();
   }
 
-  /** Call when leaving the chat screen; also clears the callbacks. */
   disconnectChat(): void {
     this.chatSocket.disconnect();
     this.currentConversationId = null;
@@ -416,8 +387,6 @@ export class WebSocketService implements IWebSocketService {
     }
   }
 
-  // MARK: - Inbox
-
   connectToInbox(): void {
     this.inboxSocket.connect();
   }
@@ -432,8 +401,6 @@ export class WebSocketService implements IWebSocketService {
       EventBus.emit(AppEvent.InboxDidChange);
     }
   }
-
-  // MARK: - Helpers
 
   private token(): string | null {
     const token: string | null = this.secure.readString(SecureKeys.AUTH_TOKEN);

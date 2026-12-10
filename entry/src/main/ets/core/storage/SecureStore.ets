@@ -3,7 +3,6 @@ import { util } from '@kit.ArkTS';
 import { BusinessError } from '@kit.BasicServicesKit';
 import { Logger } from '../util/Logger';
 
-/** Asset Store Kit error: no asset stored under that alias. */
 const ERR_NOT_FOUND: number = 24000002;
 
 export interface ISecureStore {
@@ -14,16 +13,6 @@ export interface ISecureStore {
   remove(alias: string): boolean;
 }
 
-/**
- * Auth-token storage, the HarmonyOS counterpart of KeychainService.swift.
- *
- * Asset Store Kit keeps the secret encrypted and device-local
- * (DEVICE_FIRST_UNLOCKED → readable in the background once the device has been
- * unlocked after boot, never restored onto another device).
- *
- * Successful reads/writes are memoized so every API request and socket connect
- * does not pay an IPC round-trip, exactly as the iOS cache did.
- */
 export class SecureStore implements ISecureStore {
   private cache: Map<string, string> = new Map<string, string>();
   private knownMissing: Set<string> = new Set<string>();
@@ -60,10 +49,8 @@ export class SecureStore implements ISecureStore {
     } catch (error) {
       const err = error as BusinessError;
       if (err.code === ERR_NOT_FOUND) {
-        // Definitive answer — safe to memoize.
         this.knownMissing.add(alias);
       } else {
-        // Transient (e.g. service not ready): do NOT memoize, never treat as signed out.
         Logger.warn(`SecureStore read deferred (${err.code}): ${err.message}`);
       }
       return null;
@@ -75,7 +62,6 @@ export class SecureStore implements ISecureStore {
     attrs.set(asset.Tag.SECRET, SecureStore.bytes(value));
     attrs.set(asset.Tag.ALIAS, SecureStore.bytes(alias));
     attrs.set(asset.Tag.ACCESSIBILITY, asset.Accessibility.DEVICE_FIRST_UNLOCKED);
-    // Upsert: the token is replaced on every sign-in.
     attrs.set(asset.Tag.CONFLICT_RESOLUTION, asset.ConflictResolution.OVERWRITE);
     try {
       asset.addSync(attrs);
@@ -101,14 +87,12 @@ export class SecureStore implements ISecureStore {
         return false;
       }
     }
-    // Not-found still means "the item is gone".
     this.cache.delete(alias);
     this.knownMissing.add(alias);
     return true;
   }
 }
 
-/** Alias constants — one place, so a typo cannot silently sign the user out. */
 export class SecureKeys {
   static readonly AUTH_TOKEN: string = 'musicspot.authToken';
 }

@@ -17,7 +17,6 @@ export class Message {
   id: string;
   conversationId: string;
   senderId: string;
-  /** "text" or "drop_share" */
   type: string;
   text?: string;
   drop?: Drop;
@@ -35,7 +34,6 @@ export class Message {
 
   static fromDto(dto: MessageDto): Message {
     const type: string = dto.type ?? 'text';
-    // REST sends a nested sender object; the WS new_message frame sends sender_id.
     const senderId: string = dto.sender !== undefined ? dto.sender.id : (dto.sender_id ?? '');
     const createdAt: number = DateUtil.parseIso(dto.created_at);
 
@@ -79,7 +77,6 @@ export class Conversation {
   participants: User[];
   lastMessage?: Message;
   unreadCount: number;
-  /** false → the other user is not a friend yet, so this is a message request. */
   isFriend: boolean;
 
   constructor(id: string, participants: User[], lastMessage: Message | undefined,
@@ -99,8 +96,6 @@ export class Conversation {
     let participants: User[] = [];
     let isFriend: boolean = true;
 
-    // Conversations list: other_user carries is_friend.
-    // Start conversation: participants array (always a friend or self-initiated).
     const other: OtherUserDto | undefined = dto.other_user;
     if (other !== undefined) {
       participants = [new User({

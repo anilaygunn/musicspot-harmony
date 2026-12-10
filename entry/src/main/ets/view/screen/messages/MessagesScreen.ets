@@ -13,9 +13,7 @@ const CHAT_ROUTE: string = 'chat';
 @ComponentV2
 export struct MessagesScreen {
   @Require @Param appState: AppState;
-  /** Set when a notification asked for one conversation in particular. */
   @Param openConversationId: string | null = null;
-  /** Lets the shell hide the tab bar while a chat is open, as on iOS. */
   @Event onInChatChange: (inChat: boolean) => void = () => {
   };
   @Event onConversationOpened: () => void = () => {
@@ -33,7 +31,6 @@ export struct MessagesScreen {
 
   private async start(): Promise<void> {
     await this.vm.loadConversations();
-    // A notification may have named a conversation before this tab existed.
     this.openRequested();
   }
 
@@ -42,7 +39,6 @@ export struct MessagesScreen {
     this.openRequested();
   }
 
-  /** Looks in the loaded lists, reloading once in case it is brand new. */
   private async openRequested(): Promise<void> {
     const wanted: string | null = this.openConversationId;
     if (wanted === null) {
@@ -67,11 +63,6 @@ export struct MessagesScreen {
     this.vm.dispose();
   }
 
-  /**
-   * Pushes only. Going back is one pop, done by whoever triggered it: the
-   * header chevron pops explicitly, the system back lets NavDestination pop
-   * and onBackPressed just clears the selection.
-   */
   @Monitor('selected')
   onSelectionChange(): void {
     const open: boolean = this.selected !== null;
@@ -80,7 +71,6 @@ export struct MessagesScreen {
     }
     this.onInChatChange(open);
     if (!open) {
-      // Coming back from a chat: unread counts and the last message moved on.
       this.vm.loadConversations();
     }
   }

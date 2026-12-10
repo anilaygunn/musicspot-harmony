@@ -11,7 +11,6 @@ import { AppState } from './AppState';
 const SEARCH_DEBOUNCE_MS: number = 350;
 const MIN_QUERY_LENGTH: number = 2;
 
-/** Friends, incoming requests and user search. */
 @ObservedV2
 export class PeopleViewModel {
   @Trace friends: User[] = [];
@@ -38,12 +37,9 @@ export class PeopleViewModel {
     this.conversations = conversations;
     this.appState = appState;
 
-    // Reload whenever a friend action happens anywhere in the app — the profile
-    // screen and the blocked-users list both change this list.
     this.subscriptions.add(AppEvent.FriendsDidChange, () => {
       this.loadFriends();
     });
-    // A foreground push for a new request refreshes the list and the tab badge.
     this.subscriptions.add(AppEvent.FriendRequestDidArrive, () => {
       this.loadRequests();
     });
@@ -53,8 +49,6 @@ export class PeopleViewModel {
     this.search$.cancel();
     this.subscriptions.clear();
   }
-
-  // MARK: - Load
 
   async loadFriends(): Promise<void> {
     this.isLoadingFriends = true;
@@ -77,13 +71,9 @@ export class PeopleViewModel {
     this.appState.friendRequestCount = this.friendRequests.length;
   }
 
-  // MARK: - Search
-
   search(): void {
     const query: string = this.searchQuery.trim();
     if (query.length < MIN_QUERY_LENGTH) {
-      // Cancel the pending debounce too, or an in-flight search repopulates
-      // the list right after the user cleared the field.
       this.search$.cancel();
       this.searchResults = [];
       this.isSearching = false;
@@ -111,13 +101,9 @@ export class PeopleViewModel {
     this.isSearching = false;
   }
 
-  // MARK: - Friend actions
-
   async sendRequest(userId: string): Promise<void> {
     try {
       await this.friendsApi.sendRequest(userId);
-      // Only reflect it after the server confirms: otherwise a rejection
-      // (already friends, blocked) would still show "request sent".
       const target: User | undefined = this.searchResults.find((u: User) => u.id === userId);
       if (target !== undefined) {
         target.friendStatus = 'request_sent';
@@ -142,12 +128,10 @@ export class PeopleViewModel {
     }
   }
 
-  /** Declining removes the would-be friendship, so it is the same call. */
   async declineRequest(request: FriendRequest): Promise<void> {
     try {
       await this.friendsApi.removeFriend(request.sender.id);
     } catch (err) {
-      // The row goes either way; a stale request is harmless.
     }
     this.friendRequests = this.friendRequests.filter((r: FriendRequest) => r.id !== request.id);
     this.appState.friendRequestCount = this.friendRequests.length;

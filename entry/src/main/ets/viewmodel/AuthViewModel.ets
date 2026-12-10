@@ -11,10 +11,6 @@ export enum AuthStep {
 const RESEND_SECONDS: number = 60;
 const OTP_LENGTH: number = 6;
 
-/**
- * Email + OTP sign-in. iOS drove the screen change with a NavigationPath; here
- * `step` is the state and the page's NavPathStack follows it.
- */
 @ObservedV2
 export class AuthViewModel {
   @Trace email: string = '';
@@ -84,7 +80,6 @@ export class AuthViewModel {
     }
   }
 
-  /** Call from the page's aboutToDisappear so the timer cannot outlive it. */
   dispose(): void {
     this.stopCooldown();
   }

@@ -11,19 +11,12 @@ const FADE: TransitionEffect = TransitionEffect.OPACITY.animation({
   curve: Curve.EaseInOut
 });
 
-/**
- * The app's one page, and its router — the port of ContentView.swift.
- * AppState.currentRoute decides which screen is mounted; every transition is
- * the same cross-fade the iOS build used.
- */
 @Entry
 @ComponentV2
 struct Index {
   @Local appState: AppState = Di.get().appState;
 
   aboutToAppear(): void {
-    // Registers the display face and checks that it took; if it did not, every
-    // style falls back to the system font instead of drawing boxes.
     Fonts.register(this.getUIContext());
   }
 

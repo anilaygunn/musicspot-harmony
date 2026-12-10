@@ -11,7 +11,6 @@ export struct FeedScreen {
   @Require @Param appState: AppState;
   @Local vm: FeedViewModel = Di.get().newFeedViewModel();
   @Local refreshing: boolean = false;
-  /** bindSheet needs a local flag; these two monitors keep it and the VM in step. */
   @Local showDetail: boolean = false;
 
   aboutToAppear(): void {
@@ -33,13 +32,11 @@ export struct FeedScreen {
 
   @Monitor('showDetail')
   onLocalSheet(): void {
-    // Covers a swipe-down dismissal, which never reaches the ViewModel.
     if (!this.showDetail && this.vm.showDropDetail) {
       this.vm.showDropDetail = false;
     }
   }
 
-  /** Blocked users disappear from the feed without a reload. */
   private visibleDrops(): Drop[] {
     return this.vm.drops.filter((drop: Drop) => !this.appState.blockedUserIds.has(drop.user.id));
   }
@@ -99,8 +96,6 @@ export struct FeedScreen {
                   onTap: () => {
                     this.vm.openDetail(drop);
                   },
-                  // ponytail: navigates once ProfileScreen exists; opens the
-                  // drop in the meantime so the tap is never dead.
                   onProfileTap: () => {
                     this.vm.openDetail(drop);
                   }

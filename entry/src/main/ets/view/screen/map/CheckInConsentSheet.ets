@@ -1,10 +1,6 @@
 import { BSPrimaryButton } from '../../component/BSButton';
 import { BSColor, BSText } from '../../theme/Theme';
 
-/**
- * Shown once, before the first check-in. Location is only shared while
- * checked in, and the user has to say so explicitly.
- */
 @ComponentV2
 export struct CheckInConsentSheet {
   @Event onConfirm: () => void = () => {
@@ -15,7 +11,6 @@ export struct CheckInConsentSheet {
   build() {
     Column({ space: 24 }) {
       Column({ space: 10 }) {
-        // The beacon glows in the presence colour — that is the promise.
         SymbolGlyph($r('sys.symbol.dot_radiowaves_left_and_right'))
           .fontSize(36)
           .fontColor([BSColor.live])

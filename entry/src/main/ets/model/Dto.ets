@@ -1,10 +1,3 @@
-/**
- * Wire shapes exactly as the MusicSpot backend sends them (snake_case).
- *
- * The iOS build leaned on JSONDecoder's .convertFromSnakeCase plus per-model
- * CodingKeys; here the DTOs keep the server's names and the model classes own
- * the mapping, so every default and fallback stays explicit and testable.
- */
 
 export interface Meta {
   page?: number;
@@ -12,7 +5,6 @@ export interface Meta {
   total?: number;
 }
 
-/** { "data": T, "meta": {...} } */
 export interface Envelope<T> {
   data: T;
   meta?: Meta;
@@ -22,7 +14,6 @@ export interface ErrorBody {
   error?: boolean;
   code?: string;
   message?: string;
-  /** Laravel-style validation payload: { "errors": { "avatar": ["too big"] } } */
   errors?: Record<string, string[]>;
 }
 
@@ -82,7 +73,6 @@ export interface DropDto {
   expires_at?: string;
 }
 
-/** Drops embedded in a profile response carry no `user` field. */
 export interface EmbeddedDropDto {
   id: string;
   track_name?: string;
@@ -119,7 +109,6 @@ export interface CommentDto {
 
 export interface FriendRequestDto {
   id: string;
-  /** The API calls it "user"; the app calls it "sender". */
   user: UserDto;
   created_at?: string;
 }
@@ -152,7 +141,6 @@ export interface DropMetadataDto {
 export interface MessageDto {
   id: string;
   body?: string;
-  /** REST: nested sender object. WS new_message: flat sender_id. */
   sender?: SenderRefDto;
   sender_id?: string;
   type?: string;
@@ -183,7 +171,6 @@ export interface ActiveDropDto {
   album_art_url?: string;
 }
 
-/** users_update payload entry from the map socket. */
 export interface MapUserDto {
   user_id: string;
   display_name?: string;
@@ -193,7 +180,6 @@ export interface MapUserDto {
   active_drop?: ActiveDropDto;
 }
 
-/** Socket frames. The `type` field discriminates. */
 export interface SocketFrame {
   type?: string;
   code?: string;

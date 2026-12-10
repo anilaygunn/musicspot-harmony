@@ -13,13 +13,6 @@ const FADE: TransitionEffect = TransitionEffect.OPACITY.animation({
   curve: Curve.EaseInOut
 });
 
-/**
- * The four-step profile setup.
- *
- * Steps move only through the footer buttons. A swipeable pager let users skip
- * past step 1 without a username, so there is deliberately no swipe here — and
- * goToStep refuses to leave step 1 while the profile is incomplete.
- */
 @ComponentV2
 export struct OnboardingFlow {
   @Require @Param appState: AppState;
@@ -27,7 +20,6 @@ export struct OnboardingFlow {
 
   build() {
     Column() {
-      // Progress hairline — the filled part is the only moving thing up here.
       Stack({ alignContent: Alignment.Start }) {
         Row()
           .width('100%')
