@@ -1,6 +1,5 @@
 {
   "src": [
-    "view/pages/Index",
-    "view/pages/DevBench"
+    "view/pages/Index"
   ]
 }
