@@ -12,9 +12,12 @@ with the same mechanics and the same visual design.
 Captured on the Pura 90 emulator. Map tiles are blank because Map Kit is not
 registered yet (see [Constraints and Restrictions](#constraints-and-restrictions)).
 
-| Map | Drop | Chat | Profile |
-|---|---|---|---|
-| <img src="docs/screenshots/01-map.jpg" width="200"> | <img src="docs/screenshots/02-drop.jpg" width="200"> | <img src="docs/screenshots/03-chat.jpg" width="200"> | <img src="docs/screenshots/04-profile.jpg" width="200"> |
+<p>
+<img src="docs/screenshots/01-map.jpg" width="20%" style="margin-right: 10px;" alt="Map">
+<img src="docs/screenshots/02-drop.jpg" width="20%" style="margin-right: 10px;" alt="Drop">
+<img src="docs/screenshots/03-chat.jpg" width="20%" style="margin-right: 10px;" alt="Chat">
+<img src="docs/screenshots/04-profile.jpg" width="20%" style="margin-right: 10px;" alt="Profile">
+</p>
 
 # Use Cases
 
@@ -229,6 +232,7 @@ musicspot/
 │   └── hvigor-config.json5
 ├── build-profile.json5
 ├── hvigorfile.ts
+├── LICENSE
 ├── oh-package.json5
 └── README.md
 ```
@@ -256,6 +260,12 @@ Roughly 13,400 lines of ArkTS across 89 files.
   loses nothing. `preferences.putSync` only writes to memory and `flush()` is
   asynchronous, so a save is only real once the flush has been awaited.
 
+## Supported Device
+
+- This simple app can only be run on standard systems and supported deices:
+- Huawei phones and tablets. Huawei phones and tablets emulators running on 
+- DevEco Studio.
+
 ## Requirements
 
 - DevEco Studio 6.1.1 or later, with the HarmonyOS SDK.
@@ -264,7 +274,4 @@ Roughly 13,400 lines of ArkTS across 89 files.
 
 # License
 
-Copyright © 2026 Anil Aygun. All rights reserved.
-
-This source code is proprietary. No part of it may be copied, modified,
-distributed or used without written permission from the copyright holder.
+Distributed under the MIT License. See the [LICENSE](LICENSE) for more information.
