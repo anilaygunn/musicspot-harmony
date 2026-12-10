@@ -1,18 +1,17 @@
-/build/
-/entry/build/
+**/build/
 *.hap
 *.app
 *.har
 
-/entry/.preview/
+**/.preview/
 
 /.hvigor/
-/node_modules/
-/oh_modules/
-/entry/oh_modules/
+**/node_modules/
+**/oh_modules/
 oh-package-lock.json5
 
 /.idea/
+/.vscode/
 /local.properties
 
 *.p12
@@ -20,5 +19,10 @@ oh-package-lock.json5
 *.p7b
 *.csr
 *.keystore
+*.jks
+*.pem
+*.key
+.env
+.env.*
 
 .DS_Store
