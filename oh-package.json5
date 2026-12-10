@@ -5,7 +5,7 @@
   "description": "MusicSpot — location-based music sharing for HarmonyOS (ArkTS port of the iOS app)",
   "main": "",
   "author": "MusicSpot",
-  "license": "Apache-2.0",
+  "license": "UNLICENSED",
   "dependencies": {},
   "devDependencies": {}
 }

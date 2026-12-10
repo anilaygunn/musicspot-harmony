@@ -7,47 +7,49 @@ people you find there.
 Written in ArkTS for the HarmonyOS stage model, ported from an iOS SwiftUI app
 with the same mechanics and the same visual design.
 
-## Status
+## Preview
 
-Everything compiles against HarmonyOS 6.1.1 (API 24) with no ArkTS warnings,
-and every screen of the original app is built. What has not happened yet is a
-run on real hardware: layout, gesture feel, the map marker snapshots and the
-photo editor's colour matrix have only been seen in the previewer.
+Captured on the Pura 90 emulator, in the order a new user meets
+them. Map tiles are blank because Map Kit is not registered yet (see
+[Constraints and Restrictions](#constraints-and-restrictions)).
 
-Map Kit needs the app registered in the HarmonyOS Developer Center before it
-will render tiles — see [SETUP.md](SETUP.md).
+| Sign in | Verify | Map | Drop | Drop a song |
+|---|---|---|---|---|
+| <img src="docs/screenshots/01-sign-in.jpg" width="160"> | <img src="docs/screenshots/02-verify.jpg" width="160"> | <img src="docs/screenshots/03-map.jpg" width="160"> | <img src="docs/screenshots/04-drop-detail.jpg" width="160"> | <img src="docs/screenshots/05-drop-a-song.jpg" width="160"> |
 
-## Architecture
+| Feed | Messages | Chat | People | Profile |
+|---|---|---|---|---|
+| <img src="docs/screenshots/06-feed.jpg" width="160"> | <img src="docs/screenshots/07-messages.jpg" width="160"> | <img src="docs/screenshots/08-chat.jpg" width="160"> | <img src="docs/screenshots/09-people.jpg" width="160"> | <img src="docs/screenshots/10-profile.jpg" width="160"> |
 
-MVVM with a hand-rolled DI container. Nothing reaches outside its layer: views
-read view models, view models hold repositories, repositories own the wire
-format, and the platform lives behind interfaces so it can be swapped.
+# Use Cases
 
-```
-entry/src/main/ets/
-  core/         19 files   networking, storage, platform wrappers, utilities
-  model/         5 files   domain types and their DTO mappers
-  repository/    8 files   one per resource, DTO in, model out
-  di/            1 file    the container; the only place anything is wired
-  viewmodel/     9 files   @ObservedV2 state, one per feature
-  view/         47 files   ArkUI screens and components
-  dev/           2 files   offline stand-ins for the transports
-```
+- **Sign in with email.** A one-time code is sent to the address. There are no
+  passwords.
+- **Set up a profile.** Onboarding asks for a name, a username, a bio, favourite
+  artists and favourite tracks.
+- **Drop a song.** Pick a track, add a note and a photo, and pin it to where you
+  are standing.
+- **Explore the map.** See songs other people dropped nearby and friends who
+  have checked in. Tap a pin to open the drop or the person.
+- **Check in.** Share your position live on the map while the app is open.
+- **Read the feed.** Recent drops from people around you. Like, comment or
+  report them.
+- **Message people.** Direct chats over WebSocket. Message requests come from
+  people you are not friends with yet.
+- **Find friends.** Search by name or username, then send, accept or decline
+  friend requests.
+- **Stay safe.** Report drops and users, and block people from settings.
 
-Roughly 15,600 lines of ArkTS across 92 files.
+# Tech Stack
 
-State is ArkUI's V2 model throughout (`@ObservedV2` / `@Trace` /
-`@ComponentV2` / `@Local` / `@Param` / `@Monitor`), never the V1 decorators.
-
-### Why the container exists
-
-`Container` builds every repository and every platform service once, and the
-view models take theirs through the constructor. That is what makes dev mode
-possible: swapping three seams — the HTTP client, the WebSocket service and the
-location service — turns the whole app offline while every repository, mapper
-and view model keeps running for real.
-
-## Huawei kits
+- **Language:** ArkTS on the HarmonyOS stage model, built with hvigor.
+- **UI:** ArkUI with the V2 state model throughout (`@ObservedV2` / `@Trace` /
+  `@ComponentV2` / `@Local` / `@Param` / `@Monitor`), never the V1 decorators.
+- **Architecture:** MVVM with a hand-rolled DI container. Views read view
+  models, view models hold repositories, and repositories own the wire format.
+  The platform sits behind interfaces so it can be swapped. `Container` builds
+  every repository and service once.
+- **Huawei kits:**
 
 | Kit | Used for |
 |---|---|
@@ -61,51 +63,219 @@ and view model keeps running for real.
 | Image Kit / ArkGraphics | resizing, encoding, the photo editor's filters |
 | Notification Kit | local notifications |
 
-## Drafts survive a crash
+# Directory Structure
 
-A dead process takes every draft with it, and a draft is the one thing on
-screen with no second copy: the drop being composed, the unsent message, the
-half-filled onboarding profile. Everything else comes back from the server.
-
-Rather than `appRecovery`, which binds the behaviour to how the app died, those
-values are written to disk as the user produces them and read back
-unconditionally on every launch. No crash detection anywhere — the crash case
-falls out of that, along with the force-stop, the background kill and the
-ordinary close.
-
-The trap worth knowing if you borrow this: `preferences.putSync` writes to an
-in-memory object and `flush()` is asynchronous, so a `put` that does not await
-the flush has scheduled a save rather than made one.
-
-## Building
-
-```bash
-NODE_HOME=/Applications/DevEco-Studio.app/Contents/tools/node \
-DEVECO_SDK_HOME=/Applications/DevEco-Studio.app/Contents/sdk \
-/Applications/DevEco-Studio.app/Contents/tools/hvigor/bin/hvigorw \
-  --no-daemon -p product=default assembleHap
+```
+musicspot/
+├── AppScope/
+│   ├── resources/
+│   │   └── base/
+│   │       ├── element/
+│   │       │   └── string.json
+│   │       └── media/
+│   │           ├── app_icon.png
+│   │           └── startIcon.png
+│   └── app.json5
+├── docs/
+│   └── screenshots/
+│       ├── 01-sign-in.jpg
+│       ├── 02-verify.jpg
+│       ├── 03-map.jpg
+│       ├── 04-drop-detail.jpg
+│       ├── 05-drop-a-song.jpg
+│       ├── 06-feed.jpg
+│       ├── 07-messages.jpg
+│       ├── 08-chat.jpg
+│       ├── 09-people.jpg
+│       └── 10-profile.jpg
+├── entry/
+│   ├── src/
+│   │   └── main/
+│   │       ├── ets/
+│   │       │   ├── core/
+│   │       │   │   ├── events/
+│   │       │   │   │   └── EventBus.ets
+│   │       │   │   ├── net/
+│   │       │   │   │   ├── ApiError.ets
+│   │       │   │   │   ├── Endpoints.ets
+│   │       │   │   │   ├── HttpClient.ets
+│   │       │   │   │   ├── Json.ets
+│   │       │   │   │   └── WebSocketService.ets
+│   │       │   │   ├── platform/
+│   │       │   │   │   ├── Haptics.ets
+│   │       │   │   │   ├── ImageProcessor.ets
+│   │       │   │   │   ├── LocationService.ets
+│   │       │   │   │   ├── NotificationService.ets
+│   │       │   │   │   └── PhotoPicker.ets
+│   │       │   │   ├── storage/
+│   │       │   │   │   ├── ImageDraft.ets
+│   │       │   │   │   ├── KeyValueStore.ets
+│   │       │   │   │   └── SecureStore.ets
+│   │       │   │   └── util/
+│   │       │   │       ├── AppEnv.ets
+│   │       │   │       ├── DateUtil.ets
+│   │       │   │       ├── Debouncer.ets
+│   │       │   │       ├── Logger.ets
+│   │       │   │       └── Strings.ets
+│   │       │   ├── di/
+│   │       │   │   └── Container.ets
+│   │       │   ├── entryability/
+│   │       │   │   └── EntryAbility.ets
+│   │       │   ├── model/
+│   │       │   │   ├── Drop.ets
+│   │       │   │   ├── Dto.ets
+│   │       │   │   ├── Message.ets
+│   │       │   │   ├── Song.ets
+│   │       │   │   └── User.ets
+│   │       │   ├── repository/
+│   │       │   │   ├── AuthRepository.ets
+│   │       │   │   ├── ConversationRepository.ets
+│   │       │   │   ├── DropRepository.ets
+│   │       │   │   ├── FriendRepository.ets
+│   │       │   │   ├── LocationRepository.ets
+│   │       │   │   ├── MusicRepository.ets
+│   │       │   │   ├── ReportRepository.ets
+│   │       │   │   └── UserRepository.ets
+│   │       │   ├── view/
+│   │       │   │   ├── component/
+│   │       │   │   │   ├── AsyncImage.ets
+│   │       │   │   │   ├── BopTextField.ets
+│   │       │   │   │   ├── BSButton.ets
+│   │       │   │   │   ├── ChatBubble.ets
+│   │       │   │   │   ├── CommentRow.ets
+│   │       │   │   │   ├── ConversationRow.ets
+│   │       │   │   │   ├── DropCard.ets
+│   │       │   │   │   ├── MusicChip.ets
+│   │       │   │   │   ├── MusicResultRow.ets
+│   │       │   │   │   ├── OtpDigitBox.ets
+│   │       │   │   │   ├── PersonIdentity.ets
+│   │       │   │   │   ├── SearchField.ets
+│   │       │   │   │   └── SongRow.ets
+│   │       │   │   ├── pages/
+│   │       │   │   │   └── Index.ets
+│   │       │   │   ├── screen/
+│   │       │   │   │   ├── auth/
+│   │       │   │   │   │   ├── AuthFlow.ets
+│   │       │   │   │   │   ├── EmailStep.ets
+│   │       │   │   │   │   └── OtpStep.ets
+│   │       │   │   │   ├── feed/
+│   │       │   │   │   │   ├── DropDetailSheet.ets
+│   │       │   │   │   │   └── FeedScreen.ets
+│   │       │   │   │   ├── legal/
+│   │       │   │   │   │   └── LegalDocumentScreen.ets
+│   │       │   │   │   ├── map/
+│   │       │   │   │   │   ├── CheckInConsentSheet.ets
+│   │       │   │   │   │   ├── DropSongSheet.ets
+│   │       │   │   │   │   ├── MapDropSheet.ets
+│   │       │   │   │   │   ├── MapScreen.ets
+│   │       │   │   │   │   └── MapUserSheet.ets
+│   │       │   │   │   ├── messages/
+│   │       │   │   │   │   ├── ChatScreen.ets
+│   │       │   │   │   │   ├── MessageRequestsSheet.ets
+│   │       │   │   │   │   └── MessagesScreen.ets
+│   │       │   │   │   ├── onboarding/
+│   │       │   │   │   │   ├── ArtistsStep.ets
+│   │       │   │   │   │   ├── OnboardingFlow.ets
+│   │       │   │   │   │   ├── ProfileStep.ets
+│   │       │   │   │   │   ├── StepFooter.ets
+│   │       │   │   │   │   ├── SummaryStep.ets
+│   │       │   │   │   │   └── TracksStep.ets
+│   │       │   │   │   ├── people/
+│   │       │   │   │   │   └── PeopleScreen.ets
+│   │       │   │   │   ├── photo/
+│   │       │   │   │   │   └── PhotoEditorScreen.ets
+│   │       │   │   │   ├── profile/
+│   │       │   │   │   │   ├── EditProfileSheet.ets
+│   │       │   │   │   │   ├── MusicTasteEditor.ets
+│   │       │   │   │   │   ├── ProfileScreen.ets
+│   │       │   │   │   │   └── ProfileTab.ets
+│   │       │   │   │   ├── settings/
+│   │       │   │   │   │   ├── BlockedUsersScreen.ets
+│   │       │   │   │   │   └── ContactScreen.ets
+│   │       │   │   │   ├── MainTab.ets
+│   │       │   │   │   ├── ReportSheet.ets
+│   │       │   │   │   └── Splash.ets
+│   │       │   │   └── theme/
+│   │       │   │       └── Theme.ets
+│   │       │   └── viewmodel/
+│   │       │       ├── AppState.ets
+│   │       │       ├── AuthViewModel.ets
+│   │       │       ├── ChatViewModel.ets
+│   │       │       ├── FeedViewModel.ets
+│   │       │       ├── MapViewModel.ets
+│   │       │       ├── MessagesViewModel.ets
+│   │       │       ├── OnboardingViewModel.ets
+│   │       │       ├── PeopleViewModel.ets
+│   │       │       └── ProfileViewModel.ets
+│   │       ├── resources/
+│   │       │   ├── base/
+│   │       │   │   ├── element/
+│   │       │   │   │   ├── color.json
+│   │       │   │   │   └── string.json
+│   │       │   │   ├── media/
+│   │       │   │   │   ├── app_icon.png
+│   │       │   │   │   ├── logo_musicspot.png
+│   │       │   │   │   ├── spotify.png
+│   │       │   │   │   └── startIcon.png
+│   │       │   │   └── profile/
+│   │       │   │       └── main_pages.json
+│   │       │   ├── dark/
+│   │       │   │   └── element/
+│   │       │   │       └── color.json
+│   │       │   ├── rawfile/
+│   │       │   │   ├── fonts/
+│   │       │   │   │   └── Sora-Variable.ttf
+│   │       │   │   └── legal/
+│   │       │   │       ├── privacy.json
+│   │       │   │       └── terms.json
+│   │       │   └── tr_TR/
+│   │       │       └── element/
+│   │       │           └── string.json
+│   │       └── module.json5
+│   ├── build-profile.json5
+│   ├── hvigorfile.ts
+│   ├── obfuscation-rules.txt
+│   └── oh-package.json5
+├── hvigor/
+│   └── hvigor-config.json5
+├── build-profile.json5
+├── hvigorfile.ts
+├── oh-package.json5
+└── README.md
 ```
 
-Or open the project in DevEco Studio and press Run. Installing on a device
-needs a signing configuration; [SETUP.md](SETUP.md) covers it.
+Roughly 13,400 lines of ArkTS across 89 files.
 
-## Dev mode
+# Constraints and Restrictions
 
-`entry/src/main/ets/dev/DevMode.ets` has an `ENABLED` flag. While it is on the
-app never contacts the backend: any email signs in, the OTP is `000000`, and
-the feed, map, messages and profile come from seeded fixtures. Writes echo what
-was sent, so a dropped song comes back as that song and a saved profile keeps
-the fields you changed, for as long as the process lives.
+- **Map Kit needs registration.** The map only renders tiles once the app is
+  registered in the HarmonyOS Developer Center.
+- **Map markers.** The album artwork on map markers does not show yet: those
+  pins are drawn as blank circles.
+- **Not tested on real hardware.** The app has only run on the emulator and
+  the previewer. Gesture feel, the map marker snapshots and the photo editor's
+  colour matrix still need a run on a real device.
+- **Push is not finished.** `PushExtensionAbility` is not written, and it is
+  the only thing that sees a data message. Until then, the banner still shows
+  for the chat you are reading, and the inbox does not refresh when a push
+  arrives.
+- **Notifications item.** The profile menu's **Notifications** item does
+  nothing yet. On iOS it opened the system notification settings.
+- **Drafts survive a crash.** The drop being composed, the unsent message and
+  the half-filled onboarding profile are written to disk as you type. They are
+  read back on every launch, so a crash, a force-stop or a background kill
+  loses nothing. `preferences.putSync` only writes to memory and `flush()` is
+  asynchronous, so a save is only real once the flush has been awaited.
 
-The map canvas is still real Map Kit and still needs the registration above;
-only the pins on it are seeded.
+## Requirements
 
-**Set `ENABLED` to `false` before building anything you ship.**
+- DevEco Studio 6.1.1 or later, with the HarmonyOS SDK.
+- A HarmonyOS 6.1.1 (API 24) device or emulator.
+- A Huawei developer account. You need it for signing, Map Kit and Push Kit.
 
-## Not written yet
+# License
 
-- `PushExtensionAbility`, which is the only thing that sees a data message, so
-  "suppress the banner for the chat I am reading" and "refresh the inbox when a
-  push arrives" do not work yet.
-- The profile overflow menu's **Notifications** item, which opened the system
-  notification settings on iOS.
+Copyright © 2026 Anil Aygun. All rights reserved.
+
+This source code is proprietary. No part of it may be copied, modified,
+distributed or used without written permission from the copyright holder.
